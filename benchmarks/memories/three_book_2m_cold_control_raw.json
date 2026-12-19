@@ -1,0 +1,166 @@
+{
+  "books_2_and_3_original": [
+    {
+      "answer": "He was initially sentenced to five years for stealing a loaf of bread to feed his starving sister's children, and fourteen additional years were added for repeated escape attempts.",
+      "id": "les_miserables_00"
+    },
+    {
+      "answer": "Bishop Myriel (Monseigneur Bienvenu, the Bishop of Digne).",
+      "id": "les_miserables_01"
+    },
+    {
+      "answer": "Monsieur Madeleine.",
+      "id": "les_miserables_02"
+    },
+    {
+      "answer": "Inspector Javert.",
+      "id": "les_miserables_03"
+    },
+    {
+      "answer": "Fantine.",
+      "id": "les_miserables_04"
+    },
+    {
+      "answer": "Th\u00e9nardier.",
+      "id": "les_miserables_05"
+    },
+    {
+      "answer": "Marius Pontmercy.",
+      "id": "les_miserables_06"
+    },
+    {
+      "answer": "To save an innocent man named Champmathieu, who had been mistaken for Jean Valjean and was about to be wrongly condemned in his place.",
+      "id": "les_miserables_07"
+    },
+    {
+      "answer": "Unable to reconcile his rigid devotion to the law with Valjean's mercy, Javert suffered a moral crisis and committed suicide by throwing himself into the Seine.",
+      "id": "les_miserables_08"
+    },
+    {
+      "answer": "He felt deep, selfless, devoted fatherly love for her, cherishing her as the center of his life and willingly sacrificing his own happiness for hers.",
+      "id": "les_miserables_09"
+    },
+    {
+      "answer": "To help reconcile her brother, Stiva Oblonsky, and his wife, Dolly, after Dolly discovered his affair with the French governess.",
+      "id": "anna_karenina_00"
+    },
+    {
+      "answer": "Count Alexei Vronsky.",
+      "id": "anna_karenina_01"
+    },
+    {
+      "answer": "Konstantin Levin.",
+      "id": "anna_karenina_02"
+    },
+    {
+      "answer": "After Vronsky made a clumsy movement in the saddle over a jump, Frou-Frou broke her back upon landing and had to be shot.",
+      "id": "anna_karenina_03"
+    },
+    {
+      "answer": "Seryozha (Sergei Karenin).",
+      "id": "anna_karenina_04"
+    },
+    {
+      "answer": "Dolly (Darya Alexandrovna Oblonskaya).",
+      "id": "anna_karenina_05"
+    },
+    {
+      "answer": "She committed suicide by throwing herself under an oncoming train.",
+      "id": "anna_karenina_06"
+    },
+    {
+      "answer": "Mowing grass (scything hay) alongside the peasants.",
+      "id": "anna_karenina_07"
+    },
+    {
+      "answer": "A spa town in Germany (Soden).",
+      "id": "anna_karenina_08"
+    },
+    {
+      "answer": "She felt intense revulsion, alienation, and resentment toward him, seeing him as cold, lifeless, and hypocritical, with only brief remorse during her near-fatal illness after childbirth.",
+      "id": "anna_karenina_09"
+    }
+  ],
+  "books_2_and_3_swapped": [
+    {
+      "answer": "He was originally sentenced to five years for stealing a loaf of bread to feed his starving family, and his sentence was extended to nineteen years due to repeated escape attempts.",
+      "id": "les_miserables_00"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "les_miserables_01"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "les_miserables_02"
+    },
+    {
+      "answer": "Inspector Merrick",
+      "id": "les_miserables_03"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "les_miserables_04"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "les_miserables_05"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "les_miserables_06"
+    },
+    {
+      "answer": "To save an innocent man who had been mistaken for him from being wrongly convicted and sentenced in his place.",
+      "id": "les_miserables_07"
+    },
+    {
+      "answer": "Unable to reconcile his rigid devotion to the law with the mercy Rowan Calder showed him, he drowned himself by jumping into the river.",
+      "id": "les_miserables_08"
+    },
+    {
+      "answer": "He felt deep, selfless fatherly love and devotion toward her, treating her as his own daughter and dedicating his life to her protection and happiness.",
+      "id": "les_miserables_09"
+    },
+    {
+      "answer": "To reconcile her brother Grant and his wife after his wife discovered his affair with the French governess.",
+      "id": "anna_karenina_00"
+    },
+    {
+      "answer": "Mercer",
+      "id": "anna_karenina_01"
+    },
+    {
+      "answer": "Tobias Lind",
+      "id": "anna_karenina_02"
+    },
+    {
+      "answer": "Mercer made a clumsy movement in the saddle over a jump, causing Frou-Frou to fall and break her back, and she had to be shot.",
+      "id": "anna_karenina_03"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "anna_karenina_04"
+    },
+    {
+      "answer": "I don't know.",
+      "id": "anna_karenina_05"
+    },
+    {
+      "answer": "She took her own life by throwing herself under an oncoming train.",
+      "id": "anna_karenina_06"
+    },
+    {
+      "answer": "Mowing grass and hay with a scythe alongside the peasants.",
+      "id": "anna_karenina_07"
+    },
+    {
+      "answer": "To a spa town in Germany to recover and take the waters.",
+      "id": "anna_karenina_08"
+    },
+    {
+      "answer": "She felt growing coldness, resentment, alienation, and intense emotional and physical revulsion toward him.",
+      "id": "anna_karenina_09"
+    }
+  ]
+}

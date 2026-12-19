@@ -1,0 +1,3311 @@
+{
+  "system": "zivie_narrative_lens",
+  "writer": "frontier_blind_12_batches",
+  "chapters": 117,
+  "cards": [
+    {
+      "chapter_ref": "Chapters 1\u20132, 5, 7",
+      "entities": [
+        "Corin Halstead",
+        "Seawarden",
+        "Aldric & Son",
+        "M. Aldric",
+        "Captain Leclere",
+        "Saltport"
+      ],
+      "fact": "On February 24, 1815, the three-masted ship Seawarden\u2014owned by the Saltport firm Aldric & Son\u2014arrives from Smyrna, Trieste, and Naples skillfully guided by nineteen-year-old mate Corin Halstead after Captain Leclere died during the voyage. M. Aldric warmly favors Corin and intends to promote him to captain.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 1, 3, 6",
+      "entities": [
+        "Corin Halstead",
+        "Captain Leclere",
+        "Marshal Bertrand",
+        "Napoleon",
+        "Policar Aldric",
+        "M. Aldric",
+        "Island of Elba",
+        "Paris"
+      ],
+      "fact": "Obeying Captain Leclere's dying instructions, Corin Halstead delivered a packet to Marshal Bertrand (the grand marshal) and encountered the exiled Emperor Napoleon\u2014now king of the Island of Elba\u2014who inquired about the Seawarden and fondly recalled serving at Valence with M. Aldric's uncle, former captain Policar Aldric. Corin also undertook Captain Leclere's sacred last commission to carry a letter from the grand marshal to Paris.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 2, 9",
+      "entities": [
+        "Corin Halstead",
+        "Old Halstead",
+        "Perrin",
+        "Bramwell",
+        "All\u00e9es de Meilhan",
+        "Saltport"
+      ],
+      "fact": "Corin Halstead shares a deeply loving bond with his aging father, Old Halstead, who lives in a small fourth-floor room on the All\u00e9es de Meilhan in Saltport. Their neighbor, the tailor Perrin, previously lent them money that Corin repaid, yet Perrin watches Corin's gold and silver with greed and gossips to Bramwell about Corin's return and romantic rivals.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 2\u20133",
+      "entities": [
+        "Corin Halstead",
+        "Lyra",
+        "Garrick",
+        "Catalans",
+        "Cape de Morgiou",
+        "Saltport"
+      ],
+      "fact": "Corin Halstead is betrothed to Lyra, a seventeen-year-old woman from the insular Spanish-descended fishing colony of the Catalans near Saltport. Lyra's twenty-one-year-old cousin Garrick fiercely adores her and regards Corin as a hated enemy, but Lyra vows to throw herself from Cape de Morgiou if any misfortune strikes Corin, compelling Garrick to shake Corin's hand before fleeing in rage and despair.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 1\u20134",
+      "entities": [
+        "Bramwell",
+        "Corin Halstead",
+        "M. Aldric",
+        "Seawarden",
+        "Marshal Bertrand",
+        "Paris"
+      ],
+      "fact": "Bramwell, the calculating supercargo of the Seawarden, harbors intense hatred and jealousy toward Corin Halstead and tries to plant suspicions about him with M. Aldric. Learning that Corin plans to travel to Paris on Captain Leclere's commission\u2014which Bramwell deduces is to deliver the grand marshal's letter\u2014Bramwell conceives a scheme to stop Corin from becoming captain of the Seawarden.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 4, 7",
+      "entities": [
+        "Bramwell",
+        "Garrick",
+        "Perrin",
+        "Corin Halstead",
+        "Lyra",
+        "La R\u00e9serve",
+        "Pillon"
+      ],
+      "fact": "In the arbor at La R\u00e9serve, Bramwell exploits Garrick's despair over losing Lyra\u2014Garrick fears murdering Corin directly because Lyra threatened suicide\u2014while keeping a protesting, drunken Perrin pacified with wine. Asking for pen, ink, and paper, Bramwell drafts an accusatory letter against Corin and leaves the crumpled paper behind as he leads Perrin away, watching Garrick snatch it up and rush toward Pillon to trigger Corin's arrest.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 5",
+      "entities": [
+        "Corin Halstead",
+        "Lyra",
+        "M. Aldric",
+        "Seawarden",
+        "La R\u00e9serve"
+      ],
+      "fact": "Corin Halstead and Lyra's marriage feast on the second floor of La R\u00e9serve\u2014attended by the Seawarden's crew and M. Aldric, whose presence signals Corin's imminent captaincy\u2014is halted when a magistrate accompanied by a corporal and four soldiers enters and arrests Corin in the name of the law without disclosing the charge.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 5, 9",
+      "entities": [
+        "Bramwell",
+        "Perrin",
+        "Garrick",
+        "M. Aldric",
+        "Corin Halstead",
+        "Seawarden"
+      ],
+      "fact": "Immediately after Corin Halstead's arrest, Bramwell becomes temporary commander of the Seawarden under M. Aldric and expects the post permanently if Corin remains jailed and Perrin holds his tongue. Bramwell argues that Garrick alone is culpable and sleeps peacefully in satisfaction, while Perrin is tormented by guilt and drinks two bottles of black currant brandy trying to forget what happened.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 6\u20137",
+      "entities": [
+        "G\u00e9rard de Selwyn",
+        "Ren\u00e9e de Saint-M\u00e9ran",
+        "Marquis de Saint-M\u00e9ran",
+        "Marquise de Saint-M\u00e9ran",
+        "Comte de Salvieux",
+        "Saltport"
+      ],
+      "fact": "At the same hour as Corin's feast, wealthy twenty-seven-year-old G\u00e9rard de Selwyn, Saltport's Deputy Procureur du Roi, celebrates his betrothal to Ren\u00e9e de Saint-M\u00e9ran at her family's royalist mansion on the Rue du Grand Cours, joined by aristocratic guests including the Comte de Salvieux's daughter. Marrying into the fiercely anti-Bonapartist Marquis and Marquise de Saint-M\u00e9ran's family brings Selwyn major political influence and a fifty-thousand-crown dowry (potentially half a million later), with only his father's past political career threatening his ambitions.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 7",
+      "entities": [
+        "G\u00e9rard de Selwyn",
+        "Corin Halstead",
+        "Ren\u00e9e de Saint-M\u00e9ran",
+        "Saltport"
+      ],
+      "fact": "During his examination of Corin Halstead, G\u00e9rard de Selwyn initially considers Corin a noble young man and hopes to please Ren\u00e9e de Saint-M\u00e9ran by showing mercy. However, seeing the letter Corin was carrying, Selwyn realizes it would ruin his career because of his father's past politics if the procureur saw it; Selwyn burns the letter, makes Corin swear to deny its existence, quietly hands him to a police agent, and resolves to turn the letter's information into his own political fortune.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 8",
+      "entities": [
+        "Corin Halstead",
+        "G\u00e9rard de Selwyn",
+        "Ironspire Keep",
+        "Palais de Justice",
+        "Saltport"
+      ],
+      "fact": "On March 1, 1815, Corin Halstead is first locked in the prison adjoining the Palais de Justice (overlooking the Accoules clock-tower), still trusting G\u00e9rard de Selwyn's misleading words, before gendarmes take him by boat at ten o'clock that night to the island fortress prison Ironspire Keep without formal trial. Realizing Selwyn betrayed him, Corin tries to throw himself into the sea during the crossing but is overpowered and held at carbine point.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 8",
+      "entities": [
+        "Corin Halstead",
+        "Ironspire Keep",
+        "the abb\u00e9"
+      ],
+      "fact": "Inside Ironspire Keep, Corin Halstead furiously brandishes a stool and threatens to smash his jailer's brains out. Comparing Corin's outburst to another inmate\u2014an abb\u00e9 who similarly went mad\u2014the jailer calls soldiers under the governor's orders to march Corin down fifteen steps into the dark lower-tier dungeons reserved for madmen, leaving him near madness.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 9",
+      "entities": [
+        "Lyra",
+        "G\u00e9rard de Selwyn",
+        "Corin Halstead",
+        "Old Halstead"
+      ],
+      "fact": "When a weeping Lyra confronts G\u00e9rard de Selwyn pleading to know whether Corin Halstead is alive or dead, Selwyn abruptly brands Corin a great criminal who is no longer in his hands and shuts the door on her. Alone afterward, Selwyn is struck by unending, consuming remorse for sacrificing an innocent man to hide his father's political past and feed his ambition, while Old Halstead is left nearly dying of anxiety over his missing son.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapters 9\u201310",
+      "entities": [
+        "G\u00e9rard de Selwyn",
+        "Marquis de Saint-M\u00e9ran",
+        "M. de Salvieux",
+        "Ren\u00e9e de Saint-M\u00e9ran",
+        "M. de Blacas",
+        "King Louis XVIII",
+        "Paris",
+        "Tuileries"
+      ],
+      "fact": "On the evening of his betrothal, G\u00e9rard de Selwyn confers privately in the library with the Marquis de Saint-M\u00e9ran, receives a letter from M. de Salvieux, takes leave of Ren\u00e9e and her parents, and races along the Aix road to Paris by paying trebled fees. On March 3, 1815, sponsored by royal advisor M. de Blacas (a duke), Selwyn gains a private audience with King Louis XVIII in his closet at the Tuileries.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 10",
+      "entities": [
+        "G\u00e9rard de Selwyn",
+        "King Louis XVIII",
+        "M. de Blacas",
+        "Baron Dandr\u00e9",
+        "Bonaparte",
+        "Island of Elba",
+        "Tuileries"
+      ],
+      "fact": "At the Tuileries on March 3, 1815, M. de Blacas and G\u00e9rard de Selwyn warn King Louis XVIII of a brewing Bonapartist conspiracy in southern France. Although Louis XVIII initially laughs off the threat of Bonaparte landing from the Island of Elba and promises Selwyn royal gratitude, police minister Baron Dandr\u00e9 (M. Dandr\u00e9) bursts into the doorway pale, trembling, and nearly fainting with fresh news as Blacas stops Selwyn from leaving.",
+      "batch": 1,
+      "chapters": "1-10"
+    },
+    {
+      "chapter_ref": "Chapter 11",
+      "entities": [
+        "Louis XVIII",
+        "M. de Blacas",
+        "G\u00e9rard de Selwyn",
+        "Napoleon",
+        "Elba",
+        "Antibes",
+        "Gulf of Juan",
+        "Paris",
+        "Rue Saint-Jacques"
+      ],
+      "fact": "On March 3, the minister of police (baron) confirms to King Louis XVIII\u2014corroborating Duke M. de Blacas and M. de Selwyn\u2014that Napoleon ('the usurper') left Elba on February 26 and landed in France near Antibes in the Gulf of Juan on March 1. Selwyn modestly attributes his prior warning to chance so as not to humiliate the minister of police, keeping Louis XVIII's gratitude while gaining the minister as a reliable ally, though Louis XVIII's sudden inquiry into the Rue Saint-Jacques affair startles Selwyn.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapters 11\u201312",
+      "entities": [
+        "M. Vance",
+        "G\u00e9rard de Selwyn",
+        "Germain",
+        "Paris",
+        "Saltport",
+        "Rue Saint-Jacques"
+      ],
+      "fact": "M. Vance\u2014a dark-featured man of about fifty wearing a blue frock-coat decorated with the Legion of Honor\u2014is the father of Saltport royalist magistrate G\u00e9rard de Selwyn and vice-president of the Bonapartist club at No. 53 Rue Saint-Jacques in Paris. After Selwyn's servant Germain announces him, Vance mocks Selwyn for arriving in Paris on March 3 despite announcing his wedding for February 28; Selwyn claims he came to save Vance, but Vance reveals Bonapartist informants tracked Selwyn's arrival within half an hour.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 12",
+      "entities": [
+        "M. Vance",
+        "G\u00e9rard de Selwyn",
+        "Napoleon",
+        "Paris",
+        "Grenoble",
+        "Lyons",
+        "Rue Bussy",
+        "Saltport"
+      ],
+      "fact": "M. Vance accurately predicts Napoleon will march unopposed to Grenoble, reach Lyons by March 10\u201312, and enter Paris by March 20\u201325, then walks calmly past suspicious men watching Selwyn's street corner and vanishes at Rue Bussy. Pale and fearful of exposure, G\u00e9rard de Selwyn hides Vance's blue frock-coat, black cravat, and hat, breaks and burns Vance's cane, and flees back to Saltport, learning at Lyons that Bonaparte has entered Grenoble.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 13",
+      "entities": [
+        "M. Vance",
+        "G\u00e9rard de Selwyn",
+        "Napoleon",
+        "Louis XVIII",
+        "M. de Blacas",
+        "Corin Halstead",
+        "Saltport",
+        "Tuileries"
+      ],
+      "fact": "During the Hundred Days after Napoleon re-enters the Tuileries and Louis XVIII's monarchy collapses, M. Vance\u2014a former Girondin of 1793 and Senator of 1806 who is now all-powerful at Napoleon's court\u2014protects his son G\u00e9rard de Selwyn from losing office, while the king's procureur is dismissed for suspected royalism. Selwyn prudently avoids wearing the cross of the Legion of Honor brevet sent by M. de Blacas and uses all his influence to barely stifle the secret Corin Halstead had nearly divulged.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 13",
+      "entities": [
+        "M. Aldric",
+        "G\u00e9rard de Selwyn",
+        "Corin Halstead",
+        "Palais de Justice",
+        "Paris",
+        "Fenestrelles",
+        "Pignerol",
+        "Sainte-Margu\u00e9rite islands"
+      ],
+      "fact": "When M. Aldric presses G\u00e9rard de Selwyn for Corin Halstead's release and promises to keep command of his vessel waiting for Halstead, Selwyn claims Halstead was moved to the Palais de Justice and carried off a week later on high Paris authority to Fenestrelles, Pignerol, or the Sainte-Margu\u00e9rite islands. Selwyn further insists there was no formal arrest or written record, framing Halstead's disappearance as a state secret that cannot be expedited.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 13",
+      "entities": [
+        "Old Halstead",
+        "Lyra",
+        "M. Aldric",
+        "Corin Halstead",
+        "Garrick",
+        "Perrin",
+        "Catalan village",
+        "Saltport"
+      ],
+      "fact": "Following Napoleon's downfall, Garrick and Perrin (married and eight years older, sent to the frontier) are enrolled in the army, while Lyra weeps in the Catalan village and is saved from drowning herself in the sea only by her religious faith. Five months after separation from his son, Old Halstead loses all hope and dies in Lyra's arms; M. Aldric courageously pays Old Halstead's funeral expenses and small debts even though aiding the father of accused Bonapartist Corin Halstead is treated as a crime in the inflamed south.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 14",
+      "entities": [
+        "Corin Halstead",
+        "Master Torin",
+        "Louis XVIII",
+        "Antoine",
+        "Ham",
+        "Ironspire Keep"
+      ],
+      "fact": "A year after Louis XVIII's restoration, on July 30, 1816, the inspector-general of prisons inspects the fortress dungeons (Ironspire Keep) and visits prisoner No. 27, Master Torin ('the mad abb\u00e9'), who is in his fifth year of captivity and is deemed insane for drawing geometrical circles and offering progressively up to five million francs from a claimed treasure for release. After Corin Halstead marks July 30, 1816 on his wall and waits in vain for freedom, the governor transfers a year later to the fortress at Ham with Halstead's jailer, and the new governor reduces all fifty prisoners to cell numbers, making Corin Halstead 'number 34.'",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapters 15\u201316",
+      "entities": [
+        "Corin Halstead",
+        "Master Torin",
+        "Ironspire Keep"
+      ],
+      "fact": "After enduring severe isolation as prisoner number 34, Corin Halstead hears digging through his dungeon wall, communicates by knocks, and widens an opening until the floor gives way and Master Torin (No. 27)\u2014a learned Italian abb\u00e9 aged 60\u201365 with a long black beard and suffering-blanched hair\u2014climbs into his cell. Although Torin's years of excavating stone and hiding rubble inside a broken staircase broke into another cell rather than freedom, the two prisoners form an immediate bond, and Torin shows Halstead his clandestine scholarship, including pens collected on Wednesdays, Fridays, and Saturdays and ink made from chimney soot dissolved in Sunday wine or his own blood.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 17",
+      "entities": [
+        "Master Torin",
+        "Corin Halstead",
+        "G\u00e9rard de Selwyn",
+        "M. Vance",
+        "Queen of Etruria"
+      ],
+      "fact": "In Master Torin's cell\u2014where Torin tells exact time from sunlight and geometrical wall lines\u2014Torin uncovers the conspiracy behind Corin Halstead's imprisonment. Upon learning that deputy de Selwyn feigned sympathy, destroyed Halstead's compromising letter, and forced Halstead to swear never to utter the addressee's name 'Vance,' Torin (who knew the former Revolutionary Girondin Vance at the court of the Queen of Etruria) exposes the truth: Vance is de Selwyn's father, proving de Selwyn betrayed and imprisoned Halstead to conceal his father's link and protect himself.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapters 17\u201318",
+      "entities": [
+        "Corin Halstead",
+        "Master Torin",
+        "Ironspire Keep"
+      ],
+      "fact": "After an attack of catalepsy leaves Master Torin an invalid with the use of only his left arm and unable to escape, Corin Halstead vows not to abandon him and stays behind to care for him while he lives. At Torin's direction, Halstead fills in their excavation beneath the soldier's gallery to avoid discovery and separation; deeply moved by Halstead's disinterested devotion, the celibate abb\u00e9 spiritually adopts Halstead as his son.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 18",
+      "entities": [
+        "Master Torin",
+        "Corin Halstead",
+        "Spada",
+        "C\u00e6sar",
+        "Monte Cristo",
+        "Island of Silvercrest"
+      ],
+      "fact": "Having tested Corin Halstead's character and loyalty, Master Torin reveals a half-burnt paper inscribed with Gothic characters proving his treasure is real and declares half of it belongs to Halstead. Torin recounts how C\u00e6sar and the pope poisoned the wealthy Spada and Spada's nephew (blaming mushrooms) to seize the estate, finding only a breviary with gold corners, a brief will, and a few thousand crowns while missing the hidden hoard of gold and jewels concealed on an island (referred to as Monte Cristo in Chapter 18 and Island of Silvercrest in Chapter 19).",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 19",
+      "entities": [
+        "Corin Halstead",
+        "Master Torin",
+        "Island of Silvercrest",
+        "Pianosa",
+        "Corsica",
+        "Elba"
+      ],
+      "fact": "Master Torin estimates the Spada fortune at thirteen or fourteen million francs and imagines all the good it can do for friends, whereas Corin Halstead remembers his sworn oath of vengeance and broods on the harm such wealth can inflict on his enemies. Halstead recognizes the Island of Silvercrest as a deserted, conical volcanic rock twenty-five miles from Pianosa between Corsica and Elba, draws a plan of the island for Torin, and receives Torin's instructions for recovering the treasure.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 19",
+      "entities": [
+        "Master Torin",
+        "Corin Halstead",
+        "Island of Silvercrest",
+        "Ironspire Keep",
+        "Hy\u00e8res"
+      ],
+      "fact": "Master Torin suffers a third, fatal convulsive attack; in his dying moments he blesses Corin Halstead as his son and affirms that the Spada treasure truly lies in the depths of the inner cavern on Silvercrest, urging Halstead to claim it if he escapes. Because the man who would have performed his requiem is away on a week's trip to Hy\u00e8res, the governor, doctor, and turnkeys place Torin's corpse in a canvas sack for burial at ten or eleven o'clock that evening and leave the cell unattended, letting Halstead emerge from the tunnel.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 20",
+      "entities": [
+        "Corin Halstead",
+        "Master Torin",
+        "Ironspire Keep"
+      ],
+      "fact": "Overwhelmed by solitude beside Master Torin's shrouded body in Ironspire Keep, Corin Halstead briefly contemplates provoking his own execution before attempting an escape by taking Torin's place in the canvas burial sack and hoping the jailer misses the switch at the seven o'clock supper, expecting to dig out of an earthen grave at night. Instead, the two grave-diggers bind a thirty-six-pound shot to his feet and hurl him off the rocks into the icy waves, revealing that the sea itself is the cemetery of the Ironspire Keep.",
+      "batch": 2,
+      "chapters": "11-20"
+    },
+    {
+      "chapter_ref": "Chapter 21",
+      "entities": [
+        "Corin Halstead",
+        "Ironspire Keep",
+        "Saltport",
+        "tower of Planier"
+      ],
+      "fact": "Thrown into the sea from Ironspire Keep in a weighted burial sack, Corin Halstead rips open the sack with his knife, cuts the cord binding his legs, and dives repeatedly to evade two torch-bearing figures on the fortress rocks. Spotting a Genoese tartan sailing out of Saltport harbor between Ironspire Keep and the tower of Planier, he dons a red cap and seizes floating timbers from a wrecked fishing-vessel to pose as a shipwrecked sailor and intercept the ship.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 21",
+      "entities": [
+        "Corin Halstead",
+        "Jacopo",
+        "Ironspire Keep",
+        "Leghorn",
+        "Lyra",
+        "Bramwell",
+        "Garrick",
+        "Selwyn"
+      ],
+      "fact": "Aboard the Genoese tartan fleeing toward Leghorn, Corin Halstead learns from his new comrade Jacopo that the date is February 28, 1829\u2014fourteen years to the day since his arrest, having entered Ironspire Keep at age nineteen and escaped at thirty-three. Thinking sorrowfully of Lyra, who must believe him dead, Halstead lights up with hatred and renews his dungeon oath of implacable vengeance against Bramwell, Garrick, and Selwyn.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 22",
+      "entities": [
+        "Corin Halstead",
+        "La Jeune Am\u00e9lie",
+        "Ironspire Keep",
+        "Master Torin",
+        "Cardinal Spada",
+        "Aleria",
+        "Island of Silvercrest"
+      ],
+      "fact": "Corin Halstead realizes that the Genoese tartan La Jeune Am\u00e9lie is a smuggling vessel whose multilingual patron initially distrusts him as a customs spy until Halstead's skillful seamanship\u2014and a plume of smoke and distant report from the bastion of Ironspire Keep\u2014reassure him. Carrying his late mentor Master Torin's memorized copy of Cardinal Spada's letter, Halstead waits patiently along the coast past Aleria until the patron selects the deserted, neutral Island of Silvercrest as a smuggling landing site.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 23",
+      "entities": [
+        "Corin Halstead",
+        "Island of Silvercrest",
+        "Jacopo",
+        "La Jeune Am\u00e9lie",
+        "Master Torin"
+      ],
+      "fact": "Landing on the Island of Silvercrest with Jacopo and the smugglers of La Jeune Am\u00e9lie, Corin Halstead trusts that the wise, unerring Master Torin could not be mistaken about the hidden treasure and feigns a disabling injury so the crew leaves him behind alone with supplies, a gun, and a pickaxe. Struck by the unexpected friendship and devotion of the departing smugglers, Halstead waits until the tartan sails out of sight before rising agilely to pursue the marked rocks.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 24",
+      "entities": [
+        "Corin Halstead",
+        "Island of Silvercrest",
+        "Cardinal Spada",
+        "Alexander VI"
+      ],
+      "fact": "On the Island of Silvercrest, Corin Halstead breaks into a granite cavern and, following Cardinal Spada's will ('in the farthest angle of the second opening'), pierces a masked wall into a hidden second grotto containing the Spada fortune. He counts 1,000 gold ingots weighing two to three pounds each, 25,000 crowns worth about 80 francs each bearing effigies of Alexander VI and his predecessors, and ten double handfuls of pearls, diamonds, and mounted gems.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 25",
+      "entities": [
+        "Corin Halstead",
+        "Island of Silvercrest",
+        "Genoa",
+        "Jacopo"
+      ],
+      "fact": "After pocketing gems and camouflaging the secret cave on the Island of Silvercrest with rocks, sand, and wild myrtle and flowering thorn, Corin Halstead returns to society to claim the power of wealth. He later sails a fast yacht from Genoa to Silvercrest in thirty-five hours, loads the entire treasure into its secret locker, spends a week mastering the vessel, and meets Jacopo on the eighth day\u2014arriving in a boat Halstead had given him\u2014with mournful answers to Corin's inquiries.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 25",
+      "entities": [
+        "Corin Halstead",
+        "Saltport",
+        "All\u00e9es de Meilhan",
+        "Catalans",
+        "Porte d'Aix"
+      ],
+      "fact": "Appearing in Saltport as an unidentified stranger, Corin Halstead secures instant possession of two small chambers on the All\u00e9es de Meilhan and spends over an hour in a poor fisherman's hut in the village of the Catalans asking after people dead or gone for fifteen to sixteen years. The next day, the fisherman's family receives a lavish gift of a new fishing-boat with two seines and a tender, while Halstead issues orders to a sailor and rides out of Saltport through the Porte d'Aix.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapters 26\u201327",
+      "entities": [
+        "Corin Halstead",
+        "Perrin",
+        "La Carconte",
+        "Pont du Gard Inn",
+        "Beaucaire",
+        "Bellegarde",
+        "Paris"
+      ],
+      "fact": "Disguised as an Italian abb\u00e9 claiming to have attended Corin Halstead on his prison deathbed, Halstead visits the innkeeper Perrin and his wife La Carconte at the Pont du Gard Inn between Beaucaire and Bellegarde. After Perrin bars the door and extracts a vow of priestly secrecy out of dread of the rich and powerful culprits, he confesses the conspiracy against Corin\u2014revealing that old Halstead died of hunger\u2014and receives a diamond La Carconte values at 50,000 francs, which Perrin rushes to have Paris jewellers appraise at the Beaucaire fair.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 27",
+      "entities": [
+        "Perrin",
+        "La Carconte",
+        "Pont du Gard Inn",
+        "Garrick",
+        "Bramwell",
+        "Baron Bramwell",
+        "Corin Halstead",
+        "Saltport",
+        "M. Aldric",
+        "Madame de Nargonne",
+        "M. de Servieux",
+        "Rue du Mont-Blanc"
+      ],
+      "fact": "Perrin tells the disguised abb\u00e9 at the Pont du Gard Inn that while he and his fever-stricken wife La Carconte face destitution, Garrick and Bramwell are rolling in wealth. Bramwell\u2014the chief instigator of Corin Halstead's betrayal\u2014left Saltport on M. Aldric's unwitting recommendation to become cashier in a Spanish bank, made a fortune in the French army commissariat during the war with Spain, multiplied it speculating in the funds, married his banker's daughter and later the widow Madame de Nargonne (daughter of royal chamberlain M. de Servieux), and became the millionaire Baron Bramwell residing on the Rue du Mont-Blanc.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 28",
+      "entities": [
+        "Corin Halstead",
+        "Pont du Gard Inn",
+        "Saltport",
+        "Thomson & French",
+        "Rome",
+        "Aldric & Son",
+        "M. Aldric",
+        "M. de Boville",
+        "Rue de Nouailles"
+      ],
+      "fact": "The day after leaving the Pont du Gard Inn, Corin Halstead arrives in Saltport disguised as an Englishman\u2014chief clerk of Thomson & French of Rome, which holds roughly 100,000 francs loaned on securities to Aldric & Son. Saltport's mayor (himself a 10,000-franc creditor) confirms that M. Aldric has lost four or five vessels and endured three or four bankruptcies over four or five years while remaining scrupulously honorable, and refers the clerk to prison inspector M. de Boville at No. 15, Rue de Nouailles, who holds 200,000 francs with Aldric.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 28",
+      "entities": [
+        "Corin Halstead",
+        "Saltport",
+        "Thomson & French",
+        "Master Torin",
+        "M. de Boville",
+        "M. Aldric",
+        "Bonaparte",
+        "Bramwell",
+        "La R\u00e9serve"
+      ],
+      "fact": "In Saltport, Corin Halstead (as Thomson & French's English clerk, noted as Master Torin's pupil) buys out prison inspector M. de Boville's 200,000-franc claim against M. Aldric in cash in exchange for inspecting the prison register. While de Boville describes Corin Halstead as a dangerous emissary of Bonaparte who dug a fifty-foot tunnel to Master Torin's dungeon and used Master Torin's fatal attack of catalepsy to escape, Halstead secretly pockets Bramwell's original written accusation from La R\u00e9serve, postmarked 'Saltport, 27th February, delivery 6 o'clock, P.M.'",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 29",
+      "entities": [
+        "Aldric & Son",
+        "Saltport",
+        "Cocles",
+        "Emmanuel",
+        "M. Aldric",
+        "Julie",
+        "Seawarden"
+      ],
+      "fact": "The Saltport warehouse of Aldric & Son has sunk into gloom and ruin, with only two loyal clerks left: Cocles ('Cock-eye'), an old one-eyed cashier turned devoted servant who is inflexible only about arithmetic, and Emmanuel, a young clerk in love with M. Aldric's daughter Julie who refuses his friends' urging to leave. During the English clerk's visit to M. Aldric, Julie enters in tears to announce that Aldric's ship, the Seawarden, has sunk, though its crew was saved by another vessel.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 29",
+      "entities": [
+        "Corin Halstead",
+        "Thomson & French",
+        "M. Aldric",
+        "Julie",
+        "Sinbad the Sailor",
+        "Emmanuel",
+        "Penelon"
+      ],
+      "fact": "Acting as agent of Thomson & French, Corin Halstead destroys M. Aldric's old bills and grants the desperate ship-owner a three-month extension, earning Aldric's overwhelming gratitude. Meeting Julie on the staircase, Halstead makes her swear to obey a future letter signed 'Sinbad the Sailor' however strange it seems, expresses hope that Heaven will reward her with Emmanuel as her husband\u2014making her blush\u2014and summons the employee Penelon in the courtyard to speak with him.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 30",
+      "entities": [
+        "Thomson & French",
+        "Cocles",
+        "M. Aldric",
+        "Julie",
+        "Emmanuel",
+        "Rue du Mus\u00e9e"
+      ],
+      "fact": "Although Thomson & French's three-month extension on nearly 300,000 francs lets Cocles pay immediate bills punctually, other creditors press M. Aldric relentlessly over upcoming obligations (including 50,000 francs on the 15th and 32,500 francs on the 30th). When Julie receives the secret letter warning her to go alone to ensure her father's safety, she confides in Emmanuel rather than her mother or brother; Emmanuel urges her to obey and promises to wait on guard at the corner of the Rue du Mus\u00e9e to protect her.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 30",
+      "entities": [
+        "M. Aldric",
+        "Saltport",
+        "Corin Halstead",
+        "Jacopo"
+      ],
+      "fact": "Once M. Aldric is saved from ruin in Saltport\u2014weeping with joy amid a cordial crowd and looking skyward to thank his unknown benefactor\u2014Corin Halstead watches contentedly from hiding, quietly blessing Aldric while keeping his gratitude obscured. Slipping down to the harbor, Halstead hails Jacopo three times, boards his splendidly fitted yacht, and puts out to sea, bidding farewell to kindness, humanity, and gratitude and declaring that having recompensed the good for Heaven, the god of vengeance now grants him the power to punish the wicked.",
+      "batch": 3,
+      "chapters": "21-30"
+    },
+    {
+      "chapter_ref": "Chapter 31",
+      "entities": [
+        "Viscount Albert de Blackridge",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Signor Pastrini",
+        "H\u00f4tel de Londres",
+        "Florence",
+        "Naples",
+        "Rome",
+        "Elba"
+      ],
+      "fact": "In early 1838, Parisian aristocrats Viscount Albert de Blackridge and Baron Franz d\u2019\u00c9pinay meet in Florence and arrange to attend the Roman Carnival together, with Franz (who has lived in Italy for three to four years) serving as Albert's guide. They book two rooms and a parlor at Signor Pastrini's H\u00f4tel de Londres on Rome's Piazza di Spagna; before regrouping in Rome, Albert travels to Naples while Franz sails from Leghorn to Porto-Ferrajo on the Island of Elba, having already visited Corsica.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 31\u201332",
+      "entities": [
+        "Baron Franz d\u2019\u00c9pinay",
+        "Sinbad the Sailor",
+        "Gaetano",
+        "Silvercrest",
+        "Porto-Vecchio",
+        "Corsica"
+      ],
+      "fact": "On the island of Silvercrest, Baron Franz d\u2019\u00c9pinay is blindfolded by a yacht's sentinel and crew and escorted into a hidden subterranean palace\u2014reputedly opened by a magic word rather than a key\u2014where he dines with a mysterious smuggler chief calling himself Sinbad the Sailor and takes hashish, experiencing vivid hallucinations before waking alone in an empty grotto. The following day, Franz fails to locate any entrance to the palace and watches Sinbad's yacht sail toward Porto-Vecchio in Corsica instead of Malaga; his boatman Gaetano remarks that Sinbad fears neither God nor Satan and is detouring to land two Corsican brigands from his crew.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 33\u201334",
+      "entities": [
+        "Signor Pastrini",
+        "Cucumetto",
+        "Carlini",
+        "Rita",
+        "Vampa",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Viscount Albert de Blackridge",
+        "Rome"
+      ],
+      "fact": "In Rome, Signor Pastrini warns Baron Franz d\u2019\u00c9pinay and Viscount Albert de Blackridge about local bandits, recounting how bandit chief Cucumetto allowed his follower Carlini to claim the corpse of a captive woman named Rita at gunpoint shortly before Rita's father arrived at midnight with a 300-piastre ransom. Pastrini also describes the bandit Vampa\u2014who operates around Albano, Tivoli, and La Riccia, takes refuge aboard smugglers' and fishermen's vessels, and kills prisoners by pistol or dagger one hour past their ransom deadline\u2014causing Franz to suspect an alliance between Roman brigands and his smuggler host of Silvercrest.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 34\u201335",
+      "entities": [
+        "Count of Silvercrest",
+        "Sinbad the Sailor",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Viscount Albert de Blackridge",
+        "Signor Pastrini",
+        "Colosseum",
+        "Teatro Argentina",
+        "Rome"
+      ],
+      "fact": "When Signor Pastrini cannot secure a carriage or Corso window for the last three days of the Roman Carnival, a wealthy neighbor at the H\u00f4tel de Londres offers assistance and welcomes Viscount Albert de Blackridge and Baron Franz d\u2019\u00c9pinay into his lavishly furnished apartments. When the neighbor enters as the Count of Silvercrest, Franz recognizes him as the mysterious visitor to the Colosseum, the occupant of a box at the Teatro Argentina, and Sinbad the Sailor\u2014his smuggler host on the island of Silvercrest\u2014though Franz keeps this recognition to himself.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 35\u201336",
+      "entities": [
+        "Count of Silvercrest",
+        "Andrea",
+        "Peppino",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Viscount Albert de Blackridge",
+        "Piazza del Popolo",
+        "Corso"
+      ],
+      "fact": "After speaking privately with a man dressed as a penitent and walking down the Corso to check on orders he gave, the Count of Silvercrest persuades Viscount Albert de Blackridge and Baron Franz d\u2019\u00c9pinay to witness the execution of Andrea\u2014condemned for murdering a churchman who raised him like a son\u2014on the Piazza del Popolo. As Andrea is struck down with a mace and killed, Franz nearly faints and Albert shuts his eyes, while the Count watches erect and triumphant; amid the distraction, Andrea's fellow captive Peppino slips away into the crowd just as the bell of Monte Citorio rings to begin the Carnival.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 36",
+      "entities": [
+        "Count of Silvercrest",
+        "Viscount Albert de Blackridge",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Rome"
+      ],
+      "fact": "Demonstrating immense wealth and broad familiarity with international literature, the Count of Silvercrest places his carriage entirely at the disposal of Viscount Albert de Blackridge and Baron Franz d\u2019\u00c9pinay for the remainder of the Roman Carnival, noting that he owns three or four additional carriages.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 36\u201337",
+      "entities": [
+        "Viscount Albert de Blackridge",
+        "Baron Franz d\u2019\u00c9pinay",
+        "church of San Giacomo",
+        "Via Macello",
+        "H\u00f4tel de Londres"
+      ],
+      "fact": "On the closing night of the Roman Carnival during the moccoletto torch celebration, Viscount Albert de Blackridge punches aside maskers trying to take his torch near the church of San Giacomo, then lets a masked figure dressed as a peasant woman snatch his torch and walks away arm-in-arm with her into the Via Macello. After the bells extinguish all torches and Albert fails to return to the H\u00f4tel de Londres by eleven o'clock, Baron Franz d\u2019\u00c9pinay grows alarmed.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 37",
+      "entities": [
+        "Count of Silvercrest",
+        "Viscount Albert de Blackridge",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Vampa",
+        "Ali",
+        "Catacombs of St. Sebastian",
+        "Duke of Bracciano"
+      ],
+      "fact": "When Baron Franz d\u2019\u00c9pinay turns to the Count of Silvercrest for help after Viscount Albert de Blackridge's Carnival disappearance, the Count already knows Albert is held in the Catacombs of St. Sebastian and assures Franz that Albert will suffer only fright. Ordering pistols removed from his always-ready carriage and having his Arabic-speaking servant Ali drive at half-past twelve, the Count secures Albert's release from the bandit Vampa\u2014Albert casually lights his cigar at Vampa's torch\u2014and brings Albert and Franz to the Duke of Bracciano's ball by two in the morning, where Albert waltzes with an Italian countess he previously met at the Teatro Argentina.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 37\u201338",
+      "entities": [
+        "Count of Silvercrest",
+        "Viscount Albert de Blackridge",
+        "Baron Franz d\u2019\u00c9pinay"
+      ],
+      "fact": "Baron Franz d\u2019\u00c9pinay observes two unsettling physical reactions involving the Count of Silvercrest: the Count visibly shudders when forced to give his hand to Viscount Albert de Blackridge, and when shaking hands with Franz and Albert at parting the next day, the Count's hand feels as cold and icy as a corpse, making Franz shudder unconsciously.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 38",
+      "entities": [
+        "Viscount Albert de Blackridge",
+        "Count of Silvercrest",
+        "Baron Franz d\u2019\u00c9pinay",
+        "Paris",
+        "No. 27, Rue du Helder",
+        "Naples",
+        "Venice"
+      ],
+      "fact": "Following his rescue from Vampa, Viscount Albert de Blackridge tells the Count of Silvercrest he owes him his life, while the Count lightly minimizes the service as saving Albert 20,000 francs in travelling expenses. Before parting\u2014the Count leaving for Naples, Baron Franz d\u2019\u00c9pinay travelling to Venice to stay in Italy another year or two, and Albert returning to Paris\u2014Albert secures the Count's word of honor and leaves a penciled calling card fixing their Paris rendezvous for May 21 at half-past ten in the morning at No. 27, Rue du Helder.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 38",
+      "entities": [
+        "Baron Franz d\u2019\u00c9pinay",
+        "Viscount Albert de Blackridge",
+        "Count of Silvercrest"
+      ],
+      "fact": "Baron Franz d\u2019\u00c9pinay views the Count of Silvercrest with a mix of strange fascination and terror, refusing to leave Albert alone with him and calling the Count a singular personage, whereas Viscount Albert de Blackridge dismisses Franz's misgivings and insists the Count is a philanthropist worthy of the Monthyon prize.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 39",
+      "entities": [
+        "Viscount Albert de Blackridge",
+        "Count of Blackridge",
+        "Countess of Blackridge",
+        "No. 27, Rue du Helder",
+        "Paris"
+      ],
+      "fact": "In Paris at No. 27, Rue du Helder, Viscount Albert de Blackridge occupies a private corner pavilion overlooking the street, courtyard, and garden, situated beside the grand imperial-style residence of his parents, the Count and Countess of Blackridge\u2014chosen by his mother so her only son can enjoy independence while remaining close. On the morning of May 21, 1838, Albert prepares to host the Count of Silvercrest for breakfast and asks permission to introduce him to the Countess of Blackridge at three o'clock.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapters 39\u201340",
+      "entities": [
+        "Viscount Albert de Blackridge",
+        "Madame Bramwell",
+        "M. Bramwell",
+        "Rosa",
+        "Lucien Debray",
+        "Beauchamp",
+        "Paris"
+      ],
+      "fact": "In Parisian society, Viscount Albert de Blackridge accepts an Opera-box invitation from Madame Bramwell\u2014wife of M. Bramwell, a deputy who votes with the opposition in the Chamber of Deputies\u2014and arranges a late supper with Rosa after the Opera. For his May 21 breakfast, Albert hosts Lucien Debray, a ministerial private secretary newly honored with the rank of commander, alongside the political journalist Beauchamp, who belongs to the opposition and trades sharp political banter with Debray.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 40",
+      "entities": [
+        "Count of Silvercrest",
+        "Viscount Albert de Blackridge",
+        "Lucien Debray",
+        "Beauchamp",
+        "Baron de Ch\u00e2teau-Renaud",
+        "Maximilian Aldric",
+        "Paris"
+      ],
+      "fact": "Arriving punctually on May 21 at No. 27, Rue du Helder for his first visit to Paris, the Count of Silvercrest impresses Albert de Blackridge's guests\u2014Lucien Debray, Beauchamp, Baron de Ch\u00e2teau-Renaud, and Maximilian Aldric\u2014with his poised air and temperate habits. Claiming ignorance of French manners after following Eastern, Turkish, Italian, and Arabian customs across cities including Naples, Milan, Valencia, and Constantinople, the Count wins extraordinary admiration from Baron de Ch\u00e2teau-Renaud.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 40",
+      "entities": [
+        "Count of Silvercrest",
+        "Lucien Debray",
+        "Beauchamp",
+        "Viscount Albert de Blackridge",
+        "Maximilian Aldric",
+        "Baron de Ch\u00e2teau-Renaud",
+        "Rue Meslay, No. 14"
+      ],
+      "fact": "After breakfast at No. 27, Rue du Helder, Lucien Debray vows to alert his minister and spend 50,000 francs from the three-million-franc police budget to investigate the Count of Silvercrest's true identity, while Beauchamp skips M. Bramwell's Chamber speech to write about the Count\u2014prompting Albert de Blackridge to beg Beauchamp not to rob him of the credit of introducing the Count to Paris. Before departing with Baron de Ch\u00e2teau-Renaud, Maximilian Aldric hands the Count his card and receives the Count's promise to visit Rue Meslay, No. 14, leaving the Count of Silvercrest alone with Albert de Blackridge.",
+      "batch": 4,
+      "chapters": "31-40"
+    },
+    {
+      "chapter_ref": "Chapter 41",
+      "entities": [
+        "Count of Silvercrest",
+        "Albert",
+        "Count of Blackridge",
+        "Countess of Blackridge",
+        "Paris",
+        "Chamber of Peers"
+      ],
+      "fact": "In Paris, Albert introduces the Count of Silvercrest to his father, the Count of Blackridge\u2014a general and member of the Chamber of Peers\u2014after Silvercrest astounds Albert with his expert knowledge of art, archaeology, mineralogy, and natural history. Blackridge is charmed by Silvercrest, urges him to adopt France, and offers to take him to the Chamber; afterward, Albert's mother (the Countess of Blackridge) falls into a deep, silent reverie on hearing of Silvercrest, while Albert feels mild annoyance that Silvercrest's horses outclass his own.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 42",
+      "entities": [
+        "Count of Silvercrest",
+        "Ali",
+        "M. Bertuccio",
+        "Champs-\u00c9lys\u00e9es",
+        "Rue de Ponthieu",
+        "Auteuil",
+        "Paris"
+      ],
+      "fact": "The Count of Silvercrest moves into an isolated Paris town house on the Champs-\u00c9lys\u00e9es (with a rear entrance on Rue de Ponthieu) chosen by his devoted servant Ali, drawing intense Parisian attention with horses costing 20,000 francs each. Silvercrest also signs the notary's deed for a long-abandoned house at Auteuil at the gates of Paris; despite his steward M. Bertuccio's frantic attempts to steer him to Enghien, Fontenay-aux-Roses, or Bellevue and livid horror at the order, Silvercrest forces Bertuccio to accompany him to live at Auteuil.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 43",
+      "entities": [
+        "Count of Silvercrest",
+        "M. Bertuccio",
+        "M. de Selwyn",
+        "Marquis of Saint-M\u00e9ran",
+        "Abb\u00e9 Busoni",
+        "Auteuil",
+        "Rue de la Fontaine, No. 28",
+        "N\u00eemes"
+      ],
+      "fact": "At Rue de la Fontaine, No. 28 in Auteuil, Silvercrest walks straight to a clump of trees by a plane-tree in the garden, where a terrified Bertuccio begs him to step away from the exact spot \"where he fell.\" Telling Silvercrest that his cloaked figure in the moonlight reminds him of M. de Selwyn, Bertuccio declares that M. de Selwyn\u2014the former royal attorney at N\u00eemes who married the Marquis of Saint-M\u00e9ran's daughter and enjoys a spotless reputation as a rigid, upright magistrate\u2014was a villain, adding that proof once existed and might be recovered, and agrees to tell Silvercrest more than Abb\u00e9 Busoni knew.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 44",
+      "entities": [
+        "M. Bertuccio",
+        "Count of Silvercrest",
+        "Rogliano",
+        "Cap Corse",
+        "Corsica",
+        "Elba",
+        "Waterloo"
+      ],
+      "fact": "Beginning his story to Silvercrest, Bertuccio traces his vendetta to 1815 in the village of Rogliano at the extremity of Cap Corse in Corsica. Orphaned at age five, Bertuccio was raised like a son by his elder brother\u2014a lieutenant in a Corsican regiment under the emperor who married in 1814, rejoined the army after the return from Elba, was slightly wounded at Waterloo, retired beyond the Loire, and wrote home that he was returning once the army disbanded.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 44",
+      "entities": [
+        "M. Bertuccio",
+        "Benedetto",
+        "Wasilio",
+        "Corsica"
+      ],
+      "fact": "In his account to Silvercrest, Bertuccio describes raising a blond, light-haired boy named Benedetto in Corsica alongside Bertuccio's overly indulgent sister-in-law as foster-mother. From infancy Benedetto displayed a malicious, thieving nature\u2014preferring stolen chestnuts over purchased fruits\u2014and around age five or six was linked to a louis missing from neighbor Wasilio's unlocked purse before disappearing all day and returning dragging a monkey.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapters 44-45",
+      "entities": [
+        "Perrin",
+        "La Carconte",
+        "M. Joannes",
+        "Beaucaire",
+        "M. Bertuccio"
+      ],
+      "fact": "Bertuccio's narrative also recounts a stormy night at a tavern near Beaucaire run by Perrin and his wife La Carconte, who sit anxiously over gold and bank-notes scattered on a table when the rain-drenched jeweller M. Joannes returns to accept their hospitality for the night. While Perrin sinks pale and breathless into his chair, La Carconte smiles horridly, double-locks the door behind Joannes, assures him no other guests are present, and insists on lodging him in their own overhead bedroom.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 45",
+      "entities": [
+        "M. Bertuccio",
+        "Abb\u00e9 Busoni",
+        "Saltport",
+        "Auteuil"
+      ],
+      "fact": "Bertuccio relates that he was imprisoned and awaiting trial at the assizes three months and five days after the life-threatening events involving the diamond when, on September 8, Abb\u00e9 Busoni\u2014having learned of his imprisonment at Saltport\u2014visited him in jail. Busoni corroborated the entire diamond story and believed him completely, moving Bertuccio to make a full confession under the seal of confession detailing the Auteuil affair and every transaction of his life.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapters 45, 49",
+      "entities": [
+        "Count of Silvercrest",
+        "Seraphina",
+        "Ali",
+        "M. Bertuccio",
+        "Epirus",
+        "Italy",
+        "Paris"
+      ],
+      "fact": "Silvercrest orders Bertuccio to keep his Greek servants isolated from the French staff shortly before Seraphina\u2014a nineteen- or twenty-year-old Greek woman from Epirus who was his companion in Italy\u2014arrives in a gold-embroidered green silk mantle and is escorted by Ali to her apartments. When Seraphina asks whether he is no longer her master and she no longer his slave, Silvercrest reminds her she is now in France and promises to care for her youth as a father loves a child, but Seraphina insists her love for him surpasses filial love: her father died and she lived, whereas if Silvercrest died, she would die too.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 46",
+      "entities": [
+        "Baron Bramwell",
+        "Count of Silvercrest",
+        "Champs-\u00c9lys\u00e9es",
+        "Chauss\u00e9e d'Antin",
+        "Paris"
+      ],
+      "fact": "Baron Bramwell, a wealthy, cunning banker residing in an ostentatious Chauss\u00e9e d'Antin mansion, visits Silvercrest's Champs-\u00c9lys\u00e9es house to investigate the foreigner holding an order for unlimited credit on his bank, only to be refused entry. Suspecting a hoax despite verifying that Silvercrest owns the house, Bramwell later receives Silvercrest in his gaudy white-and-gold drawing-room\u2014containing mere copies of Albano and Fattore passed off to the banker as originals\u2014hoping to intimidate him with luxury.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapters 46-47",
+      "entities": [
+        "Madame Bramwell",
+        "Baron Bramwell",
+        "Lucien Debray",
+        "Marquis of Nargonne",
+        "Count of Silvercrest",
+        "M. de Blackridge"
+      ],
+      "fact": "Baron Bramwell explains that his wife, Madame Bramwell (n\u00e9e De Servi\u00e8res), comes from one of France's oldest noble families and was formerly married to Colonel the Marquis of Nargonne, while M. Lucien Debray\u2014private secretary to the Minister of the Interior\u2014is a close family friend whom Silvercrest already met at M. de Blackridge's house. The only tasteful room in the Bramwell mansion is Madame Bramwell's pink-satin octagonal boudoir, decorated entirely by her and Debray, into which Baron Bramwell is never allowed unless ushering in a more welcome visitor.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 46",
+      "entities": [
+        "Albert",
+        "Count of Silvercrest",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Rome",
+        "Italy"
+      ],
+      "fact": "During his meeting with Baron Bramwell, Silvercrest mentions that he spent considerable time with the young Viscount of Blackridge (Albert) during the Carnival at Rome. Bramwell recalls that Albert amused Madame Bramwell and Bramwell's daughter upon returning from Italy by recounting a miraculous escape from bandits hidden in Roman ruins.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 47",
+      "entities": [
+        "Count of Silvercrest",
+        "Ali",
+        "Madame de Selwyn",
+        "M. de Selwyn",
+        "Albert",
+        "Ch\u00e2teau-Renaud",
+        "Lucien Debray",
+        "Beauchamp",
+        "Auteuil",
+        "No. 30 Avenue des Champs-\u00c9lys\u00e9es"
+      ],
+      "fact": "Executing a planned scheme at Auteuil with his Nubian servant Ali stationed at the street corner, Silvercrest deals with a runaway carriage drawn by wild horses carrying Madame de Selwyn (H\u00e9lo\u00efse) and a child of seven or eight. The Auteuil adventure makes Silvercrest the hero of Parisian society\u2014spread by Albert, Ch\u00e2teau-Renaud at the Jockey Club, Debray at the minister's salons, and a twenty-line article in Beauchamp's journal\u2014leading H\u00e9lo\u00efse to insist on meeting him again and compelling M. de Selwyn to drive formally that same night to No. 30 Avenue des Champs-\u00c9lys\u00e9es.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 48",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Count of Silvercrest",
+        "Paris"
+      ],
+      "fact": "M. de Selwyn\u2014a formidable Paris procureur and magistrate who has maintained eminence across shifting royal regimes, respected as nearly a diplomatist yet genuinely liked by almost no one, with a young wife and an eighteen-year-old daughter from his first marriage\u2014makes the rare social concession of calling on Silvercrest. In their philosophical clash, Silvercrest coldly compares himself to extraordinary agents of Providence (\"the angel of the Lord\" and Attila, \"the hammer of God\"), astonishing Selwyn and making him wonder if the wealthy count is a mystic or a madman.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 48",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Count of Silvercrest",
+        "Seraphina",
+        "Rue Meslay"
+      ],
+      "fact": "During their interview, M. de Selwyn deduces that his own father committed a hidden fault punished solely by God's justice, prompting Silvercrest to keep an outward smile while stifling an agonizing inward groan. After Selwyn departs expressing esteem and naming Madame de Selwyn an \"eternal friend,\" Silvercrest sighs in revulsion, calling the magistrate \"poison\" and turning to Seraphina and his Rue Meslay acquaintances as the \"antidote.\"",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapters 49-50",
+      "entities": [
+        "Count of Silvercrest",
+        "Maximilian",
+        "Julie",
+        "Emmanuel",
+        "Aldric family",
+        "Cocles",
+        "No. 7 Rue Meslay",
+        "The Little Versailles",
+        "Paris"
+      ],
+      "fact": "Seeking pure respite from the \"almost deadly warfare\" he has entered, Silvercrest visits his old acquaintances Maximilian, Julie (Madame Herbault), and Julie's husband Emmanuel\u2014the Aldric family\u2014at No. 7 Rue Meslay (\"The Little Versailles\"), a white-stone property Emmanuel profitably divided by walling off and leasing its workshops and garden pavilions. At the gate, Silvercrest recognizes the one-eyed concierge Cocles, whose dim eye fails to recognize Silvercrest after nine years.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 50",
+      "entities": [
+        "Count of Silvercrest",
+        "Corin Halstead",
+        "Maximilian",
+        "Julie",
+        "Emmanuel",
+        "Aldric family",
+        "No. 7 Rue Meslay"
+      ],
+      "fact": "When Julie and Maximilian tell Silvercrest that God sent them an \"angel\" after their bitter past sufferings, Maximilian reveals that on his deathbed their father grew certain of their secret savior's identity\u2014a dear, lost friend\u2014and died saying, \"Maximilian, it was Corin Halstead!\" Hearing the name Corin Halstead leaves Silvercrest alarmingly pale and speechless; he hastily expresses gratitude for their friendship, admitting he has yielded to his feelings for the first time in years, and departs abruptly, leaving Maximilian sure of his good heart and Julie convinced she has heard his voice before.",
+      "batch": 5,
+      "chapters": "41-50"
+    },
+    {
+      "chapter_ref": "Chapter 51",
+      "entities": [
+        "Clara",
+        "Maximilian",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Count of Silvercrest",
+        "Faubourg Saint-Honor\u00e9"
+      ],
+      "fact": "Behind M. de Selwyn's mansion in the Faubourg Saint-Honor\u00e9, Clara secretly meets Maximilian through a disused Louis XIII wrought-iron gate bordering a lucern patch. Neglected by her father M. de Selwyn and harassed by her stepmother Madame de Selwyn, Clara relies on Maximilian as her sole confidant besides her paralyzed grandfather\u2014noting that her grandfather favors Maximilian even though M. de Selwyn hates him over politics\u2014while Maximilian confesses his intense romantic love for her and promises to restrain his passion until she needs his aid. When Clara is called inside for a visit from the Count of Silvercrest, Maximilian is startled to discover that Silvercrest knows M. de Selwyn.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 52",
+      "entities": [
+        "Count of Silvercrest",
+        "Madame de Selwyn",
+        "M. de Selwyn",
+        "Clara",
+        "Edward",
+        "Adelmonte"
+      ],
+      "fact": "While procureur M. de Selwyn dines with the chancellor, the Count of Silvercrest returns his visit and meets Madame de Selwyn, her indulged young son Edward, and Clara (M. de Selwyn's daughter by his first marriage). Silvercrest holds an hour-long conversation with Madame de Selwyn on Eastern toxicology and clever poisoners who evade justice, alludes to a figure named Adelmonte whom Madame de Selwyn suspects is Silvercrest himself, and sends her a requested prescription the next morning, privately satisfied that his suggestions have found receptive ground.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 53",
+      "entities": [
+        "Count of Silvercrest",
+        "Seraphina",
+        "Count of Blackridge",
+        "Acad\u00e9mie Royale",
+        "Epirus"
+      ],
+      "fact": "At the Acad\u00e9mie Royale performance of Robert le Diable, the Count of Silvercrest occupies the former Russian ambassador's box with Seraphina, a Greek woman dressed in Eastern attire and wearing diamonds worth a million francs. After Silvercrest speaks with the Count of Blackridge\u2014who claims he served Seraphina's illustrious father and owes his fortune to him\u2014Seraphina reacts with icy horror and rage, revealing that Blackridge betrayed and sold her father to the Turks in exchange for that wealth. Silvercrest notes he heard rumors of this in Epirus, asks her to tell him the full details, and departs abruptly with her as the fourth act begins because she cannot endure remaining near Blackridge.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 53",
+      "entities": [
+        "Albert de Blackridge",
+        "Comte de Blackridge",
+        "Lyra",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Lucien Debray",
+        "Ch\u00e2teau-Renaud",
+        "Beauchamp",
+        "Countess G\u2014\u2014",
+        "Acad\u00e9mie Royale",
+        "Rue de Rivoli"
+      ],
+      "fact": "At the Acad\u00e9mie Royale opera, Albert de Blackridge attends alongside Ch\u00e2teau-Renaud and journalist Beauchamp, and visits Countess G\u2014\u2014 (who resides at 22 Rue de Rivoli and receives visitors on Saturday evenings). Lucien Debray places the minister's box at the disposal of the Comte de Blackridge; after Lyra rejects it, the Comte passes the box to wealthy banker Baron Bramwell for Baroness Bramwell and her daughter, signaling his intention to join them during the evening.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 54",
+      "entities": [
+        "Count of Silvercrest",
+        "Albert de Blackridge",
+        "Madame de Blackridge",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Lucien Debray",
+        "Champs-\u00c9lys\u00e9es",
+        "Rue de la Chauss\u00e9e d'Antin"
+      ],
+      "fact": "Albert de Blackridge visits the Count of Silvercrest at his palace-like Champs-\u00c9lys\u00e9es mansion to renew the thanks of Baronne Bramwell (n\u00e9e Hermine de Servieux) for Silvercrest's gift of horses worth 30,000 francs, accompanied by Lucien Debray, whom Silvercrest deduces is inspecting his household on behalf of Madame Bramwell from the Rue de la Chauss\u00e9e d'Antin. Albert confirms that his mother, Madame de Blackridge, strongly opposes his proposed marriage to Baron Bramwell's daughter and has scarcely visited Madame Bramwell twice in her life.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 54",
+      "entities": [
+        "Count of Silvercrest",
+        "Bertuccio",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Albert de Blackridge",
+        "Countess of Blackridge",
+        "Auteuil"
+      ],
+      "fact": "The Count of Silvercrest tells Albert de Blackridge he plans to host his banker Baron Bramwell, Madame Bramwell, M. de Selwyn, and Madame de Selwyn at his country house in Auteuil, deliberately excluding Albert and the Count and Countess of Blackridge so Madame de Blackridge will not resent him for arranging a matchmaking dinner. Silvercrest then orders his visibly uneasy steward Bertuccio to renovate the Auteuil estate and alter its yard beyond recognition while keeping both the garden and the red-damask sleeping-chamber completely untouched, refusing to reveal who the dinner guests will be.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 55",
+      "entities": [
+        "Count of Silvercrest",
+        "Major Cavalcanti",
+        "Andrea Cavalcanti",
+        "Baptistin",
+        "Avenue des Champs-\u00c9lys\u00e9es",
+        "H\u00f4tel des Princes",
+        "Rue de Richelieu",
+        "Fiesole"
+      ],
+      "fact": "After sending Bertuccio ahead to Auteuil, the Count of Silvercrest has his servant Baptistin admit Major Cavalcanti at No. 30 Avenue des Champs-\u00c9lys\u00e9es. Silvercrest leads the opportunistic older man through a fabricated story about a lost son named Andrea born to a noblewoman of Fiesole, informing him that luggage containing plain clothes, a military uniform, and medals has already been delivered to his prearranged lodgings at the H\u00f4tel des Princes on the Rue de Richelieu before preparing him to meet Andrea.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 56",
+      "entities": [
+        "Count of Silvercrest",
+        "Count Andrea Cavalcanti",
+        "Major Cavalcanti",
+        "Lord Wilmore",
+        "Sinbad the Sailor",
+        "M. Bramwell",
+        "Baptistin",
+        "the Aldrics"
+      ],
+      "fact": "Count Andrea Cavalcanti waits at the Count of Silvercrest's house with a letter of introduction signed 'Sinbad the Sailor,' whom Silvercrest identifies as his eccentric, wealthy English friend Lord Wilmore. Silvercrest promises Andrea an income of 50,000 livres per year in Paris secured by Lord Wilmore via a 5,000-franc monthly account at M. Bramwell's bank, instructs both Cavalcantis on attire and suppliers, and invites them to dine so he can introduce them to M. Bramwell. Watching them leave arm in arm, Silvercrest privately calls them impostors who are not truly father and son, and departs in disgust to visit the Aldrics.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 57",
+      "entities": [
+        "Maximilian",
+        "Clara",
+        "Madame Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "M. de Selwyn"
+      ],
+      "fact": "Delayed by a visit from Madame Bramwell and her daughter Eug\u00e9nie to M. de Selwyn's house, Clara strolls through the garden with Eug\u00e9nie to signal to Maximilian that she has not neglected him before meeting him at the iron gate. Maximilian confides his awe toward an extraordinary new acquaintance he has known for only eight or ten days\u2014believing the man can foresee and direct events and intentionally lost so Maximilian could acquire a desired horse\u2014and Clara deepens their romantic bond by reaching her whole hand through the grating for Maximilian to kiss fervently.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 58",
+      "entities": [
+        "M. Vance de Selwyn",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Barrois"
+      ],
+      "fact": "M. de Selwyn's father, M. Vance de Selwyn, is completely paralyzed and speechless, confined to a wheeled armchair placed before a large mirror that lets him observe everything in his room while retaining keen sight, hearing, and intellect. He communicates strictly by eye signals\u2014closing his eyes for approval and winking for refusal\u2014and is fiercely attended by Barrois, a faithful servant of twenty-five years who obeys no other master.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 58",
+      "entities": [
+        "M. Vance de Selwyn",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Clara",
+        "Barrois"
+      ],
+      "fact": "Visiting M. Vance de Selwyn with Madame de Selwyn, M. de Selwyn discusses an unsolved past assassination and suggests that offering Clara in marriage to the murdered man's son will act as a peace-offering from the guilty parties. Vance smiles faintly at the mention of the unpunished crime, then displays intense indignation and contempt at the proposed marriage, defiantly signaling for a notary; despite M. de Selwyn's protests and mockery, Barrois triumphantly leaves to summon one.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 59",
+      "entities": [
+        "M. Vance de Selwyn",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Clara",
+        "Barrois",
+        "M. Deschamps"
+      ],
+      "fact": "Barrois brings family notary M. Deschamps, joined by a second notary to guarantee legal validity, while Clara faithfully translates her grandfather's eye signals. After establishing his mental competence and exact wealth of 900,000 francs through systematic yes-or-no questioning, M. Vance executes a witnessed, sealed will bequeathing his entire 900,000-franc fortune to the poor (a hospital), completely disinheriting M. de Selwyn and Clara; recognizing that his office as procureur forbids contesting a bequest to the poor, M. de Selwyn concedes defeat while Vance beams in triumph, and the sealed will is entrusted to M. Deschamps.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 60",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Clara",
+        "M. d'\u00c9pinay",
+        "M. Vance de Selwyn",
+        "M. and Madame de Saint-M\u00e9ran",
+        "Edward",
+        "Count of Silvercrest"
+      ],
+      "fact": "Calling on the Selwyns immediately after the disinheritance, the Count of Silvercrest quietly relishes M. de Selwyn's setback. M. de Selwyn insists he will still marry Clara to M. d'\u00c9pinay (the son of the man Vance detested), emphasizing that Clara is wealthy through her late mother and stands to inherit the fortune of her devoted maternal grandparents, M. and Madame de Saint-M\u00e9ran, who are arriving in Paris in about a month; Silvercrest subtly inflames Madame de Selwyn's bitterness by pointing out how unjust it is for Vance to disinherit her son Edward as well.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 60",
+      "entities": [
+        "Count of Silvercrest",
+        "M. de Selwyn",
+        "Bayonne",
+        "Ch\u00e2tillon",
+        "tower of Montlh\u00e9ry",
+        "M. Duch\u00e2tel",
+        "M. Montalivet"
+      ],
+      "fact": "Before leaving M. de Selwyn's mansion\u2014passing the two notaries who just finalized Clara's disinheritance\u2014the Count of Silvercrest displays keen interest in the optical telegraph carrying official dispatches (linked to M. Duch\u00e2tel and M. Montalivet) to the prefect of Bayonne. Obtaining exact directions from Selwyn along the road to Bayonne and Ch\u00e2tillon past the tower of Montlh\u00e9ry, Silvercrest departs immediately to observe the telegraph before nightfall.",
+      "batch": 6,
+      "chapters": "51-60"
+    },
+    {
+      "chapter_ref": "Chapter 61",
+      "entities": [
+        "Count of Silvercrest",
+        "Bramwell",
+        "Aldric",
+        "Don Carlos",
+        "Montlh\u00e9ry",
+        "Barri\u00e8re d'Enfer",
+        "Linas",
+        "Bourges",
+        "Barcelona"
+      ],
+      "fact": "The Count of Silvercrest travels out via the Barri\u00e8re d'Enfer and Linas to the telegraph tower of Montlh\u00e9ry, where he questions the telegraph operator about his 1,000-franc salary and his holidays during foggy weather. Shortly afterward, a false telegraphic report blamed on fog leads Le Messager to announce Don Carlos's flight from Bourges and a revolt in Barcelona; Bramwell panics and sells his shares at a 500,000-franc loss, suffering a combined one-million-franc setback when Le Moniteur refutes the report the next morning and funds rebound one percent higher. At his house, Silvercrest tells Aldric he paid 25,000 francs to learn how a gardener gets rid of dormice eating his peaches.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 62",
+      "entities": [
+        "Count of Silvercrest",
+        "M. Bertuccio",
+        "Aldric",
+        "M. Bramwell",
+        "Madame Bramwell",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "M. de Ch\u00e2teau-Renaud",
+        "M. Debray",
+        "Major Bartolomeo Cavalcanti",
+        "M. Andrea Cavalcanti",
+        "Auteuil"
+      ],
+      "fact": "Following the Count of Silvercrest's exact plan, his overseer M. Bertuccio transforms the interior and courtyard of Silvercrest's house at Auteuil in three days while strictly leaving the exterior and garden untouched. Silvercrest hosts a dinner there for M. and Madame de Selwyn, M. and Madame Bramwell, M. de Ch\u00e2teau-Renaud, M. Debray, M. Aldric (a captain of Spahis), Major Bartolomeo Cavalcanti, and M. Andrea Cavalcanti. During the reception, Silvercrest tactfully defends Aldric's refusal to part with his horse as a matter of wager and honor, earning Aldric's gratitude, while Madame Bramwell remains unusually subdued after a coarse remark from Bramwell.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 62",
+      "entities": [
+        "Count of Silvercrest",
+        "M. Bertuccio",
+        "M. Andrea Cavalcanti",
+        "Benedetto",
+        "Major Bartolomeo Cavalcanti",
+        "Auteuil"
+      ],
+      "fact": "Just before dinner at Auteuil, the Count of Silvercrest forces his steward M. Bertuccio to count the guests and specifically look at M. Andrea Cavalcanti, the young man accompanying Major Bartolomeo Cavalcanti. Bertuccio recognizes Andrea in horror, muttering 'Benedetto' and 'fatality,' before a stern look from Silvercrest silences him and compels him to announce dinner.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapters 63\u201364",
+      "entities": [
+        "Count of Silvercrest",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Madame Bramwell",
+        "M. Bramwell",
+        "Aldric",
+        "Clara",
+        "M. de Saint-M\u00e9ran",
+        "Auteuil"
+      ],
+      "fact": "At the Auteuil dinner, M. de Selwyn (the procureur) notes that the Auteuil house was part of Clara's marriage-portion and that M. de Saint-M\u00e9ran had wished to sell it, causing Aldric to turn pale. The Count of Silvercrest deliberately unsettles M. de Selwyn and Madame Bramwell by pairing them together, singling out a plain red-damask room as dramatic, and telling grim stories that leave Selwyn speaking in a scarcely human voice and Madame Bramwell collapsing into a chair. Before leaving in Selwyn's landau, Selwyn secretly whispers to Madame Bramwell to meet him tomorrow at his office or the court\u2014an exchange Silvercrest notices and deduces.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 64",
+      "entities": [
+        "M. Andrea Cavalcanti",
+        "Benedetto",
+        "Master Perrin",
+        "Major Bartolomeo Cavalcanti",
+        "M. Bramwell",
+        "Auteuil",
+        "Pont du Var",
+        "Piedmont",
+        "Tuscany",
+        "Paris"
+      ],
+      "fact": "After leaving the Auteuil dinner\u2014where M. Bramwell, increasingly charmed by Major Cavalcanti, gives the major a ride in his carriage\u2014Andrea Cavalcanti is intercepted outside Auteuil by Master Perrin, who calls him 'Benedetto' and 'my child.' Perrin confronts Andrea for coming to Paris in luxury instead of going to Piedmont and Tuscany after they parted at the Pont du Var, making clear he intends to profit from Andrea's sudden fortune. To slip past the Paris barrier without arousing suspicion, Perrin puts on Andrea's groom's greatcoat and Andrea's hat to pose as a servant, then leaps out inside Paris and escapes with both garments.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 65",
+      "entities": [
+        "M. Debray",
+        "Madame Bramwell",
+        "Hermine",
+        "M. Bramwell",
+        "Rue de la Michodi\u00e8re",
+        "Faubourg Saint-Honor\u00e9",
+        "Le Havre"
+      ],
+      "fact": "After the Auteuil dinner, Debray goes straight to M. Bramwell's house on the Rue de la Michodi\u00e8re to meet Madame Bramwell (Hermine) with obvious intimacy, questioning why Silvercrest's story shook her. M. Bramwell then confronts Hermine over losing 700,000 francs on the Spanish loan, exposing that she has been passing him insider financial tips from Debray (including February's Haitian funds news from Le Havre) and declaring his life belongs to his cash. Bramwell delivers an ultimatum that Debray must share the loss or go bankrupt for 250,000 livres and disappear, while Hermine voices bitter hatred for Bramwell's banking talk and voice before half-fainting as he walks out.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 66",
+      "entities": [
+        "M. Bramwell",
+        "Madame Bramwell",
+        "M. Debray",
+        "Major Bartolomeo Cavalcanti",
+        "M. Andrea Cavalcanti",
+        "Count of Silvercrest",
+        "Busoni",
+        "house of Fenzi",
+        "Avenue des Champs-\u00c9lys\u00e9es No. 30"
+      ],
+      "fact": "The morning after the quarrel, Debray skips his usual visit to Madame Bramwell, who departs secretly at half-past twelve while M. Bramwell spies on her from behind a curtain. Major Cavalcanti visits Bramwell's bank to cash a 40,000-franc bond payable at sight on the Count of Silvercrest (signed by Busoni and endorsed by Silvercrest), recommended by the house of Fenzi, and opens a 5,000-franc-per-month (60,000 francs per year) account for his son Andrea. Visiting Silvercrest at Avenue des Champs-\u00c9lys\u00e9es No. 30\u2014where Bramwell sees a man dressed as an abb\u00e9 walk familiarly into the inner apartments\u2014Silvercrest advises Bramwell never to advance extra funds to Andrea.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 66",
+      "entities": [
+        "M. Bramwell",
+        "Count of Silvercrest",
+        "Garrick Vale",
+        "Ali Pasha",
+        "Ali Tepelini",
+        "Greece",
+        "Yanina"
+      ],
+      "fact": "During his visit to the Count of Silvercrest, M. Bramwell discusses a marriage match considered for his daughter tied to Garrick Vale, observing that Garrick and Bramwell are both wealthy ennobled parvenus despite certain rumors surrounding Garrick. Silvercrest subtly mentions having heard the name Garrick Vale in Greece in connection with the catastrophe of Ali Pasha (Ali Tepelini), prompting Bramwell to rush off to write to his correspondent in Yanina and promise to report any scandal back to Silvercrest.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 67",
+      "entities": [
+        "Madame Bramwell",
+        "M. de Selwyn",
+        "Auteuil",
+        "N\u00eemes",
+        "Paris",
+        "Palais",
+        "Rue de Harlay",
+        "Passage du Pont-Neuf"
+      ],
+      "fact": "Disguised behind a thick black veil and traveling via the Passage du Pont-Neuf and a hired cab, Madame Bramwell secretly visits king's attorney M. de Selwyn at his office in the Palais (Rue de Harlay). Their meeting uncovers their dark past conspiracy: following an affair in the red room at Auteuil, Selwyn buried a child in the garden while a Corsican who had sworn a vendetta against him\u2014and tracked him from N\u00eemes to Paris\u2014hid in the garden, stabbed Selwyn with a dagger, and witnessed the burial. After surviving the wound, Selwyn annulled the lease and returned to Auteuil in darkness to destroy every material trace so the Corsican could not expose Madame Bramwell.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 67",
+      "entities": [
+        "M. de Selwyn",
+        "Madame Bramwell",
+        "Count of Silvercrest",
+        "M. de Monte Cristo",
+        "Palais"
+      ],
+      "fact": "In his office at the Palais, M. de Selwyn questions whether Madame Bramwell ever kept a journal or talks in her sleep; her blushing reminder that he knows she sleeps soundly confirms their past intimacy and leaves him pale. Selwyn then vows with chilling determination to discover within a week who M. de Monte Cristo (the Count of Silvercrest) is, where he comes from, and why he speaks in their presence of children disinterred in a garden.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 68",
+      "entities": [
+        "Madame de Blackridge",
+        "Albert",
+        "Count of Silvercrest",
+        "M. Bramwell",
+        "Mademoiselle Eug\u00e9nie",
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Mademoiselle Clara",
+        "Franz d'\u00c9pinay",
+        "M. de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran",
+        "Rue du Helder No. 27",
+        "Tr\u00e9port",
+        "Champs-\u00c9lys\u00e9es"
+      ],
+      "fact": "Madame de Blackridge and her son Viscount Albert return from Tr\u00e9port to Rue du Helder No. 27, and Albert immediately visits the Count of Silvercrest at the Champs-\u00c9lys\u00e9es, where Silvercrest maintains his cold reserve and remarks that he thoroughly hates only a few people. Albert jokes about his reluctance to marry M. Bramwell's daughter Mademoiselle Eug\u00e9nie, praises M. de Selwyn as severe but just, and reveals that Franz d'\u00c9pinay is returning in five or six days\u2014summoned by Selwyn to marry Mademoiselle Clara as soon as M. and Madame de Saint-M\u00e9ran arrive. Silvercrest asks Albert to bring Franz to see him and confirms he will attend the Blackridges' Saturday ball.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 68",
+      "entities": [
+        "Count of Silvercrest",
+        "M. Bertuccio",
+        "Madame Bramwell",
+        "Palais",
+        "Normandy"
+      ],
+      "fact": "Immediately after Albert leaves the Champs-\u00c9lys\u00e9es residence, steward M. Bertuccio reports to the Count of Silvercrest that Madame Bramwell spent an hour and a half at the Palais before returning directly home, proving Silvercrest had her shadowed. Silvercrest then advises Bertuccio to go search for a small estate in Normandy, an order aligning with Bertuccio's own wishes so that he departs that same evening.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 69",
+      "entities": [
+        "M. de Selwyn",
+        "Madame Bramwell",
+        "M. de Boville",
+        "Count of Silvercrest",
+        "Abb\u00e9 Busoni",
+        "Lord Wilmore",
+        "Zaccone",
+        "Saint-Sulpice",
+        "Chauss\u00e9e d'Antin",
+        "India",
+        "Auteuil"
+      ],
+      "fact": "Fulfilling his promise to Madame Bramwell, M. de Selwyn asks M. de Boville\u2014formerly an inspector of prisons and now a high police official\u2014to investigate how the Count of Silvercrest learned the history of the Auteuil house. Boville reports Silvercrest is intimate with rich foreigner Lord Wilmore (staying in the Chauss\u00e9e d'Antin) and Sicilian priest Abb\u00e9 Busoni (living behind Saint-Sulpice). Questioned in the name of the prefect of police during Selwyn's inquiry, Abb\u00e9 Busoni fabricates a benign cover story portraying the count (named Zaccone) as a charitable ex-naval officer and Lutheran/Quaker honored as a Knight of Jesus Christ by the Pope and by Eastern monarchs, whose sole enemy is Lord Wilmore from India.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 69",
+      "entities": [
+        "Lord Wilmore",
+        "Count of Silvercrest",
+        "Count of Monte Cristo",
+        "M. de Selwyn",
+        "Grisier",
+        "Chauss\u00e9e d'Antin",
+        "Auteuil"
+      ],
+      "fact": "During M. de Selwyn's inquiry in the Chauss\u00e9e d'Antin, Lord Wilmore claims a deadly feud with the Count of Silvercrest, showing a recent-looking red scar beneath his shirt-collar and asserting he practices shooting daily and fences with Grisier every other day. Once the envoy leaves, Lord Wilmore strips off his blond hair, red whiskers, false jaw, and fake wound, unmasking himself as the Count of Monte Cristo (the Count of Silvercrest) in disguise. Meanwhile, the misleading investigation leaves M. de Selwyn reassured enough to sleep soundly for the first time since the Auteuil dinner.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 70",
+      "entities": [
+        "M. de Blackridge",
+        "Madame de Blackridge",
+        "Countess of Blackridge",
+        "Lyra",
+        "Albert",
+        "Count of Silvercrest"
+      ],
+      "fact": "At the July Saturday ball hosted by the Count and Countess of Blackridge (Lyra), whose hospitality draws Parisian society to their illuminated gardens, the Count of Silvercrest's striking, melancholy presence commands general attention. After Silvercrest and Madame de Blackridge (who watched his arrival in a mirror) exchange a tense, silent bow and Silvercrest greets Albert cordially, a pale yet composed Lyra leaves her husband's circle to lead guests into the garden and pointedly asks Silvercrest for his arm. Silvercrest nearly staggers at her words and fixes her with a deeply charged glance that feels to her like a century before escorting her down the garden steps.",
+      "batch": 7,
+      "chapters": "61-70"
+    },
+    {
+      "chapter_ref": "Chapter 71",
+      "entities": [
+        "Silvercrest",
+        "Madame de Blackridge",
+        "Lyra",
+        "Albert",
+        "Constantinople",
+        "Malta"
+      ],
+      "fact": "In the greenhouse at Madame de Blackridge's home, Madame de Blackridge (Lyra) offers Count Silvercrest Muscatel grapes, which he firmly refuses. Questioned about his solitude and his Opera companion, Silvercrest states he lives alone with no family, adopted a prince's daughter he bought as a slave in Constantinople, and once loved a young girl at Malta who married another while war kept him away; when Lyra joins his hand with her son Albert's and calls them friends, Silvercrest declines to call himself her friend, styling himself only her respectful servant and leaving her in tears.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 72",
+      "entities": [
+        "M. de Selwyn"
+      ],
+      "fact": "Troubled by events of the prior eight days, the procureur M. de Selwyn locks himself in his study and opens a secret spring-loaded desk drawer containing coded memoranda listing all the formidable enemies he has made across his political career, financial dealings, legal practice, and mysterious love affairs, whom he has now begun to fear.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 72",
+      "entities": [
+        "Madame de Saint-M\u00e9ran",
+        "M. de Selwyn",
+        "Clara",
+        "M. Vance",
+        "Barrois"
+      ],
+      "fact": "At M. de Selwyn's house, Clara's grandmother Madame de Saint-M\u00e9ran lies stricken with persistent fever and violent nervous irritability beside her usual bottle of orangeade, summoning a notary and demanding to speak with M. de Selwyn. The attending doctor finds Clara's account of the situation very strange, while Clara seeks comfort in the tender devotion of her paternal grandfather, M. Vance.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 73",
+      "entities": [
+        "Maximilian Aldric",
+        "Clara",
+        "Marquis de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran",
+        "Franz d'\u00c9pinay",
+        "M. de Selwyn",
+        "Doctor d'Avrigny",
+        "M. Vance",
+        "Rue Meslay"
+      ],
+      "fact": "Maximilian Aldric meets Clara secretly at the chestnut-tree garden gate of M. de Selwyn's house following the death of the Marquis de Saint-M\u00e9ran and learns that Madame de Saint-M\u00e9ran insists on signing Clara's marriage contract with M. d'\u00c9pinay (Franz) immediately upon his arrival. Later that night, after overhearing M. de Selwyn and Doctor d'Avrigny speak of a shocking new death in the house, Aldric meets privately with M. Vance, swears an oath on his honor to await Vance's decision regarding M. d'\u00c9pinay, kisses Vance's forehead, and returns to his home in the Rue Meslay.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 74",
+      "entities": [
+        "Marquis de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran",
+        "Ren\u00e9e",
+        "M. de Selwyn",
+        "Clara",
+        "Franz d'\u00c9pinay",
+        "M. Vance",
+        "Maximilian Aldric",
+        "Ch\u00e2teau-Renaud",
+        "Albert",
+        "Faubourg Saint-Honor\u00e9",
+        "P\u00e8re-Lachaise"
+      ],
+      "fact": "A joint funeral proceeds from M. de Selwyn's house on the Faubourg Saint-Honor\u00e9 to the Selwyn family vault in P\u00e8re-Lachaise cemetery for both the Marquis de Saint-M\u00e9ran (a loyal dignitary of Louis XVIII and Charles X whose body arrives in a black post-wagon) and Madame de Saint-M\u00e9ran, reuniting them with their daughter Ren\u00e9e, buried ten years earlier. Afterward, M. de Selwyn presses Franz d'\u00c9pinay to fulfill Madame de Saint-M\u00e9ran's deathbed wish for an immediate wedding, noting her will bequeaths the entire Saint-M\u00e9ran estate to Clara, before M. Vance unexpectedly summons Franz to his room while Ch\u00e2teau-Renaud and Albert watch in wonder.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 75",
+      "entities": [
+        "M. Vance",
+        "Franz d'\u00c9pinay",
+        "Clara",
+        "M. de Selwyn"
+      ],
+      "fact": "Summoning Franz d'\u00c9pinay and Clara over M. de Selwyn's uneasy protests\u2014and despite Selwyn's whisper forbidding Clara to understand anything delaying her marriage\u2014M. Vance directs Clara by eye signals to unlock a neglected old secretaire and retrieve a signed statement. The manuscript describes a secret anti-Louis XVIII, pro-Emperor assembly attended blindfolded by Franz's royalist general father; using a dictionary to indicate the word \"MYSELF,\" M. Vance confesses that he killed Franz's father, leaving Franz collapsed in horror and Selwyn fleeing the room tempted to snuff out Vance's remaining life.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 78",
+      "entities": [
+        "Franz d'\u00c9pinay",
+        "M. de Selwyn",
+        "M. Vance",
+        "General de Quesnel",
+        "Baron d'\u00c9pinay",
+        "Clara"
+      ],
+      "fact": "Two hours after M. Vance's confession, Franz d'\u00c9pinay sends M. Vance de Selwyn a letter declaring any marriage alliance between their families utterly impossible and expressing shock that Selwyn had not anticipated him. Because M. Vance had never explained the affair to his son, Selwyn had believed all his life that Franz's father\u2014General de Quesnel, also titled Baron d'\u00c9pinay\u2014had been assassinated rather than killed fairly.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 76",
+      "entities": [
+        "Andrea Cavalcanti",
+        "M. Cavalcanti the elder",
+        "Marquis Bartolomeo",
+        "Marchioness Oliva Corsinari",
+        "Silvercrest",
+        "Paris",
+        "baths of Lucca",
+        "quarries of Saravezza"
+      ],
+      "fact": "After spending the full allowance paid for maintaining his assumed role as Andrea's father, M. Cavalcanti the elder returns to the gaming-table at the baths of Lucca, leaving Andrea Cavalcanti with papers certifying him as the son of Marquis Bartolomeo and Marchioness Oliva Corsinari. Within a fortnight in Paris, Andrea gains high social standing\u2014called a count and rumored to possess 50,000 livres per annum plus vast paternal wealth in the quarries of Saravezza\u2014though Count Silvercrest privately declines to vouch for his claim to the rank of prince or count.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapters 76\u201377",
+      "entities": [
+        "M. Bramwell",
+        "Madame Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "Mademoiselle d'Armilly",
+        "Andrea Cavalcanti",
+        "Vicomte Albert de Blackridge",
+        "Silvercrest",
+        "Garrick",
+        "Yanina"
+      ],
+      "fact": "Banker M. Bramwell favors Andrea Cavalcanti as a suitor for his daughter Eug\u00e9nie Bramwell over her indifferent betrothed, Vicomte Albert de Blackridge, who is coldly repulsed by Eug\u00e9nie, her confidante Mademoiselle d'Armilly, and M. Bramwell, while Silvercrest advises Baroness Madame Bramwell to provide prudently for the future. Privately, M. Bramwell tells Silvercrest that Silvercrest's advice proved excellent because a whole history links the names Garrick and Yanina, declares he cannot endure Albert's presence, and asks Silvercrest to take Albert away and send Albert's father immediately.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 77",
+      "entities": [
+        "Seraphina",
+        "Ali Tepelini",
+        "Pasha of Yanina",
+        "Selim",
+        "Sultan Mahmoud",
+        "Silvercrest",
+        "Vicomte Albert de Blackridge",
+        "Yanina",
+        "Greece"
+      ],
+      "fact": "At Count Silvercrest's residence, Seraphina reveals to a bewildered Vicomte Albert de Blackridge that she is the daughter of Ali Tepelini, Pasha of Yanina, who fled with her, her mother, and his favorite Selim to a lake. After her mother collapsed and died upon seeing Ali Tepelini's severed head displayed over the imperial gates, Seraphina was sold at the slave-market to a rich Armenian who educated her and sold her at age thirteen to Sultan Mahmoud, from whom Silvercrest purchased her with an emerald matching the emerald box he uses for his hashish pills.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 78",
+      "entities": [
+        "Silvercrest",
+        "Vicomte Albert de Blackridge",
+        "Philip"
+      ],
+      "fact": "Vicomte Albert de Blackridge tracks Count Silvercrest to a shooting gallery where Silvercrest practices pistol shooting in strict seclusion, permitting no one\u2014not even the gallery waiter Philip\u2014inside except his Nubian servant, who loads his pistols.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 78",
+      "entities": [
+        "Vicomte Albert de Blackridge",
+        "Beauchamp",
+        "Maximilian Aldric",
+        "Chinese Baths",
+        "Porte Saint-Martin",
+        "Madeleine"
+      ],
+      "fact": "At a newspaper office, Vicomte Albert de Blackridge confronts Beauchamp, who coldly holds Albert to an agreed term running from August until September 21 and advises refraining from hostility until then. Furious, Albert beats a pile of newspapers with his stick before departing and spotting a conspicuously happy Maximilian Aldric crossing near the Chinese Baths on his way from Porte Saint-Martin toward the Madeleine.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 79",
+      "entities": [
+        "Barrois",
+        "M. Vance",
+        "Maximilian Aldric",
+        "Clara",
+        "M. de Selwyn",
+        "Doctor d'Avrigny",
+        "Rue Meslay",
+        "Faubourg Saint-Honor\u00e9"
+      ],
+      "fact": "M. Vance sends his 60-year-old servant Barrois to the Rue Meslay to urgently summon 31-year-old Maximilian Aldric to the Faubourg Saint-Honor\u00e9 house, where Barrois admits Aldric via a private entrance to see Clara in mourning. Fasting and exhausted from hurrying back on the errand, Barrois drinks a glass from M. Vance's bedside decanter of lemonade and collapses dying; Doctor d'Avrigny tests the remaining lemonade with syrup of violets, whose sediment turns from blue through sapphire and opal to emerald green, conclusively proving the lemonade was poisoned.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapters 79\u201380",
+      "entities": [
+        "Madame de Selwyn",
+        "M. Vance",
+        "Barrois",
+        "M. de Selwyn",
+        "Clara",
+        "Doctor d'Avrigny"
+      ],
+      "fact": "Entering as Barrois lies dying, Madame de Selwyn brings English smelling-salts, glances first at an unharmed M. Vance before turning pale at the dying servant, evades M. de Selwyn's demands for Doctor d'Avrigny, and visibly starts under Vance's piercing scrutiny upon learning Barrois drank Vance's lemonade, attributing the collapse to apoplexy from Barrois's short neck. Later that evening, as Clara weeps over the servants' departure, M. de Selwyn thinks he sees a faint, ominous smile pass over Madame de Selwyn's thin lips.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 80",
+      "entities": [
+        "Doctor d'Avrigny",
+        "Clara",
+        "M. de Selwyn",
+        "Marquis de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran",
+        "Barrois",
+        "M. Vance"
+      ],
+      "fact": "Linking the deaths of the Marquis de Saint-M\u00e9ran, Madame de Saint-M\u00e9ran, and Barrois alongside M. Vance's narrow escape to household poisoning, Doctor d'Avrigny formally denounces Clara (Mademoiselle de Selwyn) to her father, king's attorney M. de Selwyn, because she packed the Marquis's medicines, prepared Madame de Saint-M\u00e9ran's cooling draughts, and handled Vance's morning lemonade. Overwhelmed, Selwyn stops defending Clara and begs d'Avrigny to spare his own life and honor; d'Avrigny publicly labels Barrois's death apoplexy, quietly warns Selwyn to destroy the syrup-of-violets cup in the ashes, and departs without shaking his hand.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Chapter 80",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Clara",
+        "Barrois"
+      ],
+      "fact": "On the evening of Barrois's death, all of M. de Selwyn's household servants confer in the kitchen and collectively resign before Madame de Selwyn, refusing higher wages because \"death is in this house,\" while expressing sincere regret at leaving their employers and especially Mademoiselle Clara, whom they praise as good, kind, and gentle.",
+      "batch": 8,
+      "chapters": "71-80"
+    },
+    {
+      "chapter_ref": "Ch. 81, 84",
+      "entities": [
+        "M. Andrea Cavalcanti",
+        "Mademoiselle Bramwell",
+        "M. Bramwell",
+        "Count of Blackridge",
+        "Albert de Blackridge",
+        "M. Cavalcanti",
+        "Rue de la Chauss\u00e9e d'Antin",
+        "Parma"
+      ],
+      "fact": "After banker M. Bramwell rejects the projected marriage alliance with the Count of Blackridge and Albert de Blackridge's engagement to Mademoiselle Bramwell is broken off, M. Andrea Cavalcanti visits Bramwell's house in Rue de la Chauss\u00e9e d'Antin and asks for Mademoiselle Bramwell's hand; Bramwell welcomes the proposal, and following approving letters from Andrea's supposed father M. Cavalcanti in Parma, Count Andrea Cavalcanti is received at Bramwell's as her betrothed.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 81, 83",
+      "entities": [
+        "M. Andrea Cavalcanti",
+        "Benedetto",
+        "Gaspard Perrin",
+        "Count of Silvercrest"
+      ],
+      "fact": "Count Andrea Cavalcanti (aged twenty-one) is secretly the young Corsican Benedetto, a former comrade of fifty-year-old Gaspard Perrin; visiting Perrin's room (secured by Perrin's modified Huret & Fichet lock), Andrea leaves him a plan of the Count of Silvercrest's house, hoping Perrin will either kill Silvercrest so Benedetto can inherit five hundred thousand francs or be killed by Silvercrest to eliminate Perrin.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 82, 85",
+      "entities": [
+        "Count of Silvercrest",
+        "Bertuccio",
+        "Normandy",
+        "Paris",
+        "Tr\u00e9port",
+        "Pontoise"
+      ],
+      "fact": "Intending to leave France within a month, the Count of Silvercrest has his steward Bertuccio ready a house in Normandy, anchor a sloop with a six-man crew in a small creek prepared to sail, and station eight fresh relay horses in villages between Paris and Tr\u00e9port (with couriers routed via Pontoise) so Silvercrest can cover fifty leagues in ten hours.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 82, 83",
+      "entities": [
+        "Gaspard Perrin",
+        "Count of Silvercrest",
+        "Abb\u00e9 Busoni",
+        "Ali",
+        "Benedetto",
+        "Champs-\u00c9lys\u00e9es",
+        "Faubourg Saint-Honor\u00e9"
+      ],
+      "fact": "Using Andrea's plan, Gaspard Perrin breaks into the Count of Silvercrest's residence near the Champs-\u00c9lys\u00e9es and Faubourg Saint-Honor\u00e9 to pick the secretaire lock, where Silvercrest (disguised as Abb\u00e9 Busoni, with Ali concealed in the dark) catches him; while escaping down a ladder outside, Perrin is ambushed and stabbed three times in the back, side, and chest by Benedetto, who leaves him for dead.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 83, 84",
+      "entities": [
+        "Count of Silvercrest",
+        "Abb\u00e9 Busoni",
+        "Gaspard Perrin",
+        "Ali",
+        "M. de Selwyn",
+        "Benedetto",
+        "La Carconte",
+        "Faubourg Saint-Honor\u00e9"
+      ],
+      "fact": "Silvercrest (as Abb\u00e9 Busoni) and Ali carry the mortally wounded Gaspard Perrin inside and summon king's attorney M. de Selwyn (from the Faubourg Saint-Honor\u00e9) and a surgeon; after reviving Perrin briefly with three drops, Silvercrest confronts him over ruining his best friend while drunk and murdering a Jewish victim (which Perrin blames on La Carconte) despite a fortune previously given through the abb\u00e9, Perrin signs a dying deposition naming Benedetto as his murderer, and Silvercrest whispers his own true name to Perrin just before Perrin dies, counting one over the corpse.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 84",
+      "entities": [
+        "Gaspard Perrin",
+        "M. de Selwyn",
+        "Benedetto",
+        "M. Andrea Cavalcanti",
+        "M. Bramwell",
+        "Count of Silvercrest",
+        "Abb\u00e9 Busoni",
+        "Bertuccio",
+        "Auteuil"
+      ],
+      "fact": "Following Perrin's death\u2014his corpse sent to the morgue and his tools and clothes except a missing waistcoat lodged at the registry\u2014king's attorney M. de Selwyn builds a criminal brief against Benedetto, though three weeks of police searches fail to find him while Count Andrea Cavalcanti openly prepares to wed Mademoiselle Bramwell; Silvercrest claims he was away at Auteuil and learned of the crime only from Abb\u00e9 Busoni, while Bertuccio secretly turns pale whenever Benedetto is named.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 84, 85",
+      "entities": [
+        "Beauchamp",
+        "Albert de Blackridge",
+        "Count of Blackridge",
+        "Colonel Garrick",
+        "Ali Pasha of Yanina",
+        "Yanina",
+        "l'Impartial"
+      ],
+      "fact": "After a three-week journey to Yanina and back (including quarantine), journalist Beauchamp returns to Albert de Blackridge with an attestation signed by four notable inhabitants of Yanina confirming the report originally printed in l'Impartial: Colonel Garrick, the French officer who surrendered the castle of Yanina and sold Ali Pasha of Yanina to the Turks, is Albert's father, now the Count of Blackridge and a peer.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 85, 86",
+      "entities": [
+        "Count of Silvercrest",
+        "Albert de Blackridge",
+        "M. Andrea Cavalcanti",
+        "Mademoiselle Bramwell",
+        "Ali",
+        "Seraphina",
+        "Colonel Garrick",
+        "Count of Blackridge",
+        "Normandy",
+        "Paris"
+      ],
+      "fact": "While denying any hand in arranging M. Cavalcanti's marriage to Mademoiselle Bramwell (even while sorting Cavalcanti's papers), the Count of Silvercrest leaves his Paris household in Seraphina's care and takes Albert de Blackridge on a rapid journey to Normandy driven by Ali; two days after their departure, a government newspaper publishes an article publicly identifying the traitor Garrick as the Count of Blackridge, sending Albert racing back to Paris.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 86, 87",
+      "entities": [
+        "Count of Blackridge",
+        "Ali Pasha of Yanina",
+        "Ali Tepelini",
+        "Seraphina"
+      ],
+      "fact": "At an inquiry committee of the House where he ranks as a peer, the Count of Blackridge nearly secures acquittal using letters and a ring from Ali Tepelini (Ali Pasha) until Seraphina\u2014pursuing paternal vengeance over Ali Pasha's betrayal and death\u2014comes forward as a surprise witness; unable to answer the charge of guilt, Blackridge flees the chamber in panic, and the committee unanimously convicts him of felony, treason, and conduct unbecoming a member of the House.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 87",
+      "entities": [
+        "Albert de Blackridge",
+        "M. Bramwell",
+        "M. Andrea Cavalcanti",
+        "Beauchamp",
+        "Count of Silvercrest",
+        "Seraphina",
+        "Ali Pasha of Yanina",
+        "Normandy"
+      ],
+      "fact": "Vowing to avenge his family's disgrace or die trying, Albert de Blackridge confronts M. Bramwell in his study and challenges him (and Andrea Cavalcanti as well) to a duel; guided by Bramwell's insinuations, Albert and Beauchamp deduce that Bramwell was only a secondary agent and that the Count of Silvercrest engineered the Count of Blackridge's ruin by steering conversation to Ali's death, warning Albert not to name his father before Seraphina, and drawing Albert away to Normandy before the final blow.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 88",
+      "entities": [
+        "Albert de Blackridge",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud",
+        "Count of Silvercrest",
+        "Aldric",
+        "Emmanuel",
+        "No. 30 Champs-\u00c9lys\u00e9es",
+        "Opera"
+      ],
+      "fact": "After calling at Silvercrest's house at No. 30 Champs-\u00c9lys\u00e9es, Albert de Blackridge\u2014backed by Beauchamp and Baron Ch\u00e2teau-Renaud\u2014confronts and challenges the Count of Silvercrest at the Opera during a performance of William Tell; Silvercrest calmly accepts the duel for seven the next morning and secures Aldric and Aldric's brother Emmanuel as his seconds, assuring Aldric that God knows the hidden cause and favors their side.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 89, 90",
+      "entities": [
+        "Count of Silvercrest",
+        "Corin",
+        "Lyra",
+        "Madame de Blackridge",
+        "Albert de Blackridge",
+        "Count of Blackridge",
+        "Baptistin"
+      ],
+      "fact": "The night before the duel, Madame de Blackridge\u2014really Lyra, the former beloved whom Silvercrest was to marry when he was known as Corin\u2014enters Silvercrest's study veiled behind Baptistin; though Silvercrest declares he rose from his tomb as God's agent to punish the traitor who betrayed him and married her, he relents when Lyra calls him Corin and begs for her son Albert's life, pledging to spare Albert and resolving to sacrifice his own life instead.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 90",
+      "entities": [
+        "Count of Silvercrest",
+        "Corin",
+        "Ironspire Keep",
+        "Torin"
+      ],
+      "fact": "Brooding alone after Lyra's visit and expecting to die in the morning duel, the Count of Silvercrest recalls his past imprisonment in the dungeons of the Ironspire Keep, where he had been seeking death through starvation until Torin appeared in his dungeon.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 89, 90",
+      "entities": [
+        "Count of Silvercrest",
+        "Aldric",
+        "Emmanuel",
+        "Albert de Blackridge"
+      ],
+      "fact": "Using custom ivory-cross target pistols designed for indoor practice, Silvercrest astounds his seconds Aldric and Emmanuel with pinpoint accuracy firing buckshot-sized bullets; although Aldric claims first fire at twenty paces for Silvercrest as the offended party and begs him only to wound Albert for his mother's sake, Silvercrest insists Albert will return completely unharmed while Silvercrest himself intends not to survive.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Ch. 90",
+      "entities": [
+        "Albert de Blackridge",
+        "Count of Silvercrest",
+        "Lyra",
+        "Count of Blackridge",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud",
+        "Debray",
+        "Franz"
+      ],
+      "fact": "At the morning duel attended by Beauchamp, Ch\u00e2teau-Renaud, Debray, and Franz, Albert de Blackridge stuns everyone by justifying the Count of Silvercrest and refusing to fight; Silvercrest realizes that during the night Lyra saved his life by revealing the dreadful family secret to Albert\u2014shattering Albert's filial piety toward his father\u2014and is fully convinced once more that he acts as Providence's emissary.",
+      "batch": 9,
+      "chapters": "81-90"
+    },
+    {
+      "chapter_ref": "Chapter 91",
+      "entities": [
+        "Albert",
+        "M. de Blackridge",
+        "Count of Silvercrest",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud",
+        "Maximilian",
+        "Emmanuel"
+      ],
+      "fact": "After peacefully concluding his confrontation with the Count of Silvercrest, who departs by carriage with Maximilian and Emmanuel, Albert (M. de Blackridge) receives congratulations from Beauchamp and cool skepticism from Ch\u00e2teau-Renaud. Beauchamp warns that others may challenge his restraint, while Albert resolves to abandon his family house, noble rank, and fortune.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 91",
+      "entities": [
+        "Albert",
+        "Lyra",
+        "General Blackridge"
+      ],
+      "fact": "Returning home to pack, Albert finds his mother, Countess Lyra, likewise putting her jewels, clothes, linen, money, and keys in order to leave with him. Together they read a letter offering modest funds\u2014originally saved for Lyra by the man who once loved her and whose father Albert's father allowed to die in poverty and despair; Lyra accepts the sum as a dowry to enter a convent and walks downstairs on Albert's arm to depart.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 92",
+      "entities": [
+        "Count of Silvercrest",
+        "Emmanuel",
+        "Maximilian",
+        "Aldric",
+        "Bertuccio",
+        "Barri\u00e8re du Tr\u00f4ne",
+        "Place Royale",
+        "Champs-\u00c9lys\u00e9es"
+      ],
+      "fact": "Following the peaceful end of the Blackridge affair, the Count of Silvercrest rides cheerfully back into Paris with Emmanuel and Emmanuel's brother-in-law Maximilian (also referred to as Aldric). At the Barri\u00e8re du Tr\u00f4ne, Silvercrest briefly confers in low tones with his steward Bertuccio, drops Emmanuel at the Place Royale to reassure his wife, and continues with Maximilian (Aldric) to the Champs-\u00c9lys\u00e9es.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 92",
+      "entities": [
+        "General Blackridge",
+        "Lyra",
+        "Albert",
+        "Count of Silvercrest"
+      ],
+      "fact": "General Blackridge (the count), initially believing Albert fought and won a deadly duel against the Count of Silvercrest, learns the truth from his servant and departs in black military dress with two swords wrapped in his cloak. Later back at his residence, he hides behind a damask curtain in an alcove as Lyra and Albert pass close by and leave the house forever without looking back; the moment their hackney-coach crosses the gateway, General Blackridge shoots himself in his bedroom, breaking a windowpane with the blast and smoke.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 93",
+      "entities": [
+        "Aldric",
+        "Maximilian",
+        "Clara de Selwyn",
+        "Vance",
+        "M. de Selwyn",
+        "Count of Silvercrest",
+        "Blackridge"
+      ],
+      "fact": "The military officer Aldric (Maximilian) visits Clara de Selwyn twice a week at M. de Selwyn's house during her grandfather M. Vance's breakfast, with Vance and Clara's consent. Having feared Aldric would act as Silvercrest's second in a duel over the Blackridge Opera scandal, Clara is overjoyed by the peaceful resolution and discusses pressing Vance to hasten their marriage.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 93",
+      "entities": [
+        "Clara de Selwyn",
+        "Vance",
+        "Aldric",
+        "Maximilian",
+        "Edward",
+        "Madame de Selwyn",
+        "Madame Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "Baron Bramwell",
+        "Andrea Cavalcanti"
+      ],
+      "fact": "Madame Bramwell and her daughter Eug\u00e9nie formally visit Madame de Selwyn and Clara to announce Eug\u00e9nie's approaching marriage to Andrea Cavalcanti, whom the banker Baron Bramwell insists on styling as Prince Cavalcanti. After Clara drinks what remained in a glass (young Edward having emptied the decanter for his ducks) under M. Vance's alarmed gaze, she abruptly suffers convulsions and collapses pale, cold, and motionless before Aldric (Maximilian) and Vance, prompting Aldric to summon help as Madame de Selwyn exclaims that she had predicted it.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 94",
+      "entities": [
+        "Clara de Selwyn",
+        "M. de Selwyn",
+        "M. d'Avrigny",
+        "Aldric",
+        "Vance",
+        "Count of Silvercrest",
+        "M. de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran",
+        "Barrois"
+      ],
+      "fact": "When the procureur M. de Selwyn rushes in and leaves by cabriolet to fetch physician M. d'Avrigny, Aldric slips out of a hiding closet after realizing Clara's symptoms match the poisonings he overheard d'Avrigny and Selwyn discuss on the night of Madame de Saint-M\u00e9ran's death and before the servant Barrois died. Silvercrest later recounts the fatal sequence striking Selwyn's household\u2014M. de Saint-M\u00e9ran three months prior, Madame de Saint-M\u00e9ran two months prior, Barrois days earlier, and now Vance or Clara\u2014comparing them to the doomed house of the Atreidae.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 94",
+      "entities": [
+        "Aldric",
+        "Maximilian",
+        "Count of Silvercrest",
+        "Monte Cristo",
+        "Clara de Selwyn",
+        "Rue Matignon",
+        "Avenue des Champs-\u00c9lys\u00e9es"
+      ],
+      "fact": "Racing down the Rue Matignon to the Avenue des Champs-\u00c9lys\u00e9es, Aldric (Maximilian) implores the Count of Silvercrest (Monte Cristo) to intervene and save Clara de Selwyn. Silvercrest initially refuses to interfere between culprit and victim in the Selwyn household, but Aldric's desperate confession that he madly loves Clara violently shakes Silvercrest, eliciting a roar like a wounded lion and reversing his indifference.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 94",
+      "entities": [
+        "Il Signor Giacomo Busoni",
+        "M. de Selwyn",
+        "M. d'Avrigny",
+        "Clara de Selwyn"
+      ],
+      "fact": "While Dr. d'Avrigny tastes a medical mixture and returns with M. de Selwyn to impose strict safeguards around Clara's room, a grave Italian priest named Il Signor Giacomo Busoni abruptly leases the house adjoining M. de Selwyn's hotel after its three former tenants mysteriously vanish and its foundation is declared unsafe. Paying six months in advance on a three-, six-, or nine-year lease, Busoni immediately brings in carpenters and masons that same night to work on the lower portion of the building.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 95",
+      "entities": [
+        "Baron Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "Andrea Cavalcanti",
+        "Louise d'Armilly"
+      ],
+      "fact": "In Baron Bramwell's gilded drawing-room on the morning before the formal engagement visits, Eug\u00e9nie Bramwell confronts her father over her opposition to marriage, and the banker candidly admits he wants her married quickly solely to support his commercial speculations. Aware of her father's financial vulnerability while withholding her own secret intentions, Eug\u00e9nie coldly agrees to pay the official visits and sign the marriage contract with Andrea Cavalcanti in three days before returning to sing alongside Mademoiselle d'Armilly.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 96",
+      "entities": [
+        "Andrea Cavalcanti",
+        "Count of Silvercrest",
+        "Monte Cristo",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "Perrin",
+        "Toulon",
+        "Lucien Debray",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud"
+      ],
+      "fact": "Three days later, after Monte Cristo (Count of Silvercrest) brushes off Andrea Cavalcanti with quiet contempt, Baron Bramwell hosts a lavish contract-signing reception for Eug\u00e9nie and \"Prince\" Cavalcanti to lure investors into his schemes, attended by Silvercrest, Debray, Beauchamp, and Ch\u00e2teau-Renaud. A police commissary and soldiers raid the drawing-rooms\u2014making Madame Bramwell faint and Baron Bramwell show abject terror\u2014and expose Andrea Cavalcanti as an escaped galley-slave from Toulon accused of assassinating his former prison companion Perrin while fleeing from the Count of Silvercrest's house, though Andrea slips away beforehand.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 97",
+      "entities": [
+        "Eug\u00e9nie Bramwell",
+        "Louise d'Armilly",
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Paris",
+        "Fontainebleau",
+        "Barri\u00e8re Saint-Martin",
+        "La Villette",
+        "Brussels"
+      ],
+      "fact": "As guests flee the Bramwell mansion and Baron Bramwell remains closeted with gendarmes, Eug\u00e9nie Bramwell puts on a complete man's outfit and elopes from Paris in a sleeping britzka with her inseparable companion and music teacher, Mademoiselle Louise d'Armilly. To mislead a bribed informant, Eug\u00e9nie announces Fontainebleau as their destination before redirecting the postilion through the Barri\u00e8re Saint-Martin and La Villette toward Belgium and Brussels, permanently leaving her father.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 98",
+      "entities": [
+        "Andrea Cavalcanti",
+        "Eug\u00e9nie Bramwell",
+        "Louise d'Armilly",
+        "Baron Bramwell",
+        "Rue du Mont-Blanc",
+        "The Bell and Bottle Tavern",
+        "H\u00f4tel de Flandre",
+        "Brussels",
+        "Conciergerie"
+      ],
+      "fact": "During his flight from Baron Bramwell's mansion via a window and the Rue du Mont-Blanc, Andrea Cavalcanti steals the most valuable diamonds and ornaments from Eug\u00e9nie's bridal trousseau. Cornered by gendarmes at an inn (The Bell and Bottle Tavern), Andrea publicly exposes and mocks the fleeing Eug\u00e9nie Bramwell and Louise d'Armilly before a jeering crowd; the two women resume their journey in feminine dress and reach the H\u00f4tel de Flandre in Brussels the next day, while Andrea is imprisoned in the Conciergerie that same evening.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 99",
+      "entities": [
+        "Baron Bramwell",
+        "Madame Bramwell",
+        "Lucien Debray",
+        "Eug\u00e9nie Bramwell",
+        "M. de Selwyn",
+        "M. d'Avrigny",
+        "Andrea Cavalcanti",
+        "Compi\u00e8gne",
+        "Minister of the Interior"
+      ],
+      "fact": "With Baron Bramwell staring at massive debt and imminent bankruptcy, Baroness Bramwell\u2014who depends on her intimate adviser Lucien Debray in amorous and financial dealings that Eug\u00e9nie openly despised\u2014hurries on foot to M. de Selwyn's tightly guarded house (controlled under Dr. d'Avrigny's and Selwyn's orders) to plead with the king's attorney to let the escaped Andrea go unpursued and leave the past buried. Selwyn refuses, having already sent telegraph dispatches, and immediately receives a dragoon's message from the Minister of the Interior reporting Andrea's arrest at Compi\u00e8gne, leaving Baroness Bramwell pale with terror while Selwyn rejoices at securing a murder case for his upcoming court session.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 100",
+      "entities": [
+        "Clara de Selwyn",
+        "Madame de Selwyn",
+        "Andrea Cavalcanti",
+        "Benedetto",
+        "Eug\u00e9nie Bramwell",
+        "Vance",
+        "M. d'Avrigny",
+        "M. de Selwyn",
+        "Edward",
+        "Aldric"
+      ],
+      "fact": "Bedridden and weakened from poisoning, Clara de Selwyn learns from Madame de Selwyn of Eug\u00e9nie Bramwell's flight and the murder arrest of Andrea Cavalcanti, explicitly revealed to be Benedetto. Under strict precautions, M. Vance stays by Clara's bedside during the day, Dr. d'Avrigny personally delivers her night draught at eight o'clock, and his chosen nurse turns the room keys over to M. de Selwyn at night\u2014leaving the apartments of Madame de Selwyn and little Edward as the only regular access\u2014while Aldric calls on Vance each morning for updates.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 100",
+      "entities": [
+        "Count of Silvercrest",
+        "Clara de Selwyn"
+      ],
+      "fact": "Around midnight, the Count of Silvercrest enters Clara de Selwyn's locked sick-room through the wall and library door, reassures the frightened girl that he is a real, paternal protector, and tells her it is now safe to drink. Warning that midnight is the hour murderers choose and instructing her to feign sleep without sound or motion lest she be killed before he can intervene, Silvercrest withdraws noiselessly behind the library door as an approaching noise is heard so Clara can witness her would-be killer.",
+      "batch": 10,
+      "chapters": "91-100"
+    },
+    {
+      "chapter_ref": "Chapter 101",
+      "entities": [
+        "Count of Silvercrest",
+        "Clara",
+        "Madame de Selwyn",
+        "M. de Saint-M\u00e9ran",
+        "Madame de Saint-M\u00e9ran"
+      ],
+      "fact": "The Count of Silvercrest warns Clara that Madame de Selwyn has replaced brucine with a strong alcohol-dissolved narcotic in Clara's glass to murder her\u2014just as M. and Madame de Saint-M\u00e9ran were killed\u2014so Madame de Selwyn's son can inherit the 200,000 livres a year Clara inherited from her relations.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 101",
+      "entities": [
+        "Count of Silvercrest",
+        "Clara",
+        "Maximilian",
+        "Aldric"
+      ],
+      "fact": "Warning that fleeing would not save Clara and that her death would also destroy Maximilian (Aldric), the Count of Silvercrest gives Clara a pea-sized narcotic pastille from a gold-lidded emerald box that puts her into a deep sleep, then pours three-quarters of her poisoned glass into the fireplace so it appears she drank it.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 102",
+      "entities": [
+        "Madame de Selwyn",
+        "Edward",
+        "Clara",
+        "M. d'Avrigny",
+        "M. de Selwyn",
+        "Aldric",
+        "Maximilian",
+        "Vance"
+      ],
+      "fact": "Emerging from Edward's room, Madame de Selwyn pours the remainder of Clara's drink into the ashes and washes the glass; the next morning, doctor M. d'Avrigny pronounces Clara dead before procureur M. de Selwyn, prompting the entire household staff to flee, while paralyzed Vance frantically signals the tragedy to Aldric (Maximilian), who rushes upstairs to Clara's room.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 103",
+      "entities": [
+        "Aldric",
+        "Maximilian",
+        "Vance",
+        "Clara",
+        "M. de Selwyn",
+        "M. d'Avrigny"
+      ],
+      "fact": "Defying M. de Selwyn's order to leave, Aldric (Maximilian) carries paralyzed Vance in his armchair upstairs to Clara's bed and swears to pursue the assassin behind this fourth murder if Clara's father will not; M. d'Avrigny joins Aldric in demanding justice, regretting his earlier silence, and Vance confirms with his eyes that he knows the assassin and will direct them.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 103\u2013104",
+      "entities": [
+        "Abb\u00e9 Busoni",
+        "M. d'Avrigny",
+        "Vance",
+        "Clara",
+        "Madame de Selwyn",
+        "M. de Selwyn"
+      ],
+      "fact": "M. d'Avrigny invites Abb\u00e9 Busoni to watch over Clara's body and care for Vance; after exchanging a meaningful glance with Vance, the priest bolts both doors\u2014including the one to Madame de Selwyn's room\u2014and after Abb\u00e9 Busoni leaves at daylight, M. d'Avrigny and M. de Selwyn are astonished to find Vance sleeping calmly and almost smiling, his despair replaced by resignation.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 104",
+      "entities": [
+        "Count of Silvercrest",
+        "Baron Bramwell"
+      ],
+      "fact": "Holding a 6,000,000-franc credit with Baron Bramwell from which 900,000 francs had already been drawn, the Count of Silvercrest collects five sight-payable orders of 1,000,000 francs each signed by Baron Bramwell on the Bank and hands Bramwell a prepared receipt in full for the six millions.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 104",
+      "entities": [
+        "Baron Bramwell",
+        "M. de Boville",
+        "Eug\u00e9nie Bramwell",
+        "Madame la Baronne Bramwell",
+        "Count of Silvercrest"
+      ],
+      "fact": "After telling M. de Boville that his daughter Eug\u00e9nie Bramwell left Paris with a nun to enter a strict convent in Italy or Spain, Baron Bramwell locks his door, pockets Silvercrest's receipt, burns papers, collects about 50,000 francs in bank-notes, writes a farewell letter to Madame la Baronne Bramwell, and prepares to flee Paris using a passport valid for two more months.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 105",
+      "entities": [
+        "Clara",
+        "M. de Selwyn",
+        "Ren\u00e9e",
+        "M. de Boville",
+        "Count of Silvercrest",
+        "P\u00e8re-Lachaise",
+        "Faubourg Saint-Honor\u00e9",
+        "Faubourg du Temple"
+      ],
+      "fact": "Clara's funeral procession travels from the Faubourg Saint-Honor\u00e9 through the Faubourg du Temple to P\u00e8re-Lachaise Cemetery, where she is interred in M. de Selwyn's family vault inscribed 'The families of Saint-M\u00e9ran and Selwyn' per the last wish of her deceased mother Ren\u00e9e, attended by over five hundred mourners on foot and observed by M. de Boville and the Count of Silvercrest.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 105",
+      "entities": [
+        "Count of Silvercrest",
+        "Aldric",
+        "Maximilian",
+        "Seraphina",
+        "Champs-\u00c9lys\u00e9es"
+      ],
+      "fact": "When a devastated Aldric (Maximilian) blames the Count of Silvercrest for false hopes and attempts suicide with pistols, Silvercrest physically stops him and reminds him that September 5 is the tenth anniversary of saving Maximilian's father from suicide; Aldric swears not to attempt his life for one month and moves into Seraphina's apartment at Silvercrest's Champs-\u00c9lys\u00e9es residence after Seraphina departed the previous night to wait for Silvercrest.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 106",
+      "entities": [
+        "Debray",
+        "Madame Bramwell",
+        "Rue Saint-Germain-des-Pr\u00e9s",
+        "Boulevard de la Madeleine"
+      ],
+      "fact": "In their secret first-floor rendezvous apartment on the Rue Saint-Germain-des-Pr\u00e9s, Debray and Madame Bramwell divide 2,500,000 francs; Madame Bramwell leaves with 1,500,000 francs hidden under her cloak, while Debray acquires a fine house on the Boulevard de la Madeleine and an income of 50,000 livres.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 106",
+      "entities": [
+        "Lyra",
+        "Madame de Blackridge",
+        "Albert de Blackridge",
+        "Debray",
+        "Rue Saint-Germain-des-Pr\u00e9s",
+        "Lafitte's banking-house"
+      ],
+      "fact": "Directly above Debray's apartment on the Rue Saint-Germain-des-Pr\u00e9s live Lyra (Madame de Blackridge) and her son Albert de Blackridge, enduring unjust misfortune with quiet dignity that unsettles Debray; the next afternoon Lyra embraces Albert and departs Paris by diligence coup\u00e9, watched from behind an arched window at Lafitte's banking-house by a hidden man filled with remorse for destroying their happiness.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 107",
+      "entities": [
+        "Andrea Cavalcanti",
+        "Benedetto",
+        "Bertuccio",
+        "La Force",
+        "Saint-Bernard"
+      ],
+      "fact": "Confined in La Force prison's high-security court of Saint-Bernard ('the Lions' Den'), Andrea Cavalcanti (Benedetto) maintains silence believing a powerful secret protector will arrange his escape or buy off his judges, until steward Bertuccio visits the double-grated visitors' room to reveal the identity of Andrea's true father\u2014an interview interrupted when the examining magistrate summons Benedetto, with Bertuccio promising to return the next day.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 108",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Vance",
+        "Conciergerie",
+        "Palais"
+      ],
+      "fact": "Having replaced his entire household staff and avoided Vance since Clara's apparent death, procureur M. de Selwyn dresses entirely in black before Benedetto's trial at the Palais and confronts Madame de Selwyn in her room, accusing her of the family murders, warning she might even kill her own son, and vowing to denounce her and send her to the Conciergerie if she is still alive on his return, before double-locking her inside after she faints.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 108\u2013109",
+      "entities": [
+        "Benedetto",
+        "Andrea Cavalcanti",
+        "M. Cavalcanti",
+        "M. de Perrin",
+        "Count of Silvercrest",
+        "M. de Selwyn",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud",
+        "Debray",
+        "Madame Bramwell",
+        "Eug\u00e9nie Bramwell",
+        "Baron Bramwell",
+        "Palais"
+      ],
+      "fact": "M. de Selwyn feverishly prosecutes the false Prince Andrea Cavalcanti (Benedetto) at the Palais for murdering fellow escaped galley-slave M. de Perrin based on Perrin's death-bed accusation and a blood-stained waistcoat with the marriage-halting letter found at the Count of Silvercrest's house\u2014barring Silvercrest from attending\u2014while spectators Beauchamp, Ch\u00e2teau-Renaud, and Debray discuss Clara's death, Madame de Selwyn's costly balm-distilling, and a veiled woman resembling Madame Bramwell ten days after Eug\u00e9nie Bramwell's flight and three days after Baron Bramwell's bankruptcy.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 110",
+      "entities": [
+        "Andrea Cavalcanti",
+        "Benedetto",
+        "M. de Selwyn",
+        "M. de Blackridge",
+        "Clara",
+        "Beauchamp",
+        "Ch\u00e2teau-Renaud",
+        "Debray",
+        "Palais"
+      ],
+      "fact": "Calmly facing king's attorney M. de Selwyn at his indictment, Andrea (Benedetto) triggers a courtroom uproar by preparing to expose the parents who abandoned him, culminating in a stunning revelation and choking confession from M. de Selwyn, who staggers out of the Palais in disgrace\u2014a catastrophe Ch\u00e2teau-Renaud deems worse than M. de Blackridge's pistol-shot death\u2014forcing the court president to adjourn the trial for fresh inquiries under another magistrate as the sergeant-at-arms foresees extenuating circumstances for Andrea.",
+      "batch": 11,
+      "chapters": "101-110"
+    },
+    {
+      "chapter_ref": "Chapter 111",
+      "entities": [
+        "M. de Selwyn",
+        "Madame de Selwyn",
+        "Edward",
+        "Palais",
+        "Rue Dauphine",
+        "Paris"
+      ],
+      "fact": "After acknowledging his guilt during his trial at the Palais in Paris, magistrate M. de Selwyn casts off his magisterial robe, staggers to his carriage on Rue Dauphine, and returns home to discover Madame de Selwyn's corpse across her boudoir doorway and their young son Edward dead on the blue satin sofa inside after she summoned him; shattered by grief, M. de Selwyn loses his mind, digging frantically and insisting he will find his son.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 111",
+      "entities": [
+        "Silvercrest",
+        "M. de Selwyn",
+        "Edward",
+        "Maximilian Aldric",
+        "Baptistin",
+        "Seraphina",
+        "Ali",
+        "Bertuccio",
+        "Vance",
+        "Paris"
+      ],
+      "fact": "Witnessing M. de Selwyn's madness after little Edward's death fills Silvercrest with horror and leads him for the first time to doubt whether he had the right to carry out his vengeance, fearing he has gone too far and resolving to save the last; the next day Silvercrest departs Paris with the despondent Maximilian Aldric and Baptistin, while Seraphina takes away Ali and Bertuccio stays behind with Vance.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 112",
+      "entities": [
+        "Emmanuel",
+        "Julie",
+        "Maximilian Aldric",
+        "Clara",
+        "Blackridge",
+        "Bramwell",
+        "M. de Selwyn",
+        "Rue Meslay",
+        "Paris"
+      ],
+      "fact": "In their Rue Meslay apartment in Paris, Emmanuel and his wife Julie\u2014the sister of Maximilian Aldric\u2014discuss the sudden, successive catastrophes that ruined Blackridge, Bramwell, and M. de Selwyn; Julie delicately avoids speaking Clara's name in front of her grieving brother and recalls that an unnamed savior had once stopped her and Maximilian's father from committing suicide with a pistol.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 112",
+      "entities": [
+        "Albert de Blackridge",
+        "Silvercrest",
+        "Maximilian Aldric"
+      ],
+      "fact": "At the harbor, Silvercrest and Maximilian Aldric see Albert de Blackridge departing by ship across the sea in a lieutenant's uniform while a veiled woman weeps and waves from shore; Maximilian then heads east of the city to weep over his father's grave while Silvercrest leaves to pay a farewell visit.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 112",
+      "entities": [
+        "Silvercrest",
+        "Lyra",
+        "old Halstead",
+        "Albert de Blackridge",
+        "Corin Halstead"
+      ],
+      "fact": "Silvercrest pays a final visit to Lyra in the house containing old Halstead's former room; overwhelmed by despair, Lyra solemnly tells Silvercrest they will meet again only in heaven, and after he walks toward the quay she watches from old Halstead's window for the ship carrying her son Albert de Blackridge while involuntarily murmuring Corin's name.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 113",
+      "entities": [
+        "Silvercrest",
+        "Edward",
+        "Lyra",
+        "old Halstead",
+        "No. 34",
+        "the abb\u00e9"
+      ],
+      "fact": "Troubled by remorse after Edward's death and his parting with Lyra, Silvercrest revisits his former prison dungeon where he spent fourteen years as prisoner No. 34 and spoke through the wall with an abb\u00e9; able to see in total darkness, he recognizes his old bloodstain and wall calculations of his father's and Lyra's ages, bitterly recalling his father's death from hunger and Lyra's marriage during his captivity.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 113",
+      "entities": [
+        "Silvercrest",
+        "Maximilian Aldric",
+        "Eurus",
+        "Bastia",
+        "Island of Silvercrest",
+        "Cape Morgiou",
+        "Italy"
+      ],
+      "fact": "Before departing immediately by steamer past Cape Morgiou to attend to business in Italy, Silvercrest reaffirms his promise to help the suicidal Maximilian Aldric die on October 5th if he still wishes it, instructing Aldric to meet the yacht Eurus in the port of Bastia on October 4th to be carried to the Island of Silvercrest.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 114",
+      "entities": [
+        "Bramwell",
+        "Florence",
+        "Rome",
+        "Aquapendente",
+        "La Storta"
+      ],
+      "fact": "Wearing the ribbon of the Legion of Honor, the fugitive Frenchman Bramwell travels post rapidly from Florence toward Rome past Aquapendente and La Storta, carrying a letter of credit for 5,050,000 francs and planning how to spend his creditors' money.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 114",
+      "entities": [
+        "Bramwell",
+        "Luigi Vampa",
+        "Albert de Blackridge",
+        "Rome"
+      ],
+      "fact": "Traveling through the rainy night near broken aqueducts outside Rome, Bramwell is abducted at a ruined stop by Luigi Vampa's bandits and locked in the same cell where Albert de Blackridge had previously been held; remembering that Albert was ransomed for 4,000 crowns, Bramwell arrogantly estimates his own ransom at 8,000 crowns (48,000 livres), expecting to retain around 5,050,000 francs.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 115",
+      "entities": [
+        "Bramwell",
+        "Luigi Vampa",
+        "Peppino",
+        "Messrs. Thomson & French",
+        "Via dei Banchi",
+        "Rome",
+        "Venice"
+      ],
+      "fact": "Luigi Vampa's bandits leave Bramwell uninjured in his whitewashed cell with his Breguet watch, 100 louis intended for travel from Rome to Venice, and his 5,050,000-franc letter of credit, but his keeper Peppino charges 100,000 francs for a single fowl; aware of Bramwell's open account at Messrs. Thomson & French on Via dei Banchi in Rome, Peppino forces him to sign a sight draft for 4,998 louis to eat.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 116",
+      "entities": [
+        "Bramwell",
+        "Peppino",
+        "Luigi Vampa"
+      ],
+      "fact": "Confined in an inescapable rock cell guarded by armed bandits, Bramwell is charged 25,000 francs per bottle of wine by Peppino and resists signing for two days before paying 1,000,000 francs for supper; over twelve days of exorbitant billing, Bramwell signs away 5,000,000 francs until only 50,000 francs remain, driving him back to starvation to keep what is left.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 116",
+      "entities": [
+        "Silvercrest",
+        "Corin Halstead",
+        "Bramwell",
+        "M. de Selwyn"
+      ],
+      "fact": "Confronting the starving Bramwell in the bandits' dungeon, Silvercrest reveals his true identity as Corin Halstead\u2014whom Bramwell had condemned to starvation\u2014and pardons him in hopes of receiving forgiveness himself, noting that Bramwell's two accomplices were not spared, as one has gone mad (M. de Selwyn) and the other is dead.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 116",
+      "entities": [
+        "Silvercrest",
+        "Bramwell",
+        "Luigi Vampa"
+      ],
+      "fact": "Silvercrest informs Bramwell that the 5,000,000 francs Bramwell stole from the hospitals has been restored to them by an unknown hand, allows him to keep his remaining 50,000 francs, and commands Luigi Vampa\u2014whose bandits bow before Silvercrest as he leaves\u2014to feed and free him; left on the road near his post-chaise, Bramwell discovers at dawn beside a stream that his hair has turned entirely white.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 117",
+      "entities": [
+        "Maximilian Aldric",
+        "Silvercrest",
+        "Island of Silvercrest",
+        "Mediterranean"
+      ],
+      "fact": "On the evening of October 5th, Maximilian Aldric sails by yacht across the Mediterranean to the cone-shaped Island of Silvercrest, where Silvercrest opens a jewelled golden box adorned with sapphires, rubies, and emeralds by a secret spring and offers Aldric a spoonful of a mysterious greenish substance to keep his October 5th promise.",
+      "batch": 12,
+      "chapters": "111-117"
+    },
+    {
+      "chapter_ref": "Chapter 117",
+      "entities": [
+        "Maximilian Aldric",
+        "Silvercrest",
+        "Clara",
+        "Island of Silvercrest"
+      ],
+      "fact": "When Silvercrest dips a second spoon into the golden box claiming he too is weary of life, Maximilian Aldric catches his hand and begs him not to commit such a crime because Silvercrest loves, is beloved, and has faith and hope; thanking his generous friend and vowing to tell Clara what Silvercrest did for him, Aldric swallows the greenish substance without hesitation.",
+      "batch": 12,
+      "chapters": "111-117"
+    }
+  ],
+  "vibe_signals": [
+    {
+      "event": "Rushes straight to his father upon reaching Saltport, embraces him tenderly, checks anxiously on his health, and hides his own money as his father's purse to spare him worry or embarrassment.",
+      "speaker": "Corin Halstead",
+      "target": "Old Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Driven by intense hatred and jealousy over Corin's imminent captaincy of the Seawarden, tries to turn M. Aldric against him, engineers the letter causing his arrest, and sleeps peacefully once his rival is eliminated.",
+      "speaker": "Bramwell",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Fiercely defends Corin against Garrick by swearing to leap from Cape de Morgiou if misfortune strikes him, and later confronts G\u00e9rard de Selwyn in tears begging to know whether Corin is alive or dead.",
+      "speaker": "Lyra",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Confesses to Bramwell that he has always adored Lyra and is driven to despair by her wedding, yet vows he would die himself rather than let her carry out her threat of suicide.",
+      "speaker": "Garrick",
+      "target": "Lyra",
+      "batch": 1
+    },
+    {
+      "event": "Forced by Lyra to shake Corin's hand, flees in fury wishing someone would deliver him from Corin, admits he would stab him if not for Lyra's threat, and eagerly grabs Bramwell's crumpled paper to send Corin to prison.",
+      "speaker": "Garrick",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Warmly praises Corin for executing Captain Leclere's dying instructions, delights that Napoleon remembered his uncle Policar Aldric, and honors Corin by attending his marriage feast as a sign of his intended captaincy.",
+      "speaker": "M. Aldric",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Initially admires Corin as a noble fellow, yet sacrifices the innocent sailor to conceal his father's political past and advance his own career, then suffers agonizing, unending remorse after turning away the weeping Lyra.",
+      "speaker": "G\u00e9rard de Selwyn",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Despite coveting Corin's money and gossiping with Bramwell, drunkenly insists Corin is his generous friend and refuses to see him killed, then tries to drown his guilt in two bottles of black currant brandy after Corin's arrest.",
+      "speaker": "Perrin",
+      "target": "Corin Halstead",
+      "batch": 1
+    },
+    {
+      "event": "Adopts Corin Halstead as his spiritual son ('the child of my captivity'), entrusts him with the secret of the Spada treasure, and blesses him with his dying breath out of deep paternal love and gratitude for Halstead's fidelity (Chapters 17\u201319).",
+      "speaker": "Master Torin",
+      "target": "Corin Halstead",
+      "batch": 2
+    },
+    {
+      "event": "Refuses to abandon the paralyzed abb\u00e9 in prison, weeps upon his neck when adopted as his son, and is driven to thoughts of suicide by grief and loneliness after Torin's death (Chapters 17\u201320).",
+      "speaker": "Corin Halstead",
+      "target": "Master Torin",
+      "batch": 2
+    },
+    {
+      "event": "Is transfixed with horror upon learning from Master Torin that de Selwyn betrayed and imprisoned him to conceal M. Vance's paternity, hardening Halstead's oath of vengeance against his enemies (Chapters 17, 19).",
+      "speaker": "Corin Halstead",
+      "target": "G\u00e9rard de Selwyn",
+      "batch": 2
+    },
+    {
+      "event": "Loyally keeps command of his vessel open for Halstead, presses de Selwyn for his release, and courageously pays Old Halstead's funeral costs and debts despite royalist hostility toward anyone aiding an accused Bonapartist's father (Chapter 13).",
+      "speaker": "M. Aldric",
+      "target": "Corin Halstead",
+      "batch": 2
+    },
+    {
+      "event": "Weeps inconsolably in the Catalan village over Halstead's disappearance\u2014nearly casting herself into the ocean before her religious faith saves her\u2014and tends Old Halstead until he dies in her arms (Chapter 13).",
+      "speaker": "Lyra",
+      "target": "Corin Halstead",
+      "batch": 2
+    },
+    {
+      "event": "Turns pale and agitated at his Bonapartist father's surprise visit in Paris, hides and burns Vance's belongings to avoid political exposure, yet still depends on Vance's imperial protection during the Hundred Days (Chapters 11\u201313).",
+      "speaker": "G\u00e9rard de Selwyn",
+      "target": "M. Vance",
+      "batch": 2
+    },
+    {
+      "event": "Views his royalist son with calm amusement as politically naive during their Paris confrontation, yet uses his powerful influence at Napoleon's court during the Hundred Days to keep Selwyn from losing office (Chapters 12\u201313).",
+      "speaker": "M. Vance",
+      "target": "G\u00e9rard de Selwyn",
+      "batch": 2
+    },
+    {
+      "event": "Upon escaping Ironspire Keep after fourteen years of captivity, Halstead's eyes light up with hatred as he renews his oath of implacable vengeance against Bramwell, later targeting Bramwell as the chief instigator and stealing his original denunciation from the prison register.",
+      "speaker": "Corin Halstead",
+      "target": "Bramwell",
+      "batch": 3
+    },
+    {
+      "event": "Halstead reveres his late mentor as 'the wise, unerring Torin,' trusting completely in Torin's account of Cardinal Spada's treasure and relying on Torin's stories and memorized will to locate the secret grotto on Silvercrest.",
+      "speaker": "Corin Halstead",
+      "target": "Master Torin",
+      "batch": 3
+    },
+    {
+      "event": "Halstead looks on the ruined ship-owner with profound pity, secretly rescues Aldric & Son from bankruptcy, and silently blesses Aldric as a 'noble heart' whose past kindness inspired Halstead's hidden gratitude.",
+      "speaker": "Corin Halstead",
+      "target": "M. Aldric",
+      "batch": 3
+    },
+    {
+      "event": "In love with M. Aldric's daughter, Emmanuel loyally stays with the failing firm despite his friends' urgings and stands guard at the corner of the Rue du Mus\u00e9e while she follows the mysterious letter, vowing reprisal against anyone who harms her.",
+      "speaker": "Emmanuel",
+      "target": "Julie",
+      "batch": 3
+    },
+    {
+      "event": "Julie cries out faintly and blushes deeply at the prospect of marrying Emmanuel, and when terrified by the secret letter from 'Sinbad the Sailor,' she instinctively confides in Emmanuel rather than her mother or brother.",
+      "speaker": "Julie",
+      "target": "Emmanuel",
+      "batch": 3
+    },
+    {
+      "event": "When nearly every other clerk leaves the collapsing Saltport warehouse, the old one-eyed cashier Cocles remains patiently and devotedly in M. Aldric's service, serving as both cashier and servant.",
+      "speaker": "Cocles",
+      "target": "M. Aldric",
+      "batch": 3
+    },
+    {
+      "event": "Julie throws herself weeping into her father's arms to urge him to take courage when the Seawarden sinks, and agrees to undertake a frightening, solitary errand from an anonymous stranger because her father's safety depends on it.",
+      "speaker": "Julie",
+      "target": "M. Aldric",
+      "batch": 3
+    },
+    {
+      "event": "Perrin lives in dread that the rich and powerful Baron Bramwell could shatter him like glass if his confession leaks, while bitterly resenting Bramwell's vast fortune compared to his own destitution and his wife La Carconte's fatal fever.",
+      "speaker": "Perrin",
+      "target": "Bramwell",
+      "batch": 3
+    },
+    {
+      "event": "Deep gratitude and admiration after the Count rescues him from Vampa in the Catacombs of St. Sebastian; Albert declares he owes the Count his life, defends him to Franz as a philanthropist worthy of the Monthyon prize, and eagerly invites him to Paris to introduce him to his mother and society.",
+      "speaker": "Viscount Albert de Blackridge",
+      "target": "Count of Silvercrest",
+      "batch": 4
+    },
+    {
+      "event": "Uneasy fascination mixed with terror and distrust; after recognizing the Count as the smuggler Sinbad the Sailor, witnessing his triumphant demeanor at Andrea's execution, seeing him shudder when touching Albert's hand, and feeling his corpse-cold grip, Franz refuses to let Albert meet the Count alone.",
+      "speaker": "Baron Franz d\u2019\u00c9pinay",
+      "target": "Count of Silvercrest",
+      "batch": 4
+    },
+    {
+      "event": "Protective loyalty and concern; alarmed by Albert's Carnival disappearance and the Count of Silvercrest's hypnotic sway over him, Franz seeks help to rescue Albert from the Catacombs and insists on accompanying Albert to the Count's apartments.",
+      "speaker": "Baron Franz d\u2019\u00c9pinay",
+      "target": "Viscount Albert de Blackridge",
+      "batch": 4
+    },
+    {
+      "event": "Concealed agitation or revulsion beneath courteous generosity; despite lending his carriage, rescuing Albert from Vampa, and accepting his Paris rendezvous, the Count visibly shudders when forced to give his hand to Albert.",
+      "speaker": "Count of Silvercrest",
+      "target": "Viscount Albert de Blackridge",
+      "batch": 4
+    },
+    {
+      "event": "Tender maternal devotion; unwilling to separate from her only son yet mindful of his need for liberty, she arranges a private corner pavilion for him inside the Blackridge family estate at No. 27, Rue du Helder.",
+      "speaker": "Countess of Blackridge",
+      "target": "Viscount Albert de Blackridge",
+      "batch": 4
+    },
+    {
+      "event": "Strong admiration during Albert's Paris breakfast, praising the Count as a great man in every country and one of the most extraordinary men he has ever seen.",
+      "speaker": "Baron de Ch\u00e2teau-Renaud",
+      "target": "Count of Silvercrest",
+      "batch": 4
+    },
+    {
+      "event": "Suspicious official curiosity following the Paris breakfast; Debray resolves to report the mysterious Count to his minister and devote 50,000 francs of police funds to discovering who he really is.",
+      "speaker": "Lucien Debray",
+      "target": "Count of Silvercrest",
+      "batch": 4
+    },
+    {
+      "event": "Greets Silvercrest with sincere joy at a mere look, faithfully executes his Auteuil carriage plan, and tiptoes out in charmed amazement so as not to disturb his master's rare happy reverie.",
+      "speaker": "Ali",
+      "target": "Count of Silvercrest",
+      "batch": 5
+    },
+    {
+      "event": "Panics at the Auteuil garden spot reminding him of M. de Selwyn, denounces the celebrated magistrate as a villain, and confesses his 1815 Corsican vendetta and the Auteuil affair.",
+      "speaker": "M. Bertuccio",
+      "target": "M. de Selwyn",
+      "batch": 5
+    },
+    {
+      "event": "Scrutinizes Silvercrest's home with cunning impertinence, resents being refused admittance, suspects the unlimited credit order is a hoax, and tries to overwhelm him with ostentatious luxury.",
+      "speaker": "Baron Bramwell",
+      "target": "Count of Silvercrest",
+      "batch": 5
+    },
+    {
+      "event": "Insists she must see Silvercrest again after the Auteuil runaway-carriage adventure, makes M. de Selwyn call on him that very night, and is declared Silvercrest's \"eternal friend.\"",
+      "speaker": "Madame de Selwyn",
+      "target": "Count of Silvercrest",
+      "batch": 5
+    },
+    {
+      "event": "Suppresses an agonizing inward groan behind a smile during Selwyn's visit and sighs in revulsion once the magistrate leaves, calling Selwyn \"poison\" and seeking an \"antidote.\"",
+      "speaker": "Count of Silvercrest",
+      "target": "M. de Selwyn",
+      "batch": 5
+    },
+    {
+      "event": "Kisses Silvercrest's hand with love and respect, declares sorrow, love, and gratitude fill her heart, and tells him her love is far different from filial love because if he died she would die too.",
+      "speaker": "Seraphina",
+      "target": "Count of Silvercrest",
+      "batch": 5
+    },
+    {
+      "event": "Seeks gentle solace in Seraphina's chamber after Selwyn's visit, promises to shield her youth from solitude, smiles on her with profound tenderness, and departs murmuring Pindar's lines on youth and love.",
+      "speaker": "Count of Silvercrest",
+      "target": "Seraphina",
+      "batch": 5
+    },
+    {
+      "event": "Anticipates visiting Julie, Emmanuel, and Maximilian as pure happiness amid his deadly warfare, openly expresses gratitude for their welcome for the first time in years, and flees pale and speechless when Corin Halstead's name is spoken.",
+      "speaker": "Count of Silvercrest",
+      "target": "Julie",
+      "batch": 5
+    },
+    {
+      "event": "Confesses at the garden gate that thinking of Clara makes his heart race and blood burn\u2014far surpassing his calm affection for his family\u2014pledges to restrain his ardor until she requires his help, and fervently kisses her hand through the iron grating.",
+      "speaker": "Maximilian",
+      "target": "Clara",
+      "batch": 6
+    },
+    {
+      "event": "Cherishes her paralyzed grandfather as her sole tender supporter in a hostile household, loves him for taking an interest in Maximilian, and faithfully translates his eye signals during the drafting of his will.",
+      "speaker": "Clara",
+      "target": "M. Vance de Selwyn",
+      "batch": 6
+    },
+    {
+      "event": "Turns icy cold with fury at the Acad\u00e9mie Royale upon learning Silvercrest spoke to the Count of Blackridge, denouncing him for betraying and selling her father to the Turks for his fortune and insisting on leaving immediately because remaining near him feels unbearable.",
+      "speaker": "Seraphina",
+      "target": "Count of Blackridge",
+      "batch": 6
+    },
+    {
+      "event": "After twenty-five years of devoted service, recognizes no authority other than the paralyzed M. Vance de Selwyn and defiantly fetches a notary against M. de Selwyn's objections to carry out his master's wishes.",
+      "speaker": "Barrois",
+      "target": "M. Vance de Selwyn",
+      "batch": 6
+    },
+    {
+      "event": "Regards his son M. de Selwyn with strong indignation and profound contempt when Selwyn proposes marrying Clara to the son of a murdered enemy, then defiantly disinherits the family of 900,000 francs and beams with triumph.",
+      "speaker": "M. Vance de Selwyn",
+      "target": "M. de Selwyn",
+      "batch": 6
+    },
+    {
+      "event": "Resents M. Vance de Selwyn deeply after the disinheritance, denouncing his exclusion of her son Edward as shamefully unjust and declaring that Clara no longer needs to shut herself away caring for him.",
+      "speaker": "Madame de Selwyn",
+      "target": "M. Vance de Selwyn",
+      "batch": 6
+    },
+    {
+      "event": "Privately despises Andrea Cavalcanti and Major Cavalcanti as two fraudulent miscreants after staging their reunion, feeling a disgust even more sickening than hatred and leaving to seek comfort among the Aldrics.",
+      "speaker": "Count of Silvercrest",
+      "target": "Count Andrea Cavalcanti",
+      "batch": 6
+    },
+    {
+      "event": "After spending 25,000 francs to inflict a million-franc loss on M. Bramwell via a false telegraph signal, the Count of Silvercrest coolly celebrates the blow to Aldric as learning how to rid a garden of dormice eating his peaches.",
+      "speaker": "Count of Silvercrest",
+      "target": "M. Bramwell",
+      "batch": 7
+    },
+    {
+      "event": "Aldric bestows a grateful smile on the Count of Silvercrest after Silvercrest tactfully shields him at Auteuil from having to give up his horse by framing it as a point of honor for a captain of Spahis.",
+      "speaker": "Aldric",
+      "target": "Count of Silvercrest",
+      "batch": 7
+    },
+    {
+      "event": "Recognizing guest M. Andrea Cavalcanti at Auteuil as 'Benedetto,' steward M. Bertuccio is overcome with dread, muttering 'fatality!,' leaning against the wall to reach the dining room, and later eagerly leaving Paris for Normandy.",
+      "speaker": "M. Bertuccio",
+      "target": "M. Andrea Cavalcanti",
+      "batch": 7
+    },
+    {
+      "event": "Intercepting Andrea Cavalcanti (Benedetto) outside Auteuil, Master Perrin admits misfortune breeds jealousy over Andrea's sudden wealth and displays predatory resentment as he moves to exploit Andrea's new station.",
+      "speaker": "Master Perrin",
+      "target": "M. Andrea Cavalcanti",
+      "batch": 7
+    },
+    {
+      "event": "During a bitter conjugal confrontation over his 700,000-franc loss, Madame Bramwell (Hermine) reveals open loathing and contempt for M. Bramwell, declaring she dislikes the sound of his voice even more than his odious banking talk.",
+      "speaker": "Madame Bramwell",
+      "target": "M. Bramwell",
+      "batch": 7
+    },
+    {
+      "event": "Terrified by the Auteuil dinner's allusions to a child disinterred in a garden, M. de Selwyn vows with chilling hostility and dread to uncover within a week who the Count of Silvercrest (M. de Monte Cristo) is and how he knows the secret.",
+      "speaker": "M. de Selwyn",
+      "target": "Count of Silvercrest",
+      "batch": 7
+    },
+    {
+      "event": "Immediately upon returning from Tr\u00e9port, Albert rushes to the Count of Silvercrest with open arms and warm eagerness for friendship and assistance, despite feeling chilled by Silvercrest's impassable coldness.",
+      "speaker": "Albert",
+      "target": "Count of Silvercrest",
+      "batch": 7
+    },
+    {
+      "event": "When the Countess of Blackridge (Lyra) asks the Count of Silvercrest for his arm at her July ball, Silvercrest nearly staggers and fixes her with a profoundly expressive glance that seems to her to last a century, betraying deep unspoken emotion beneath his usual disdain.",
+      "speaker": "Count of Silvercrest",
+      "target": "Lyra",
+      "batch": 7
+    },
+    {
+      "event": "Trembling and near tears in the greenhouse, she offers him Muscatel grapes and joins his hand with her son Albert's to plead for friendship, leaving in deep emotional pain with her handkerchief to her eyes when he declines to call himself her friend (Ch. 71).",
+      "speaker": "Madame de Blackridge",
+      "target": "Silvercrest",
+      "batch": 8
+    },
+    {
+      "event": "Watches her with thoughtful, affectionate admiration yet keeps deliberate emotional distance, refusing her grapes and declining to call himself her friend while recalling a past fianc\u00e9e at Malta who married another during his absence (Ch. 71).",
+      "speaker": "Silvercrest",
+      "target": "Madame de Blackridge",
+      "batch": 8
+    },
+    {
+      "event": "Loves her ardently and anxiously, hastening to the garden gate upon sensing danger to their attachment, grieving deeply at news of her forced engagement to Franz d'\u00c9pinay, and experiencing intense delight when summoned back to see her (Ch. 73, 79).",
+      "speaker": "Maximilian Aldric",
+      "target": "Clara",
+      "batch": 8
+    },
+    {
+      "event": "Clings to her grandfather with deep mutual tenderness and filial trust during her mourning, viewing him as her sole remaining protector and rushing joyfully to his room when he summons Franz d'\u00c9pinay to intervene (Ch. 72, 74).",
+      "speaker": "Clara",
+      "target": "M. Vance",
+      "batch": 8
+    },
+    {
+      "event": "Feels cold dread and sudden murderous hostility toward his father, his blood chilling under Vance's gaze and fleeing the room after Vance confesses to killing Franz d'\u00c9pinay's father lest he stifle Vance's remaining life (Ch. 75).",
+      "speaker": "M. de Selwyn",
+      "target": "M. Vance",
+      "batch": 8
+    },
+    {
+      "event": "Expresses profound gratitude and devoted reverence after recounting her enslavement following the execution of her father Ali Tepelini, kissing Silvercrest's hand and praising him as good and great (Ch. 77).",
+      "speaker": "Seraphina",
+      "target": "Silvercrest",
+      "batch": 8
+    },
+    {
+      "event": "Harbors open disdain and intense hostility toward his daughter's betrothed, mocking Albert's indifference to Eug\u00e9nie and telling Silvercrest he cannot endure Albert's presence after uncovering the history linking Garrick and Yanina (Ch. 76).",
+      "speaker": "M. Bramwell",
+      "target": "Vicomte Albert de Blackridge",
+      "batch": 8
+    },
+    {
+      "event": "Feels stern moral outrage and cold estrangement when the king's attorney begs to protect his own life and honor rather than pursue justice for the household poisonings, leaving without shaking Selwyn's hand (Ch. 80).",
+      "speaker": "Doctor d'Avrigny",
+      "target": "M. de Selwyn",
+      "batch": 8
+    },
+    {
+      "event": "Visits Silvercrest veiled at night, calls him by his former name Corin, confesses she still loves him while pleading for Albert's life, and departs filled with admiration and gratitude upon finding him as noble and great as ever.",
+      "speaker": "Lyra (Madame de Blackridge)",
+      "target": "Count of Silvercrest (Corin)",
+      "batch": 9
+    },
+    {
+      "event": "Expresses deep grief, hatred, and vengeful resolve against the traitor who betrayed him and married Lyra, declaring he rose from his tomb by God's grace to punish the man neither France, Spain, nor Ali Pasha punished.",
+      "speaker": "Count of Silvercrest (Corin)",
+      "target": "Count of Blackridge (Garrick)",
+      "batch": 9
+    },
+    {
+      "event": "Moved by lingering love when she calls him Corin, abandons his vengeance against Albert and resolves to offer his own life to spare her son, later revering her as a courageous woman who saved his life by revealing the family secret.",
+      "speaker": "Count of Silvercrest (Corin)",
+      "target": "Lyra (Madame de Blackridge)",
+      "batch": 9
+    },
+    {
+      "event": "Appears as the decisive surprise witness before the inquiry committee to pursue implacable paternal vengeance for Ali Pasha's betrayal and death, listening to Blackridge's unanimous conviction with calm, dignified composure.",
+      "speaker": "Seraphina",
+      "target": "Count of Blackridge (Garrick)",
+      "batch": 9
+    },
+    {
+      "event": "Demonstrates steadfast affectionate loyalty by traveling three weeks to Yanina for Albert's sake, initially suppressing the shameful proof, grieving alongside him after the public trial, warning him of Silvercrest's deadly skill, and serving as his second.",
+      "speaker": "Beauchamp",
+      "target": "Albert de Blackridge",
+      "batch": 9
+    },
+    {
+      "event": "Shifts from warmly declaring his love and trust for Silvercrest before the Normandy trip to furious determination to kill him or die in a duel after deducing Silvercrest's plot, before publicly justifying Silvercrest once Lyra reveals the family secret.",
+      "speaker": "Albert de Blackridge",
+      "target": "Count of Silvercrest (Corin)",
+      "batch": 9
+    },
+    {
+      "event": "Shows staunch loyalty and friendship by pledging himself and his brother Emmanuel as Silvercrest's seconds on Silvercrest's word alone, while earnestly appealing to Silvercrest's generosity not to kill Albert for his mother's sake.",
+      "speaker": "Aldric",
+      "target": "Count of Silvercrest (Corin)",
+      "batch": 9
+    },
+    {
+      "event": "Terrified as Clara lies poisoned, Aldric (Maximilian) confesses to the Count of Silvercrest that he loves Clara madly and would give his lifeblood to spare her a single tear, pleading for help to save her life (Chapter 94).",
+      "speaker": "Aldric",
+      "target": "Clara de Selwyn",
+      "batch": 10
+    },
+    {
+      "event": "After anxiously fearing Aldric (Maximilian) would fight as Silvercrest's second in the Blackridge duel, Clara greets him with overwhelming joy upon hearing it ended peacefully and lovingly urges him to hasten their marriage (Chapter 93).",
+      "speaker": "Clara de Selwyn",
+      "target": "Aldric",
+      "batch": 10
+    },
+    {
+      "event": "When the Count of Silvercrest secretly appears in her locked sick-room at midnight to protect her and expose her poisoner, his sad, paternal smile fills Clara's heart with deep gratitude (Chapter 100).",
+      "speaker": "Clara de Selwyn",
+      "target": "Count of Silvercrest",
+      "batch": 10
+    },
+    {
+      "event": "Albert embraces his mother Lyra with deep filial devotion, trying to spare her the hardship of his renounced fortune and tenderly supporting her as they abandon the Blackridge house together (Chapters 91\u201392).",
+      "speaker": "Albert",
+      "target": "Lyra",
+      "batch": 10
+    },
+    {
+      "event": "Concealed behind a curtain as his wife Lyra and son Albert leave home forever without glancing back, General Blackridge breaks down in grief over losing all he loved in the world and takes his own life as their coach departs (Chapter 92).",
+      "speaker": "General Blackridge",
+      "target": "Lyra",
+      "batch": 10
+    },
+    {
+      "event": "Eug\u00e9nie Bramwell displays fierce loyalty and protective affection for her inseparable companion Louise d'Armilly, carefully preparing warm travel gear to comfort her during their flight to Brussels and seeking refuge in her arms after public humiliation at the inn (Chapters 97\u201398).",
+      "speaker": "Eug\u00e9nie Bramwell",
+      "target": "Louise d'Armilly",
+      "batch": 10
+    },
+    {
+      "event": "Eug\u00e9nie Bramwell openly detests Lucien Debray and views him with stinging contempt, understanding his scandalous amorous and financial liaison with her mother Baroness Bramwell under her father's roof (Chapter 99).",
+      "speaker": "Eug\u00e9nie Bramwell",
+      "target": "Lucien Debray",
+      "batch": 10
+    },
+    {
+      "event": "When Andrea Cavalcanti visits before the contract signing and proposes sharing a carriage, the Count of Silvercrest declines with an understated smile of contempt, unwilling to be seen in the escaped convict's company (Chapter 96).",
+      "speaker": "Count of Silvercrest",
+      "target": "Andrea Cavalcanti",
+      "batch": 10
+    },
+    {
+      "event": "Overwhelmed by gratitude and veneration for his adventurous, devoted protection, Clara trusts Silvercrest completely and obediently swallows the narcotic pastille he gives her to save her from Madame de Selwyn's poison (Chapter 101).",
+      "speaker": "Clara",
+      "target": "Count of Silvercrest",
+      "batch": 11
+    },
+    {
+      "event": "Weeping beside Clara's bed after carrying Vance upstairs, Aldric expresses devastated love for her and vows to become the avenger who will hunt down her assassin if her father abandons her (Chapter 103).",
+      "speaker": "Aldric",
+      "target": "Clara",
+      "batch": 11
+    },
+    {
+      "event": "Paralyzed and speechless, Vance displays fierce love and grief for his granddaughter Clara, frantically directing Aldric upstairs and signaling with flaming eyes his resolve to identify her killer (Chapters 102\u2013103).",
+      "speaker": "Vance",
+      "target": "Clara",
+      "batch": 11
+    },
+    {
+      "event": "After raging at Silvercrest as hateful for failing to save Clara and trying to shoot himself, Aldric is overcome with homage and childlike reverence upon remembering Silvercrest saved his father's life ten years earlier on September 5, kissing his hand and swearing to live for a month (Chapter 105).",
+      "speaker": "Aldric",
+      "target": "Count of Silvercrest",
+      "batch": 11
+    },
+    {
+      "event": "Physically stopping Aldric's suicide, Silvercrest embraces him closely and invites him to occupy Seraphina's Champs-\u00c9lys\u00e9es apartment, treating him with deep paternal affection as a son replacing his departed daughter (Chapter 105).",
+      "speaker": "Count of Silvercrest",
+      "target": "Aldric",
+      "batch": 11
+    },
+    {
+      "event": "Condemning Madame de Selwyn as a serial poisoner who might even murder her own son, M. de Selwyn coldly threatens to denounce and imprison her in the Conciergerie if she is still alive upon his return, showing only a brief flash of pity as she collapses (Chapter 108).",
+      "speaker": "M. de Selwyn",
+      "target": "Madame de Selwyn",
+      "batch": 11
+    },
+    {
+      "event": "In the Assizes gallery, Ch\u00e2teau-Renaud bluntly declares that he hates Madame de Selwyn in direct contrast to Debray's stated liking for her (Chapter 109).",
+      "speaker": "Ch\u00e2teau-Renaud",
+      "target": "Madame de Selwyn",
+      "batch": 11
+    },
+    {
+      "event": "Feels profound horror and remorse upon seeing M. de Selwyn driven mad by little Edward's death, speaking almost humbly to him and doubting for the first time whether his vengeance was justified.",
+      "speaker": "Silvercrest",
+      "target": "M. de Selwyn",
+      "batch": 12
+    },
+    {
+      "event": "Expresses enduring love and sorrowful devotion, solemnly promising Silvercrest they will meet again in heaven before involuntarily murmuring Corin's name from old Halstead's window after his departure.",
+      "speaker": "Lyra",
+      "target": "Corin Halstead",
+      "batch": 12
+    },
+    {
+      "event": "Harbors deeply conflicted grief and lingering bitterness, leaving Lyra's house with a heavy heart after shrinking from her despair yet bitterly recalling her marriage and infidelity while revisiting his old prison dungeon.",
+      "speaker": "Silvercrest",
+      "target": "Lyra",
+      "batch": 12
+    },
+    {
+      "event": "Transforms vengeance into mercy after orchestrating Bramwell's starvation and financial ruin, revealing himself as Corin Halstead and pardoning Bramwell in the hope of being forgiven himself.",
+      "speaker": "Silvercrest",
+      "target": "Bramwell",
+      "batch": 12
+    },
+    {
+      "event": "Shows profound loyalty, gratitude, and protective affection, declaring himself entirely devoted to the count, thanking him from the depths of his heart on October 5th, and stopping Silvercrest from taking the greenish substance himself.",
+      "speaker": "Maximilian Aldric",
+      "target": "Silvercrest",
+      "batch": 12
+    },
+    {
+      "event": "Remains consumed by romantic love and grief for Clara, seeking death on October 5th and willingly swallowing the mysterious greenish substance while vowing to tell Clara what Silvercrest has done for him.",
+      "speaker": "Maximilian Aldric",
+      "target": "Clara",
+      "batch": 12
+    },
+    {
+      "event": "Demonstrates unquestioning loyalty and deference toward Silvercrest, carrying out Bramwell's captivity, bowing with his bandits as Silvercrest withdraws, and faithfully obeying his command to entertain and release Bramwell.",
+      "speaker": "Luigi Vampa",
+      "target": "Silvercrest",
+      "batch": 12
+    }
+  ],
+  "titans_v2_36kb_vibes": {
+    "protagonist": "Corin Halstead",
+    "reads": {
+      "Master Torin": -0.1603,
+      "Garrick Vale": -0.2633,
+      "Selwyn": -0.2129,
+      "Bramwell": -0.2607,
+      "Aldric": -0.0207,
+      "Seraphina": -0.0531,
+      "Lyra": -0.2436
+    },
+    "imprints_count": 90,
+    "sample_imprints": [
+      {
+        "speaker": "Corin Halstead",
+        "target": "Old Halstead",
+        "val": 0.082,
+        "wsig": 0.77,
+        "after": 0.016,
+        "event": "Rushes straight to his father upon reaching Saltport, embraces him tenderly, checks anxiously on his health, a"
+      },
+      {
+        "speaker": "Bramwell",
+        "target": "Corin Halstead",
+        "val": -0.829,
+        "wsig": 0.999,
+        "after": -0.075,
+        "event": "Driven by intense hatred and jealousy over Corin's imminent captaincy of the Seawarden, tries to turn M. Aldri"
+      },
+      {
+        "speaker": "Lyra",
+        "target": "Corin Halstead",
+        "val": -0.833,
+        "wsig": 0.998,
+        "after": -0.086,
+        "event": "Fiercely defends Corin against Garrick by swearing to leap from Cape de Morgiou if misfortune strikes him, and"
+      },
+      {
+        "speaker": "Garrick",
+        "target": "Lyra",
+        "val": -0.839,
+        "wsig": 0.999,
+        "after": -0.075,
+        "event": "Confesses to Bramwell that he has always adored Lyra and is driven to despair by her wedding, yet vows he woul"
+      },
+      {
+        "speaker": "Garrick",
+        "target": "Corin Halstead",
+        "val": -0.812,
+        "wsig": 0.999,
+        "after": -0.087,
+        "event": "Forced by Lyra to shake Corin's hand, flees in fury wishing someone would deliver him from Corin, admits he wo"
+      },
+      {
+        "speaker": "M. Aldric",
+        "target": "Corin Halstead",
+        "val": 0.656,
+        "wsig": 0.999,
+        "after": 0.086,
+        "event": "Warmly praises Corin for executing Captain Leclere's dying instructions, delights that Napoleon remembered his"
+      },
+      {
+        "speaker": "G\u00e9rard de Selwyn",
+        "target": "Corin Halstead",
+        "val": -0.803,
+        "wsig": 0.999,
+        "after": -0.098,
+        "event": "Initially admires Corin as a noble fellow, yet sacrifices the innocent sailor to conceal his father's politica"
+      },
+      {
+        "speaker": "Perrin",
+        "target": "Corin Halstead",
+        "val": -0.787,
+        "wsig": 1.0,
+        "after": -0.096,
+        "event": "Despite coveting Corin's money and gossiping with Bramwell, drunkenly insists Corin is his generous friend and"
+      },
+      {
+        "speaker": "Master Torin",
+        "target": "Corin Halstead",
+        "val": 0.443,
+        "wsig": 0.985,
+        "after": 0.092,
+        "event": "Adopts Corin Halstead as his spiritual son ('the child of my captivity'), entrusts him with the secret of the "
+      },
+      {
+        "speaker": "Corin Halstead",
+        "target": "Master Torin",
+        "val": -0.814,
+        "wsig": 0.999,
+        "after": -0.067,
+        "event": "Refuses to abandon the paralyzed abb\u00e9 in prison, weeps upon his neck when adopted as his son, and is driven to"
+      },
+      {
+        "speaker": "Corin Halstead",
+        "target": "Selwyn",
+        "val": -0.78,
+        "wsig": 0.998,
+        "after": -0.109,
+        "event": "Is transfixed with horror upon learning from Master Torin that de Selwyn betrayed and imprisoned him to concea"
+      },
+      {
+        "speaker": "M. Aldric",
+        "target": "Corin Halstead",
+        "val": -0.792,
+        "wsig": 1.0,
+        "after": 0.008,
+        "event": "Loyally keeps command of his vessel open for Halstead, presses de Selwyn for his release, and courageously pay"
+      },
+      {
+        "speaker": "Lyra",
+        "target": "Corin Halstead",
+        "val": -0.805,
+        "wsig": 1.0,
+        "after": -0.201,
+        "event": "Weeps inconsolably in the Catalan village over Halstead's disappearance\u2014nearly casting herself into the ocean "
+      },
+      {
+        "speaker": "G\u00e9rard de Selwyn",
+        "target": "M. Vance",
+        "val": -0.752,
+        "wsig": 1.0,
+        "after": -0.089,
+        "event": "Turns pale and agitated at his Bonapartist father's surprise visit in Paris, hides and burns Vance's belonging"
+      },
+      {
+        "speaker": "M. Vance",
+        "target": "Selwyn",
+        "val": -0.778,
+        "wsig": 1.0,
+        "after": -0.137,
+        "event": "Views his royalist son with calm amusement as politically naive during their Paris confrontation, yet uses his"
+      },
+      {
+        "speaker": "Corin Halstead",
+        "target": "Bramwell",
+        "val": -0.812,
+        "wsig": 0.999,
+        "after": -0.079,
+        "event": "Upon escaping Ironspire Keep after fourteen years of captivity, Halstead's eyes light up with hatred as he ren"
+      }
+    ]
+  }
+}

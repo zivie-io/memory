@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "writer_reader_judge": "Frontier LLM (blind workflow agents, identical model across all competing systems)",
+    "local_retrieval_stack": "bge_v4_unified_int8.onnx (33.4 MB) + minilm_l6_int8.onnx (22.8 MB) + titans_meta_vibe_v2.npz (36 KB)",
+    "seed": 42
+  },
+  "novel_655k_cold_control": {
+    "original_names": "13/13",
+    "original_names_acc": 1.0,
+    "swapped_names": "0/13",
+    "swapped_names_acc": 0.0
+  },
+  "suites": {
+    "novel_655k": {
+      "counts": {
+        "flat_rag_chunks": 1634,
+        "mem0_facts": 177,
+        "zivie_generic_cards": 95,
+        "zivie_narrative_cards": 187
+      },
+      "systems": {
+        "flat_rag": {
+          "accuracy": 0.5625,
+          "correct": 9,
+          "total": 16,
+          "avg_context_tokens": 1125.0,
+          "by_cat": {
+            "arc": 0.5,
+            "conspiracy": 0.5,
+            "power": 0.0,
+            "relationship": 0.5,
+            "vibe": 0.5,
+            "abstention": 1.0
+          }
+        },
+        "multi_compaction_6x": {
+          "accuracy": 0.875,
+          "correct": 14,
+          "total": 16,
+          "avg_context_tokens": 847.0,
+          "by_cat": {
+            "arc": 1.0,
+            "conspiracy": 0.75,
+            "power": 1.0,
+            "relationship": 1.0,
+            "vibe": 0.5,
+            "abstention": 1.0
+          }
+        },
+        "mem0_frontier": {
+          "accuracy": 0.5625,
+          "correct": 9,
+          "total": 16,
+          "avg_context_tokens": 384.9,
+          "by_cat": {
+            "arc": 0.75,
+            "conspiracy": 0.5,
+            "power": 0.0,
+            "relationship": 0.0,
+            "vibe": 0.5,
+            "abstention": 1.0
+          }
+        },
+        "zivie_generic_lens": {
+          "accuracy": 0.1875,
+          "correct": 3,
+          "total": 16,
+          "avg_context_tokens": 0.0,
+          "by_cat": {
+            "arc": 0.0,
+            "conspiracy": 0.0,
+            "power": 0.0,
+            "relationship": 0.0,
+            "vibe": 0.0,
+            "abstention": 1.0
+          }
+        },
+        "zivie_narrative_lens": {
+          "accuracy": 0.625,
+          "correct": 10,
+          "total": 16,
+          "avg_context_tokens": 512.3,
+          "by_cat": {
+            "arc": 0.75,
+            "conspiracy": 0.5,
+            "power": 0.0,
+            "relationship": 0.5,
+            "vibe": 0.5,
+            "abstention": 1.0
+          }
+        }
+      },
+      "titans_v2_36kb_vibes": {
+        "Master Torin": -0.1603,
+        "Garrick Vale": -0.2633,
+        "Selwyn": -0.2129,
+        "Bramwell": -0.2607,
+        "Aldric": -0.0207,
+        "Seraphina": -0.0531,
+        "Lyra": -0.2436
+      }
+    },
+    "locomo_75q": {
+      "counts": {
+        "total_raw_chunks": 1571,
+        "total_zivie_cards": 669,
+        "total_mem0_facts": 447
+      },
+      "systems": {
+        "flat_rag": {
+          "accuracy": 0.72,
+          "correct": 54,
+          "total": 75,
+          "avg_context_tokens": 676.1,
+          "by_cat": {
+            "multi_hop": 0.4,
+            "temporal": 0.6667,
+            "open_domain": 0.8667,
+            "single_hop": 0.6667,
+            "adversarial": 1.0
+          }
+        },
+        "rolling_notes": {
+          "accuracy": 0.6133,
+          "correct": 46,
+          "total": 75,
+          "avg_context_tokens": 788.0,
+          "by_cat": {
+            "multi_hop": 0.4667,
+            "temporal": 0.6,
+            "open_domain": 0.7333,
+            "single_hop": 0.2667,
+            "adversarial": 1.0
+          }
+        },
+        "mem0_frontier": {
+          "accuracy": 0.64,
+          "correct": 48,
+          "total": 75,
+          "avg_context_tokens": 235.9,
+          "by_cat": {
+            "multi_hop": 0.5333,
+            "temporal": 0.6,
+            "open_domain": 0.8667,
+            "single_hop": 0.2,
+            "adversarial": 1.0
+          }
+        },
+        "zivie_frontier_cards": {
+          "accuracy": 0.7467,
+          "correct": 56,
+          "total": 75,
+          "avg_context_tokens": 448.2,
+          "by_cat": {
+            "multi_hop": 0.4,
+            "temporal": 0.8667,
+            "open_domain": 0.8,
+            "single_hop": 0.6667,
+            "adversarial": 1.0
+          }
+        },
+        "zivie_frontier_hybrid": {
+          "accuracy": 0.8267,
+          "correct": 62,
+          "total": 75,
+          "avg_context_tokens": 636.7,
+          "by_cat": {
+            "multi_hop": 0.3333,
+            "temporal": 0.9333,
+            "open_domain": 0.9333,
+            "single_hop": 0.9333,
+            "adversarial": 1.0
+          }
+        }
+      },
+      "category_mapping_note": "Aligned to upstream snap-research/locomo categories: 1=multi_hop, 2=temporal, 3=open_domain, 4=single_hop, 5=adversarial."
+    },
+    "longmemeval_24q": {
+      "counts": {
+        "avg_raw_chunks": 93.7,
+        "avg_zivie_cards": 62.6,
+        "avg_mem0_facts": 49.5
+      },
+      "systems": {
+        "flat_rag": {
+          "accuracy": 0.7083,
+          "correct": 17,
+          "total": 24,
+          "avg_context_tokens": 1671.7,
+          "by_cat": {
+            "knowledge-update": 1.0,
+            "multi-session": 0.3333,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 1.0,
+            "single-session-user": 0.3333,
+            "temporal-reasoning": 0.6667,
+            "abstention": 1.0
+          }
+        },
+        "rolling_notes": {
+          "accuracy": 0.75,
+          "correct": 18,
+          "total": 24,
+          "avg_context_tokens": 846.5,
+          "by_cat": {
+            "knowledge-update": 1.0,
+            "multi-session": 0.3333,
+            "single-session-assistant": 0.0,
+            "single-session-preference": 1.0,
+            "single-session-user": 1.0,
+            "temporal-reasoning": 0.6667,
+            "abstention": 1.0
+          }
+        },
+        "mem0_frontier": {
+          "accuracy": 0.75,
+          "correct": 18,
+          "total": 24,
+          "avg_context_tokens": 369.0,
+          "by_cat": {
+            "knowledge-update": 1.0,
+            "multi-session": 0.3333,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 1.0,
+            "single-session-user": 1.0,
+            "temporal-reasoning": 0.3333,
+            "abstention": 1.0
+          }
+        },
+        "zivie_frontier_cards": {
+          "accuracy": 0.625,
+          "correct": 15,
+          "total": 24,
+          "avg_context_tokens": 406.3,
+          "by_cat": {
+            "knowledge-update": 1.0,
+            "multi-session": 0.0,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 0.0,
+            "single-session-user": 1.0,
+            "temporal-reasoning": 0.6667,
+            "abstention": 1.0
+          }
+        },
+        "zivie_frontier_hybrid": {
+          "accuracy": 0.625,
+          "correct": 15,
+          "total": 24,
+          "avg_context_tokens": 1112.2,
+          "by_cat": {
+            "knowledge-update": 1.0,
+            "multi-session": 0.0,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 0.3333,
+            "single-session-user": 0.6667,
+            "temporal-reasoning": 0.6667,
+            "abstention": 1.0
+          }
+        }
+      }
+    }
+  }
+}

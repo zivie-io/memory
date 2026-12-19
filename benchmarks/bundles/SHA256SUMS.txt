@@ -1,0 +1,6 @@
+8bf1302b315b80fd8ee855ab4988caeeac942dddc55e5a03ce3147a3488c451c  zivie-bench-recall-eval.zip
+fb7f7623b2c3b25199b3f1a303bae68d8fee12223aa6779b9f626a2964b4ae3d  zivie-bench-bilbo-swechat.zip
+2dc7b2600c413716e892fc2b9a9301f98610d9795d45bdb619e9eabb95781b3f  zivie-bench-personamem-v2.zip
+07a39516da9094438ffdd9d79f8f01441e9c96d918a2a93019d275085dbb7773  zivie-bench-longmemeval-s.zip
+d72123da1446dedea825b664f1870bb76e8e8332ecd676677d213793747815eb  zivie-bench-locomo-and-mab.zip
+62186e8ec83e5a0cb5be097984922a30a4b47a1cd9340c0d75e7f8cbaf695c14  zivie-bench-vibe-jepa-and-vibe2.zip

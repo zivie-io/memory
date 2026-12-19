@@ -1,0 +1,375 @@
+{
+  "novel_rerank": {
+    "accuracy": 0.8125,
+    "correct": 13,
+    "total": 16,
+    "by_cat": {
+      "arc": 0.75,
+      "conspiracy": 0.75,
+      "power": 1.0,
+      "relationship": 0.5,
+      "vibe": 1.0,
+      "abstention": 1.0
+    },
+    "avg_context_tokens": 750.0,
+    "token_counting_rule": "sum(len(c) for c in ctx) // 4 (identical to wf_eval_frontier_all3.py)",
+    "per_question_context_tokens": [
+      {
+        "id": "novel_00",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 678
+      },
+      {
+        "id": "novel_01",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 779
+      },
+      {
+        "id": "novel_02",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 801
+      },
+      {
+        "id": "novel_03",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 756
+      },
+      {
+        "id": "novel_04",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 737
+      },
+      {
+        "id": "novel_05",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 762
+      },
+      {
+        "id": "novel_06",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 694
+      },
+      {
+        "id": "novel_07",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 813
+      },
+      {
+        "id": "novel_08",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 905
+      },
+      {
+        "id": "novel_09",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 693
+      },
+      {
+        "id": "novel_10",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 704
+      },
+      {
+        "id": "novel_11",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 826
+      },
+      {
+        "id": "novel_12",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 713
+      },
+      {
+        "id": "novel_13",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 756
+      },
+      {
+        "id": "novel_14",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 734
+      },
+      {
+        "id": "novel_15",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 649
+      }
+    ]
+  },
+  "lme_rerank": {
+    "accuracy": 0.75,
+    "correct": 18,
+    "total": 24,
+    "by_cat": {
+      "knowledge-update": 1.0,
+      "multi-session": 0.3333,
+      "single-session-assistant": 0.3333,
+      "single-session-preference": 0.6667,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 0.6667,
+      "abstention": 1.0
+    },
+    "avg_context_tokens": 592.1,
+    "token_counting_rule": "sum(len(c) for c in ctx) // 4 (identical to wf_eval_frontier_all3.py)",
+    "per_question_context_tokens": [
+      {
+        "id": "6a1eabeb",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 565
+      },
+      {
+        "id": "6aeb4375",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 545
+      },
+      {
+        "id": "830ce83f",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 421
+      },
+      {
+        "id": "0a995998",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 569
+      },
+      {
+        "id": "6d550036",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 606
+      },
+      {
+        "id": "gpt4_59c863d7",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 557
+      },
+      {
+        "id": "7161e7e2",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 511
+      },
+      {
+        "id": "c4f10528",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 801
+      },
+      {
+        "id": "89527b6b",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 556
+      },
+      {
+        "id": "8a2466db",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 678
+      },
+      {
+        "id": "06878be2",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 573
+      },
+      {
+        "id": "75832dbd",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 862
+      },
+      {
+        "id": "e47becba",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 566
+      },
+      {
+        "id": "118b2229",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 522
+      },
+      {
+        "id": "51a45a95",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 747
+      },
+      {
+        "id": "gpt4_59149c77",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 470
+      },
+      {
+        "id": "gpt4_f49edff3",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 406
+      },
+      {
+        "id": "71017276",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 561
+      },
+      {
+        "id": "gpt4_93159ced_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 429
+      },
+      {
+        "id": "19b5f2b3_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 616
+      },
+      {
+        "id": "gpt4_c27434e8_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 674
+      },
+      {
+        "id": "ba358f49_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 651
+      },
+      {
+        "id": "bc8a6e93_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 700
+      },
+      {
+        "id": "c8090214_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 625
+      }
+    ]
+  },
+  "lme_vec": {
+    "accuracy": 0.75,
+    "correct": 18,
+    "total": 24,
+    "by_cat": {
+      "knowledge-update": 1.0,
+      "multi-session": 0.3333,
+      "single-session-assistant": 0.3333,
+      "single-session-preference": 0.6667,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 0.6667,
+      "abstention": 1.0
+    },
+    "avg_context_tokens": 572.7,
+    "token_counting_rule": "sum(len(c) for c in ctx) // 4 (identical to wf_eval_frontier_all3.py)",
+    "per_question_context_tokens": [
+      {
+        "id": "6a1eabeb",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 544
+      },
+      {
+        "id": "6aeb4375",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 545
+      },
+      {
+        "id": "830ce83f",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 421
+      },
+      {
+        "id": "0a995998",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 611
+      },
+      {
+        "id": "6d550036",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 520
+      },
+      {
+        "id": "gpt4_59c863d7",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 616
+      },
+      {
+        "id": "7161e7e2",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 623
+      },
+      {
+        "id": "c4f10528",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 816
+      },
+      {
+        "id": "89527b6b",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 583
+      },
+      {
+        "id": "8a2466db",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 668
+      },
+      {
+        "id": "06878be2",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 534
+      },
+      {
+        "id": "75832dbd",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 691
+      },
+      {
+        "id": "e47becba",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 579
+      },
+      {
+        "id": "118b2229",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 453
+      },
+      {
+        "id": "51a45a95",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 754
+      },
+      {
+        "id": "gpt4_59149c77",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 470
+      },
+      {
+        "id": "gpt4_f49edff3",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 419
+      },
+      {
+        "id": "71017276",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 445
+      },
+      {
+        "id": "gpt4_93159ced_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 446
+      },
+      {
+        "id": "19b5f2b3_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 449
+      },
+      {
+        "id": "gpt4_c27434e8_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 722
+      },
+      {
+        "id": "ba358f49_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 529
+      },
+      {
+        "id": "bc8a6e93_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 723
+      },
+      {
+        "id": "c8090214_abs",
+        "retrieved_count": 6,
+        "prompt_tokens_approx": 584
+      }
+    ]
+  }
+}

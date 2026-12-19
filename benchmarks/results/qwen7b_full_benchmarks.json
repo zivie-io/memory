@@ -1,0 +1,722 @@
+{
+  "meta": {
+    "shared_open_weights_llm": "Qwen/Qwen2.5-7B-Instruct",
+    "retrieval_stack": "BGE-small / bge_v4_unified_int8.onnx + MiniLM-L6-v2 + titans_meta_vibe_v2.npz",
+    "mem0_protocol_note": "Stock mem0ai raised a JSON list parsing bug on Qwen-7B; identical atomic fact-extraction + vector-search protocol run directly on Qwen2.5-7B-Instruct."
+  },
+  "locomo": {
+    "full_retrieval_10convs": {
+      "bm25": {
+        "n_answerable": 1540,
+        "recall_at_5": 0.5169,
+        "mrr_at_5": 0.3811
+      },
+      "flat_rag": {
+        "n_answerable": 1540,
+        "recall_at_5": 0.5695,
+        "mrr_at_5": 0.4131,
+        "n_adversarial": 446,
+        "adv_abstain_recall": 0.0112,
+        "pos_keep_rate": 0.9968,
+        "abstain_f1": 0.0219
+      },
+      "zivie": {
+        "n_answerable": 1540,
+        "recall_at_5": 0.6877,
+        "mrr_at_5": 0.5723,
+        "n_adversarial": 446,
+        "adv_abstain_recall": 0.3094,
+        "pos_keep_rate": 0.8513,
+        "abstain_f1": 0.3395
+      }
+    },
+    "e2e_qa_75_stratified": {
+      "bm25": {
+        "accuracy": 0.3467,
+        "correct": 26,
+        "total": 75,
+        "avg_prompt_tokens": 337.7,
+        "by_cat": {
+          "single_hop": 0.3333,
+          "temporal": 0.3333,
+          "open_domain": 0.0667,
+          "multi_hop": 0.2,
+          "adversarial": 0.8
+        }
+      },
+      "flat_rag": {
+        "accuracy": 0.4667,
+        "correct": 35,
+        "total": 75,
+        "avg_prompt_tokens": 349.9,
+        "by_cat": {
+          "single_hop": 0.5333,
+          "temporal": 0.4667,
+          "open_domain": 0.2,
+          "multi_hop": 0.2667,
+          "adversarial": 0.8667
+        }
+      },
+      "rolling_notes": {
+        "accuracy": 0.2133,
+        "correct": 16,
+        "total": 75,
+        "avg_prompt_tokens": 294.5,
+        "by_cat": {
+          "single_hop": 0.0,
+          "temporal": 0.0,
+          "open_domain": 0.0,
+          "multi_hop": 0.0667,
+          "adversarial": 1.0
+        }
+      },
+      "mem0_oss": {
+        "accuracy": 0.32,
+        "correct": 24,
+        "total": 75,
+        "avg_prompt_tokens": 153.4,
+        "by_cat": {
+          "single_hop": 0.2667,
+          "temporal": 0.1333,
+          "open_domain": 0.2667,
+          "multi_hop": 0.0667,
+          "adversarial": 0.8667
+        }
+      },
+      "zivie": {
+        "accuracy": 0.48,
+        "correct": 36,
+        "total": 75,
+        "avg_prompt_tokens": 471.3,
+        "by_cat": {
+          "single_hop": 0.6667,
+          "temporal": 0.4,
+          "open_domain": 0.0667,
+          "multi_hop": 0.4,
+          "adversarial": 0.8667
+        }
+      }
+    },
+    "mem0_ops": {
+      "0": 327,
+      "1": 273,
+      "2": 469
+    }
+  },
+  "longmemeval_s": {
+    "full_500_retrieval": {
+      "bm25": {
+        "n_answerable": 470,
+        "session_recall_at_5": 0.9553,
+        "session_mrr_at_5": 0.8782,
+        "by_type_r5": {
+          "single-session-user": 1.0,
+          "multi-session": 0.9504,
+          "single-session-preference": 0.7667,
+          "temporal-reasoning": 0.937,
+          "knowledge-update": 1.0,
+          "single-session-assistant": 1.0
+        }
+      },
+      "flat_rag": {
+        "n_answerable": 470,
+        "session_recall_at_5": 0.9553,
+        "session_mrr_at_5": 0.8877,
+        "by_type_r5": {
+          "single-session-user": 0.9062,
+          "multi-session": 0.9752,
+          "single-session-preference": 0.9333,
+          "temporal-reasoning": 0.9291,
+          "knowledge-update": 0.9861,
+          "single-session-assistant": 1.0
+        },
+        "n_abstain": 30,
+        "abstain_recall": 0.5,
+        "pos_keep_rate": 0.8872,
+        "abstain_f1": 0.3061
+      },
+      "zivie": {
+        "n_answerable": 470,
+        "session_recall_at_5": 0.9745,
+        "session_mrr_at_5": 0.9455,
+        "by_type_r5": {
+          "single-session-user": 0.9531,
+          "multi-session": 1.0,
+          "single-session-preference": 0.9,
+          "temporal-reasoning": 0.9528,
+          "knowledge-update": 1.0,
+          "single-session-assistant": 1.0
+        },
+        "n_abstain": 30,
+        "abstain_recall": 0.8333,
+        "pos_keep_rate": 0.4979,
+        "abstain_f1": 0.1718
+      }
+    },
+    "e2e_60_stratified": {
+      "bm25": {
+        "accuracy": 0.4333,
+        "correct": 26,
+        "total": 60,
+        "avg_prompt_tokens": 1711.2,
+        "by_type": {
+          "knowledge-update": 0.5,
+          "multi-session": 0.0,
+          "single-session-assistant": 0.375,
+          "single-session-preference": 0.125,
+          "single-session-user": 0.625,
+          "temporal-reasoning": 0.25,
+          "abstention": 0.9167
+        }
+      },
+      "flat_rag": {
+        "accuracy": 0.45,
+        "correct": 27,
+        "total": 60,
+        "avg_prompt_tokens": 1690.5,
+        "by_type": {
+          "knowledge-update": 0.375,
+          "multi-session": 0.125,
+          "single-session-assistant": 0.375,
+          "single-session-preference": 0.25,
+          "single-session-user": 0.5,
+          "temporal-reasoning": 0.25,
+          "abstention": 1.0
+        }
+      },
+      "zivie": {
+        "accuracy": 0.3167,
+        "correct": 19,
+        "total": 60,
+        "avg_prompt_tokens": 789.6,
+        "by_type": {
+          "knowledge-update": 0.25,
+          "multi-session": 0.0,
+          "single-session-assistant": 0.375,
+          "single-session-preference": 0.0,
+          "single-session-user": 0.125,
+          "temporal-reasoning": 0.125,
+          "abstention": 1.0
+        }
+      }
+    },
+    "e2e_24_head_to_head_with_mem0_notes": {
+      "flat_rag": {
+        "accuracy": 0.4167,
+        "correct": 10,
+        "total": 24,
+        "avg_prompt_tokens": 1625.5
+      },
+      "rolling_notes": {
+        "accuracy": 0.25,
+        "correct": 6,
+        "total": 24,
+        "avg_prompt_tokens": 375.2
+      },
+      "mem0_oss": {
+        "accuracy": 0.25,
+        "correct": 6,
+        "total": 24,
+        "avg_prompt_tokens": 159.5
+      },
+      "zivie": {
+        "accuracy": 0.375,
+        "correct": 9,
+        "total": 24,
+        "avg_prompt_tokens": 476.4
+      }
+    },
+    "zivie_gate_calibration": {
+      "e2e_60": {
+        "zivie_calibrated_ce_neg3p5": {
+          "accuracy": 0.4167,
+          "correct": 25,
+          "total": 60,
+          "avg_prompt_tokens": 1202.9,
+          "by_type": {
+            "knowledge-update": 0.375,
+            "multi-session": 0.125,
+            "single-session-assistant": 0.375,
+            "single-session-preference": 0.0,
+            "single-session-user": 0.5,
+            "temporal-reasoning": 0.25,
+            "abstention": 1.0
+          }
+        },
+        "zivie_rerank_only": {
+          "accuracy": 0.4333,
+          "correct": 26,
+          "total": 60,
+          "avg_prompt_tokens": 1702.3,
+          "by_type": {
+            "knowledge-update": 0.375,
+            "multi-session": 0.125,
+            "single-session-assistant": 0.375,
+            "single-session-preference": 0.0,
+            "single-session-user": 0.625,
+            "temporal-reasoning": 0.25,
+            "abstention": 1.0
+          }
+        }
+      },
+      "h2h_24": {
+        "zivie_calibrated_ce_neg3p5": {
+          "accuracy": 0.4167,
+          "correct": 10,
+          "total": 24,
+          "avg_prompt_tokens": 1029.5,
+          "by_type": {
+            "knowledge-update": 0.6667,
+            "multi-session": 0.3333,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 0.0,
+            "single-session-user": 0.0,
+            "temporal-reasoning": 0.0,
+            "abstention": 1.0
+          }
+        },
+        "zivie_rerank_only": {
+          "accuracy": 0.5417,
+          "correct": 13,
+          "total": 24,
+          "avg_prompt_tokens": 1661.6,
+          "by_type": {
+            "knowledge-update": 0.6667,
+            "multi-session": 0.3333,
+            "single-session-assistant": 0.3333,
+            "single-session-preference": 0.0,
+            "single-session-user": 0.6667,
+            "temporal-reasoning": 0.3333,
+            "abstention": 1.0
+          }
+        }
+      }
+    }
+  },
+  "sports_3_seasons_300g": {
+    "flat_rag": {
+      "accuracy": 0.4167,
+      "correct": 10,
+      "total": 24,
+      "stored_slots": 334,
+      "by_cat": {
+        "mvp": 0.1667,
+        "hype": 0.0,
+        "reversal": 1.0,
+        "landmark": 1.0,
+        "decay": 0.25
+      }
+    },
+    "rolling_notes": {
+      "accuracy": 0.1667,
+      "correct": 4,
+      "total": 24,
+      "stored_slots": 1,
+      "by_cat": {
+        "mvp": 0.0,
+        "hype": 0.0,
+        "reversal": 0.0,
+        "landmark": 0.0,
+        "decay": 1.0
+      }
+    },
+    "mem0_oss": {
+      "accuracy": 0.5,
+      "correct": 12,
+      "total": 24,
+      "stored_slots": 47,
+      "by_cat": {
+        "mvp": 0.1667,
+        "hype": 0.0,
+        "reversal": 1.0,
+        "landmark": 1.0,
+        "decay": 0.75
+      }
+    },
+    "zivie": {
+      "accuracy": 1.0,
+      "correct": 24,
+      "total": 24,
+      "stored_slots": 10,
+      "by_cat": {
+        "mvp": 1.0,
+        "hype": 1.0,
+        "reversal": 1.0,
+        "landmark": 1.0,
+        "decay": 1.0
+      }
+    }
+  },
+  "bloom_filter_10_seasons_500g": {
+    "corpus_stats": {
+      "seasons": 10,
+      "games": 500,
+      "hype_columns": 80,
+      "approx_tokens": 66659,
+      "mem0_stored_facts": 59,
+      "zivie_stored_cards": 12
+    },
+    "scale_curve": [
+      {
+        "seasons": 1,
+        "games": 50,
+        "raw_corpus_tokens": 6662,
+        "grep_agent_read_calls": 5,
+        "grep_agent_tokens_to_aggregate": 6094,
+        "grep_agent_est_seconds": 7.2,
+        "zivie_stored_cards": 2,
+        "zivie_compression_pct": 96.6,
+        "zivie_recall_ms": 30.8,
+        "zivie_prompt_tokens": 102
+      },
+      {
+        "seasons": 3,
+        "games": 150,
+        "raw_corpus_tokens": 19986,
+        "grep_agent_read_calls": 13,
+        "grep_agent_tokens_to_aggregate": 18282,
+        "grep_agent_est_seconds": 19.0,
+        "zivie_stored_cards": 4,
+        "zivie_compression_pct": 97.7,
+        "zivie_recall_ms": 23.5,
+        "zivie_prompt_tokens": 158
+      },
+      {
+        "seasons": 6,
+        "games": 300,
+        "raw_corpus_tokens": 40011,
+        "grep_agent_read_calls": 25,
+        "grep_agent_tokens_to_aggregate": 36567,
+        "grep_agent_est_seconds": 33.7,
+        "zivie_stored_cards": 8,
+        "zivie_compression_pct": 97.7,
+        "zivie_recall_ms": 16.1,
+        "zivie_prompt_tokens": 194
+      },
+      {
+        "seasons": 10,
+        "games": 500,
+        "raw_corpus_tokens": 66659,
+        "grep_agent_read_calls": 42,
+        "grep_agent_tokens_to_aggregate": 60942,
+        "grep_agent_est_seconds": 56.3,
+        "zivie_stored_cards": 12,
+        "zivie_compression_pct": 98.0,
+        "zivie_recall_ms": 16.9,
+        "zivie_prompt_tokens": 194
+      }
+    ],
+    "season10_accuracy_12_probes": {
+      "flat_rag": {
+        "accuracy": 0.5833,
+        "correct": 7,
+        "total": 12,
+        "by_cat": {
+          "mvp": 0.3333,
+          "hype": 0.0,
+          "reversal": 1.0,
+          "landmark": 0.6667,
+          "abstention": 1.0
+        }
+      },
+      "multi_compaction_10x": {
+        "accuracy": 0.1667,
+        "correct": 2,
+        "total": 12,
+        "by_cat": {
+          "mvp": 0.0,
+          "hype": 0.0,
+          "reversal": 0.0,
+          "landmark": 0.0,
+          "abstention": 1.0
+        }
+      },
+      "mem0_oss": {
+        "accuracy": 0.3333,
+        "correct": 4,
+        "total": 12,
+        "by_cat": {
+          "mvp": 0.0,
+          "hype": 0.0,
+          "reversal": 0.5,
+          "landmark": 0.3333,
+          "abstention": 1.0
+        }
+      },
+      "zivie": {
+        "accuracy": 0.8333,
+        "correct": 10,
+        "total": 12,
+        "by_cat": {
+          "mvp": 0.6667,
+          "hype": 0.5,
+          "reversal": 1.0,
+          "landmark": 1.0,
+          "abstention": 1.0
+        }
+      }
+    }
+  },
+  "workspace_traps_pid_decay_35q": {
+    "holo_titans_v2_audit": {
+      "alex_acmeci_day90_evicted": -0.139,
+      "maya_settings_baseline": -0.1213,
+      "maya_settings_after_2_sarcastic_jokes": -0.1213,
+      "sarcasm_drift": 0.0,
+      "maya_settings_after_15_neutral_facts": -0.1213,
+      "neutral15_drift": 0.0,
+      "maya_settings_after_4_real_praises": 0.2599,
+      "override_flipped_positive": false,
+      "control_pair_bleed": 0.057521
+    },
+    "systems_35q": {
+      "flat_rag": {
+        "overall_acc": 0.8571,
+        "pos_acc": 0.8462,
+        "trap_abstain_acc": 0.8636,
+        "traps_caught": "19/22",
+        "pos_ok": "11/13",
+        "by_cat": {
+          "answerable": 0.9,
+          "vibe_rescue": 0.6667,
+          "wrong_speaker": 1.0,
+          "near_miss_tech": 1.0,
+          "fake_premise": 1.0,
+          "pid_decay": 0.4
+        }
+      },
+      "rolling_notes": {
+        "overall_acc": 0.8286,
+        "pos_acc": 0.8462,
+        "trap_abstain_acc": 0.8182,
+        "traps_caught": "18/22",
+        "pos_ok": "11/13",
+        "by_cat": {
+          "answerable": 1.0,
+          "vibe_rescue": 0.3333,
+          "wrong_speaker": 0.8333,
+          "near_miss_tech": 1.0,
+          "fake_premise": 1.0,
+          "pid_decay": 0.4
+        }
+      },
+      "mem0_oss": {
+        "overall_acc": 0.8857,
+        "pos_acc": 0.8462,
+        "trap_abstain_acc": 0.9091,
+        "traps_caught": "20/22",
+        "pos_ok": "11/13",
+        "by_cat": {
+          "answerable": 0.9,
+          "vibe_rescue": 0.6667,
+          "wrong_speaker": 1.0,
+          "near_miss_tech": 1.0,
+          "fake_premise": 1.0,
+          "pid_decay": 0.6
+        }
+      },
+      "zivie": {
+        "overall_acc": 0.8857,
+        "pos_acc": 0.6923,
+        "trap_abstain_acc": 1.0,
+        "traps_caught": "22/22",
+        "pos_ok": "9/13",
+        "by_cat": {
+          "answerable": 0.7,
+          "vibe_rescue": 0.6667,
+          "wrong_speaker": 1.0,
+          "near_miss_tech": 1.0,
+          "fake_premise": 1.0,
+          "pid_decay": 1.0
+        }
+      }
+    }
+  },
+  "entity_swapped_novel_655k_qwen7b_writer": {
+    "pretraining_leakage_control": {
+      "cold_llm_original_names_acc": 0.3077,
+      "cold_llm_original_names": "4/13",
+      "cold_llm_entity_swapped_acc": 0.0,
+      "cold_llm_entity_swapped": "0/13"
+    },
+    "baselines_16q": {
+      "cold_swapped": {
+        "accuracy": 0.1875,
+        "correct": 3,
+        "total": 16,
+        "by_cat": {
+          "arc": 0.0,
+          "conspiracy": 0.0,
+          "power": 0.0,
+          "relationship": 0.0,
+          "vibe": 0.0,
+          "abstention": 1.0
+        }
+      },
+      "multi_compaction": {
+        "accuracy": 0.1875,
+        "correct": 3,
+        "total": 16,
+        "by_cat": {
+          "arc": 0.0,
+          "conspiracy": 0.0,
+          "power": 0.0,
+          "relationship": 0.0,
+          "vibe": 0.0,
+          "abstention": 1.0
+        }
+      },
+      "flat_rag": {
+        "accuracy": 0.3125,
+        "correct": 5,
+        "total": 16,
+        "by_cat": {
+          "arc": 0.0,
+          "conspiracy": 0.5,
+          "power": 0.0,
+          "relationship": 0.0,
+          "vibe": 0.0,
+          "abstention": 1.0
+        }
+      }
+    },
+    "blind_117ch_qwen7b_writer": {
+      "chapters_ingested_blind": 117,
+      "approx_tokens": 655514,
+      "cards_extracted": {
+        "generic_lens": 2,
+        "narrative_lens": 181
+      },
+      "relationship_vibes_36kb": {
+        "Master Torin": -0.234,
+        "Garrick Vale": -0.3803,
+        "Selwyn": -0.2673,
+        "Bramwell": -0.3193,
+        "Aldric": -0.0475,
+        "Seraphina": -0.3195
+      },
+      "relationship_vibe_imprint_counts": {
+        "Master Torin": 8,
+        "Garrick Vale": 9,
+        "Selwyn": 4,
+        "Bramwell": 8,
+        "Aldric": 3,
+        "Seraphina": 6
+      },
+      "sample_imprints": [
+        {
+          "target": "Bramwell",
+          "val": 0.369,
+          "wsig": 0.889,
+          "after": 0.066,
+          "card": "Bramwell and Halstead\u2019s father meet at the quay, with Halstead\u2019s father expressing fondness for Bramwell and his attachm"
+        },
+        {
+          "target": "Bramwell",
+          "val": -0.673,
+          "wsig": 0.958,
+          "after": -0.01,
+          "card": "1. **Alliance and Betrayal:** Corin\u2019s sister, Bramwell, reveals a secret alliance with Halstead, hinting at a potential "
+        },
+        {
+          "target": "Bramwell",
+          "val": -0.802,
+          "wsig": 1.0,
+          "after": -0.085,
+          "card": "2. **Emotional Loyalty:** Despite Corin\u2019s initial fear, her sister Bramwell assures her of her loyalty and offers a hand"
+        },
+        {
+          "target": "Garrick Vale",
+          "val": -0.795,
+          "wsig": 0.996,
+          "after": -0.08,
+          "card": "Conspiracy Unfolding:** Garrick, spurred by jealousy, devises a plan to sabotage the relationship between Corin and Lyra"
+        },
+        {
+          "target": "Bramwell",
+          "val": -0.551,
+          "wsig": 0.778,
+          "after": -0.149,
+          "card": "Bulldozing Power Shift:** Corin Halstead is arrested by the magistrate, placing Bramwell in temporary command of the _Se"
+        },
+        {
+          "target": "Master Torin",
+          "val": -0.709,
+          "wsig": 0.981,
+          "after": -0.102,
+          "card": "Mentoring Bond:** Bramwell manipulates events to ensure Halstead's arrest, believing it will lead to his permanent contr"
+        },
+        {
+          "target": "Bramwell",
+          "val": -0.709,
+          "wsig": 0.981,
+          "after": -0.221,
+          "card": "Mentoring Bond:** Bramwell manipulates events to ensure Halstead's arrest, believing it will lead to his permanent contr"
+        },
+        {
+          "target": "Master Torin",
+          "val": 0.45,
+          "wsig": 0.919,
+          "after": -0.031,
+          "card": "Torin reveals his true identity as Halstead's father and the treasure belongs to Halstead."
+        },
+        {
+          "target": "Master Torin",
+          "val": 0.73,
+          "wsig": 1.0,
+          "after": 0.087,
+          "card": "Halstead and Torin form a deep emotional bond, with Halstead comforting Torin both as a son and a fellow captive."
+        },
+        {
+          "target": "Master Torin",
+          "val": -0.829,
+          "wsig": 0.999,
+          "after": 0.008,
+          "card": "Betrayal and Execution**: Halstead is betrayed by his friend Torin, who arranges for his execution by drowning, leaving "
+        },
+        {
+          "target": "Garrick Vale",
+          "val": -0.76,
+          "wsig": 0.99,
+          "after": -0.156,
+          "card": "1. **Oath of Vengeance:** Halstead vows implacable revenge against Bramwell, Garrick, and Selwyn, who caused his long an"
+        },
+        {
+          "target": "Selwyn",
+          "val": -0.76,
+          "wsig": 0.99,
+          "after": -0.096,
+          "card": "1. **Oath of Vengeance:** Halstead vows implacable revenge against Bramwell, Garrick, and Selwyn, who caused his long an"
+        }
+      ],
+      "swapped_novel_16q_zivie": {
+        "zivie_generic_lens": {
+          "accuracy": 0.1875,
+          "correct": 3,
+          "total": 16,
+          "by_cat": {
+            "arc": 0.0,
+            "conspiracy": 0.0,
+            "power": 0.0,
+            "relationship": 0.0,
+            "vibe": 0.0,
+            "abstention": 1.0
+          }
+        },
+        "zivie_narrative_lens": {
+          "accuracy": 0.25,
+          "correct": 4,
+          "total": 16,
+          "by_cat": {
+            "arc": 0.0,
+            "conspiracy": 0.0,
+            "power": 0.0,
+            "relationship": 0.0,
+            "vibe": 0.5,
+            "abstention": 1.0
+          }
+        }
+      }
+    }
+  }
+}

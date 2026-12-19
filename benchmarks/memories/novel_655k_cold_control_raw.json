@@ -1,0 +1,114 @@
+{
+  "original_names": {
+    "answers": [
+      {
+        "answer": "The Pharaon",
+        "id": "novel_00"
+      },
+      {
+        "answer": "The Ch\u00e2teau d'If",
+        "id": "novel_01"
+      },
+      {
+        "answer": "Abb\u00e9 Faria",
+        "id": "novel_02"
+      },
+      {
+        "answer": "Count of Monte Cristo",
+        "id": "novel_03"
+      },
+      {
+        "answer": "Danglars",
+        "id": "novel_04"
+      },
+      {
+        "answer": "G\u00e9rard de Villefort",
+        "id": "novel_05"
+      },
+      {
+        "answer": "Fernand Mondego (later Count de Morcerf)",
+        "id": "novel_06"
+      },
+      {
+        "answer": "Edmond Dant\u00e8s (the Count of Monte Cristo)",
+        "id": "novel_07"
+      },
+      {
+        "answer": "Baron Danglars",
+        "id": "novel_08"
+      },
+      {
+        "answer": "Pierre Morrel",
+        "id": "novel_09"
+      },
+      {
+        "answer": "Hayd\u00e9e",
+        "id": "novel_10"
+      },
+      {
+        "answer": "He felt deep love, reverence, and gratitude toward Abb\u00e9 Faria, regarding him as a mentor and second father.",
+        "id": "novel_11"
+      },
+      {
+        "answer": "He felt intense hatred and a relentless desire for vengeance against them, though he later felt remorse when innocent people suffered as a result of his revenge.",
+        "id": "novel_12"
+      }
+    ]
+  },
+  "swapped_names": {
+    "answers": [
+      {
+        "answer": "I don't know.",
+        "id": "novel_00"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_01"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_02"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_03"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_04"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_05"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_06"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_07"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_08"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_09"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_10"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_11"
+      },
+      {
+        "answer": "I don't know.",
+        "id": "novel_12"
+      }
+    ]
+  }
+}

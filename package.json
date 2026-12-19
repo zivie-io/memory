@@ -29,7 +29,8 @@
     "test": "bun test",
     "test:node": "node --test ./tests/node-compat.mjs",
     "models:verify": "bun ./bin/zm.js models verify",
-    "release:models": "bun ./scripts/package-models.js"
+    "release:models": "bun ./scripts/package-models.js",
+    "release:benchmarks": "bun ./scripts/package-benchmarks.js"
   },
   "dependencies": {
     "onnxruntime-node": "1.30.0"

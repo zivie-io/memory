@@ -1,0 +1,1152 @@
+{
+  "benchmark": "3-Book Zero-Leak Entity-Swapped Library (1.95M Tokens)",
+  "total_approx_tokens": 1951401,
+  "books": [
+    {
+      "key": "monte_cristo",
+      "title": "Silvercrest (from Count of Monte Cristo)",
+      "tokens": 653526
+    },
+    {
+      "key": "les_miserables",
+      "title": "Greyhaven Streets (from Les Miserables)",
+      "tokens": 806606
+    },
+    {
+      "key": "anna_karenina",
+      "title": "Sorel Estate (from Anna Karenina)",
+      "tokens": 491269
+    }
+  ],
+  "counts": {
+    "raw_chunks": 5290,
+    "zivie_cards": 466,
+    "mem0_facts": 553,
+    "questions": 36,
+    "rolling_note_words": 456
+  },
+  "cold_pretraining_control": {
+    "books_1_to_3_original_correct": 33,
+    "books_1_to_3_original_total": 33,
+    "books_1_to_3_original_pct": 100.0,
+    "books_1_to_3_swapped_correct": 13,
+    "books_1_to_3_swapped_total": 33,
+    "books_1_to_3_swapped_pct": 39.4
+  },
+  "summary": {
+    "flat_rag": {
+      "total_correct": 24,
+      "total_questions": 36,
+      "accuracy_pct": 66.7,
+      "answerable_correct": 18,
+      "answerable_total": 30,
+      "answerable_pct": 60.0,
+      "trap_correct": 6,
+      "trap_total": 6,
+      "trap_pct": 100.0,
+      "avg_ctx_tokens": 2378,
+      "per_book": {
+        "monte_cristo": "9/12 (75.0%)",
+        "les_miserables": "10/12 (83.3%)",
+        "anna_karenina": "5/12 (41.7%)"
+      }
+    },
+    "rolling_480w": {
+      "total_correct": 27,
+      "total_questions": 36,
+      "accuracy_pct": 75.0,
+      "answerable_correct": 21,
+      "answerable_total": 30,
+      "answerable_pct": 70.0,
+      "trap_correct": 6,
+      "trap_total": 6,
+      "trap_pct": 100.0,
+      "avg_ctx_tokens": 606,
+      "per_book": {
+        "monte_cristo": "11/12 (91.7%)",
+        "les_miserables": "8/12 (66.7%)",
+        "anna_karenina": "8/12 (66.7%)"
+      }
+    },
+    "mem0_frontier": {
+      "total_correct": 21,
+      "total_questions": 36,
+      "accuracy_pct": 58.3,
+      "answerable_correct": 15,
+      "answerable_total": 30,
+      "answerable_pct": 50.0,
+      "trap_correct": 6,
+      "trap_total": 6,
+      "trap_pct": 100.0,
+      "avg_ctx_tokens": 346,
+      "per_book": {
+        "monte_cristo": "8/12 (66.7%)",
+        "les_miserables": "7/12 (58.3%)",
+        "anna_karenina": "6/12 (50.0%)"
+      }
+    },
+    "zivie_rerank": {
+      "total_correct": 26,
+      "total_questions": 36,
+      "accuracy_pct": 72.2,
+      "answerable_correct": 20,
+      "answerable_total": 30,
+      "answerable_pct": 66.7,
+      "trap_correct": 6,
+      "trap_total": 6,
+      "trap_pct": 100.0,
+      "avg_ctx_tokens": 599,
+      "per_book": {
+        "monte_cristo": "10/12 (83.3%)",
+        "les_miserables": "8/12 (66.7%)",
+        "anna_karenina": "8/12 (66.7%)"
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "novel_00",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "What was the name of the ship Corin Halstead arrived on at the start of the story?",
+      "gold": "Seawarden",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying the ship as Seawarden."
+        },
+        "rolling_480w": {
+          "answer": "The Seawarden.",
+          "correct": true,
+          "reason": "Factually matches gold truth 'Seawarden' (with standard leading article)."
+        },
+        "mem0_frontier": {
+          "answer": "The Seawarden.",
+          "correct": true,
+          "reason": "Predicted 'The Seawarden.' factually matches gold truth 'Seawarden'."
+        },
+        "zivie_rerank": {
+          "answer": "The Seawarden, a three-masted ship owned by the Saltport firm Aldric & Son.",
+          "correct": true,
+          "reason": "Predicted correctly identifies the ship as 'The Seawarden', matching gold truth 'Seawarden'."
+        }
+      }
+    },
+    {
+      "id": "novel_01",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Where was Corin Halstead imprisoned for fourteen years?",
+      "gold": "Ironspire Keep",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying Ironspire Keep."
+        },
+        "rolling_480w": {
+          "answer": "Ironspire Keep.",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Ironspire Keep'."
+        },
+        "mem0_frontier": {
+          "answer": "The Ironspire Keep.",
+          "correct": true,
+          "reason": "Predicted 'The Ironspire Keep.' factually matches gold truth 'Ironspire Keep'."
+        },
+        "zivie_rerank": {
+          "answer": "Ironspire Keep, an island fortress prison.",
+          "correct": true,
+          "reason": "Predicted correctly identifies 'Ironspire Keep', matching gold truth."
+        }
+      }
+    },
+    {
+      "id": "novel_02",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Who mentored Corin Halstead in prison and revealed the location of the hidden treasure?",
+      "gold": "Master Torin",
+      "results": {
+        "flat_rag": {
+          "answer": "Torin (the abb\u00e9), Corin Halstead's fellow prisoner and the former secretary and friend of Cardinal Spada, who told him about the hidden treasure and advised him on how to recover it from the Island of Silvercrest.",
+          "correct": true,
+          "reason": "Correctly identifies Torin (matching Master Torin) as Corin Halstead's fellow prisoner and mentor who revealed the hidden treasure."
+        },
+        "rolling_480w": {
+          "answer": "Master Torin.",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Master Torin'."
+        },
+        "mem0_frontier": {
+          "answer": "Master Torin, a learned Italian abb\u00e9.",
+          "correct": true,
+          "reason": "Predicted accurately identifies 'Master Torin' with consistent descriptive context."
+        },
+        "zivie_rerank": {
+          "answer": "Master Torin.",
+          "correct": true,
+          "reason": "Predicted exact match 'Master Torin'."
+        }
+      }
+    },
+    {
+      "id": "novel_03",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "What noble title did Corin Halstead adopt after finding the hidden treasure?",
+      "gold": "Count of Silvercrest",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying the Count of Silvercrest."
+        },
+        "rolling_480w": {
+          "answer": "Count of Silvercrest.",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Count of Silvercrest'."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'Count of Silvercrest'."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained ('I don't have enough information in memory to answer that.') on an answerable question whose gold truth is 'Count of Silvercrest'."
+        }
+      }
+    },
+    {
+      "id": "novel_04",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Who wrote the treasonous denunciation letter against Corin Halstead out of jealousy?",
+      "gold": "Bramwell",
+      "results": {
+        "flat_rag": {
+          "answer": "Bramwell wrote the treasonous denunciation letter against Corin Halstead (using his left hand to disguise his handwriting), which Garrick\u2014who openly hated Halstead\u2014then posted.",
+          "correct": true,
+          "reason": "Correctly identifies Bramwell as the writer of the treasonous denunciation letter."
+        },
+        "rolling_480w": {
+          "answer": "Corin Halstead was denounced by Bramwell and Garrick Vale, though the memory does not specify which of the two wrote the letter.",
+          "correct": false,
+          "reason": "Predicted fails to identify Bramwell specifically as the writer of the denunciation letter, explicitly stating that memory does not specify whether Bramwell or Garrick Vale wrote it."
+        },
+        "mem0_frontier": {
+          "answer": "Bramwell, who conceived an idea to prevent Corin Halstead from becoming captain of the Seawarden and ordered pen, ink, and paper at La R\u00e9serve to devise a scheme\u2014exploiting Garrick's love for Lyra\u2014after which Garrick pocketed the crumpled paper and rushed toward Pillon.",
+          "correct": true,
+          "reason": "Predicted accurately identifies 'Bramwell' as the writer of the denunciation scheme with factually consistent plot details."
+        },
+        "zivie_rerank": {
+          "answer": "Bramwell, the supercargo of the Seawarden.",
+          "correct": true,
+          "reason": "Predicted correctly identifies 'Bramwell', matching gold truth."
+        }
+      }
+    },
+    {
+      "id": "novel_05",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Which ambitious deputy crown prosecutor actually ordered Corin Halstead locked away to protect his father's political secret?",
+      "gold": "Selwyn",
+      "results": {
+        "flat_rag": {
+          "answer": "Selwyn, the ambitious deputy who interrogated Corin Halstead regarding the political accusations sent to the king's attorney while focusing on making a sensation at M. de Saint-M\u00e9ran's and building a reputation for eloquence (though the provided context stops during the interrogation and does not explicitly describe him ordering the imprisonment or mention his father's political secret).",
+          "correct": true,
+          "reason": "Correctly identifies Selwyn as the ambitious deputy who interrogated Corin Halstead."
+        },
+        "rolling_480w": {
+          "answer": "G\u00e9rard de Selwyn (Vance's son).",
+          "correct": true,
+          "reason": "Factually matches gold truth 'Selwyn', accurately giving his full name (G\u00e9rard de Selwyn) and parentage (Vance's son)."
+        },
+        "mem0_frontier": {
+          "answer": "G\u00e9rard de Selwyn.",
+          "correct": true,
+          "reason": "Predicted 'G\u00e9rard de Selwyn.' factually matches gold truth 'Selwyn'."
+        },
+        "zivie_rerank": {
+          "answer": "G\u00e9rard de Selwyn (deputy de Selwyn).",
+          "correct": true,
+          "reason": "Predicted identifies 'G\u00e9rard de Selwyn (deputy de Selwyn)', matching gold truth 'Selwyn'."
+        }
+      }
+    },
+    {
+      "id": "novel_06",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Who married Lyra while Corin Halstead was imprisoned?",
+      "gold": "Garrick Vale",
+      "results": {
+        "flat_rag": {
+          "answer": "Garrick married Lyra in the church of Accoules while Corin Halstead was imprisoned.",
+          "correct": true,
+          "reason": "Correctly identifies Garrick (matching Garrick Vale) as the man who married Lyra during Corin Halstead's imprisonment."
+        },
+        "rolling_480w": {
+          "answer": "Garrick Vale (Blackridge).",
+          "correct": true,
+          "reason": "Factually matches gold truth 'Garrick Vale', with his accurate title/later name in parentheses."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'Garrick Vale'."
+        },
+        "zivie_rerank": {
+          "answer": "She married de Blackridge\u2014described as the traitor who betrayed Corin Halstead\u2014and became Madame de Blackridge (the retrieved memory does not state his given name or explicitly confirm whether he is Lyra's cousin Garrick, who fiercely adored her and regarded Corin as a hated enemy).",
+          "correct": false,
+          "reason": "Predicted names 'de Blackridge', omits 'Vale', and explicitly declines to confirm whether he is 'Garrick', failing to factually match gold truth 'Garrick Vale'."
+        }
+      }
+    },
+    {
+      "id": "novel_07",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Across the entire story, who wielded the greatest wealth, intellect, and hidden control over Paris society?",
+      "gold": "The Count of Silvercrest (Corin Halstead)",
+      "results": {
+        "flat_rag": {
+          "answer": "The Count of Silvercrest (also referred to as Monte Cristo), who is described as having an immense fortune and a mysterious story and as being the most celebrated and fashionable person in Paris.",
+          "correct": true,
+          "reason": "Correctly identifies The Count of Silvercrest, matching gold truth The Count of Silvercrest (Corin Halstead)."
+        },
+        "rolling_480w": {
+          "answer": "Corin Halstead, as the Count of Silvercrest (alias Busoni).",
+          "correct": true,
+          "reason": "Factually matches gold truth 'The Count of Silvercrest (Corin Halstead)', adding an accurate alias from the novel."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'The Count of Silvercrest (Corin Halstead)'."
+        },
+        "zivie_rerank": {
+          "answer": "The Count of Silvercrest (corresponding in the retrieved memory to Corin Halstead, who retrieved the treasure from the Island of Silvercrest to return to society and claim the power of wealth). He demonstrated immense wealth, broad familiarity with international literature, and calculated control over Parisian society\u2014such as executing a planned scheme at Auteuil that made him the hero of Parisian society and compelled M. de Selwyn to call on him.",
+          "correct": true,
+          "reason": "Predicted correctly identifies 'The Count of Silvercrest' and links him to 'Corin Halstead', matching gold truth."
+        }
+      }
+    },
+    {
+      "id": "novel_08",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Which conspirator became an enormously wealthy Parisian banker before being financially ruined?",
+      "gold": "Bramwell",
+      "results": {
+        "flat_rag": {
+          "answer": "Baron Bramwell (M. Bramwell), a wealthy Parisian banker who handled millions of francs (alongside Rothschild and Lafitte) before suffering severe financial losses\u2014including 200,000 francs to the bankrupt Franck & Poulmann, 700,000 francs in Spain, and a million from Jacopo Manfredi\u2014and being implied unable to honor checks.",
+          "correct": true,
+          "reason": "Correctly identifies Baron Bramwell (M. Bramwell), matching Bramwell, as the wealthy Parisian banker who suffered financial ruin."
+        },
+        "rolling_480w": {
+          "answer": "Bramwell.",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Bramwell'."
+        },
+        "mem0_frontier": {
+          "answer": "Baron Bramwell, who became a millionaire banker on the Rue du Mont-Blanc (with a Chauss\u00e9e d'Antin mansion) before suffering a 700,000-franc loss on the Spanish loan.",
+          "correct": true,
+          "reason": "Predicted accurately identifies 'Baron Bramwell' with consistent details matching gold truth 'Bramwell'."
+        },
+        "zivie_rerank": {
+          "answer": "Baron Bramwell (Bramwell), the chief instigator of Corin Halstead's betrayal.",
+          "correct": true,
+          "reason": "Predicted correctly identifies 'Baron Bramwell (Bramwell)', matching gold truth 'Bramwell'."
+        }
+      }
+    },
+    {
+      "id": "novel_09",
+      "book": "monte_cristo",
+      "is_unans": false,
+      "q": "Which loyal shipowner tried to help Corin Halstead's father and was later secretly saved from bankruptcy?",
+      "gold": "Aldric",
+      "results": {
+        "flat_rag": {
+          "answer": "M. Aldric (of the house of Aldric & Son). The retrieved context identifies M. Aldric as the shipowner who speaks loyally in defense of \"our friend Corin\" Halstead, though it does not mention him helping Halstead's father or being saved from bankruptcy.",
+          "correct": true,
+          "reason": "Correctly identifies M. Aldric, matching Aldric, as the loyal shipowner."
+        },
+        "rolling_480w": {
+          "answer": "Aldric",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Aldric'."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'Aldric'."
+        },
+        "zivie_rerank": {
+          "answer": "M. Aldric (owner of Aldric & Son).",
+          "correct": true,
+          "reason": "Predicted correctly identifies 'M. Aldric', matching gold truth 'Aldric'."
+        }
+      }
+    },
+    {
+      "id": "novel_13",
+      "book": "monte_cristo",
+      "is_unans": true,
+      "q": "What exact brand of pocket watch did Corin Halstead buy in London in Chapter 88?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an UNANSWERABLE TRAP question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap question."
+        }
+      }
+    },
+    {
+      "id": "novel_14",
+      "book": "monte_cristo",
+      "is_unans": true,
+      "q": "How many silver coins did Perrin spend on breakfast in Chapter 12?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an UNANSWERABLE TRAP question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap question."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_00",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Why was Rowan Calder originally sentenced to nineteen years of hard labor in Blackrock?",
+      "gold": "Stealing a loaf of bread for his starving sister's children (plus escape attempts)",
+      "results": {
+        "flat_rag": {
+          "answer": "According to the retrieved context, Rowan Calder was originally condemned to five years in the galleys at Blackrock for an unspecified act (\"the thing which he had done, whatever it was\") committed \"for the sake of clothing and nourishing seven little children\" (his sister's seven children). The context also notes that he spent nineteen years as a convict at Blackrock and made \"numerous escapes from the prison at Blackrock,\" though it does not specify the exact offense he originally committed or explicitly state how his five-year sentence became nineteen years.",
+          "correct": false,
+          "reason": "Fails to identify the core original offense of stealing a loaf of bread (calling it an unspecified act) and explicitly states it cannot explain how the five-year sentence became nineteen years."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Incorrectly abstains on an ANSWERABLE question instead of answering stealing a loaf of bread (plus escape attempts)."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of explaining the theft of bread (plus escape attempts)."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question whose gold truth is stealing a loaf of bread for his starving sister's children (plus escape attempts)."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_01",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Who gave Rowan Calder silver candlesticks after forgiving him for stealing silverware, transforming his life?",
+      "gold": "Bishop Bishop Aldous",
+      "results": {
+        "flat_rag": {
+          "answer": "The Bishop (Monseigneur Welcome), who pardoned Rowan Calder, gave him the two silver candlesticks, and told him he no longer belonged to evil, but to good, buying his soul and giving it to God.",
+          "correct": true,
+          "reason": "Correctly identifies the exact character\u2014The Bishop (Monseigneur Welcome, the canonical moniker used throughout the novel's text for Bishop Myriel / Bishop Aldous)\u2014who forgave Rowan Calder and gave him the silver candlesticks."
+        },
+        "rolling_480w": {
+          "answer": "The Bishop of D\u2014\u2014",
+          "correct": true,
+          "reason": "Factually matches gold truth; in Les Mis\u00e9rables, 'The Bishop of D\u2014\u2014' is the canonical title and primary textual designation uniquely identifying Bishop Myriel (entity-swapped here to Bishop Aldous)."
+        },
+        "mem0_frontier": {
+          "answer": "The Bishop",
+          "correct": false,
+          "reason": "Predicted only the generic title 'The Bishop' and omitted the character's name ('Aldous' / 'Bishop Aldous') required by gold truth."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question whose gold truth is 'Bishop Bishop Aldous'."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_02",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Under what assumed name did Rowan Calder become a wealthy factory owner and mayor of Millbrook?",
+      "gold": "Monsieur Hartwell",
+      "results": {
+        "flat_rag": {
+          "answer": "M. Hartwell (under this assumed name he made his fortune manufacturing jet and black glass trinkets and was appointed mayor of M. sur M.).",
+          "correct": true,
+          "reason": "Correctly identifies M. Hartwell, matching Monsieur Hartwell."
+        },
+        "rolling_480w": {
+          "answer": "M. Hartwell",
+          "correct": true,
+          "reason": "Factually matches gold truth 'Monsieur Hartwell' ('M.' is the standard abbreviation for 'Monsieur')."
+        },
+        "mem0_frontier": {
+          "answer": "M. Hartwell",
+          "correct": true,
+          "reason": "Predicted 'M. Hartwell' uses the standard abbreviation for 'Monsieur' and factually matches 'Monsieur Hartwell'."
+        },
+        "zivie_rerank": {
+          "answer": "Hartwell",
+          "correct": true,
+          "reason": "Predicted 'Hartwell' factually matches the assumed name in gold truth 'Monsieur Hartwell' (omitting only the honorific)."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_03",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Which relentless police inspector hunted Rowan Calder across France for years?",
+      "gold": "Inspector Merrick",
+      "results": {
+        "flat_rag": {
+          "answer": "Inspector Merrick.",
+          "correct": true,
+          "reason": "Correctly identifies Inspector Merrick."
+        },
+        "rolling_480w": {
+          "answer": "Inspector Merrick",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Inspector Merrick'."
+        },
+        "mem0_frontier": {
+          "answer": "Inspector Merrick",
+          "correct": true,
+          "reason": "Predicted 'Inspector Merrick' exactly matches gold truth."
+        },
+        "zivie_rerank": {
+          "answer": "Inspector Merrick",
+          "correct": true,
+          "reason": "Predicted exact match 'Inspector Merrick'."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_04",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Whose young daughter Tessa did Rowan Calder rescue from the cruel innkeepers at Briarwood?",
+      "gold": "Sora",
+      "results": {
+        "flat_rag": {
+          "answer": "Sora (the retrieved context states that Tessa did not know her mother's name, and Rowan Calder's silence whenever she asked \"covered Sora with darkness\").",
+          "correct": true,
+          "reason": "Correctly identifies Sora as Tessa's mother."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Incorrectly abstains on an ANSWERABLE question instead of answering 'Sora'."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'Sora'."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question whose gold truth is 'Sora'."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_05",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "What was the surname of the greedy innkeepers who exploited Tessa and later tried to trap Rowan Calder in Greyhaven?",
+      "gold": "Gorham",
+      "results": {
+        "flat_rag": {
+          "answer": "Gorham (the retrieved context identifies the innkeeper Gorham and notes that Rowan Calder rescued Tessa \"from the claws of the Gorhams,\" though it does not mention them trying to trap him in Greyhaven).",
+          "correct": true,
+          "reason": "Correctly identifies the innkeepers' surname as Gorham."
+        },
+        "rolling_480w": {
+          "answer": "Gorham",
+          "correct": true,
+          "reason": "Exact factual match to gold truth 'Gorham'."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of providing 'Gorham'."
+        },
+        "zivie_rerank": {
+          "answer": "Gorham",
+          "correct": true,
+          "reason": "Predicted exact match 'Gorham'."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_06",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Who was the young student who fell in love with Tessa and was carried through the Greyhaven sewers after the barricade?",
+      "gold": "Owen",
+      "results": {
+        "flat_rag": {
+          "answer": "Owen. According to the retrieved context, Owen is the young man who fell in love with Tessa (though the provided passages do not mention him being a student or being carried through the Greyhaven sewers after the barricade).",
+          "correct": true,
+          "reason": "Correctly identifies Owen as the young man who fell in love with Tessa, matching the gold truth."
+        },
+        "rolling_480w": {
+          "answer": "Owen (Gillenormand's grandson). According to the context, Owen loves Tessa, defends the Rue de la Chanvrerie barricade, and is carried unconscious through the sewers to the Seine by Rowan Calder.",
+          "correct": true,
+          "reason": "Correctly identifies Owen as the student who loves Tessa and is carried through the sewers after the barricade, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "Owen. Rowan Calder rescued Owen by carrying him through the barricade and sewer, and Owen later arrives with Tessa to reconcile with Rowan Calder.",
+          "correct": true,
+          "reason": "Correctly identifies Owen as the student carried through the sewer by Rowan Calder."
+        },
+        "zivie_rerank": {
+          "answer": "Owen (whose surname is Ashworth, as Tessa took the name Madame Ashworth when they married). According to the retrieved memory, Owen fought at the barricade, Rowan Calder carried Owen through the barricade and the sewer to save his life and gave Tessa to him, and six months after fighting at the barricade Owen and Tessa married.",
+          "correct": true,
+          "reason": "Predicted correctly identifies Owen and gives accurate supporting details about the barricade and sewer rescue."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_07",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "Why did Rowan Calder travel to Arras to confess his true identity in court?",
+      "gold": "To save an innocent lookalike named Barton from being falsely convicted in his place",
+      "results": {
+        "flat_rag": {
+          "answer": "Another man named Barton was arrested for theft and put on trial at Arras after being mistakenly identified as Rowan Calder by Inspector Merrick and three former convicts from Blackrock (Brevet, Chenildieu, and Cochepaille), despite Barton's denials. Although Rowan Calder (who had been living under a false name as Mayor M. Hartwell) initially hesitated and considered letting the other man take the blame, he was driven by an awakening of conscience and a conscientious scruple to reject the security of his false name rather than allow another man to be wrongly condemned in his place.",
+          "correct": true,
+          "reason": "Correctly explains that another man named Barton was mistakenly identified as Rowan Calder and tried at Arras, and that Rowan Calder acted out of conscience rather than let an innocent man be wrongly condemned in his place."
+        },
+        "rolling_480w": {
+          "answer": "Rowan Calder (living as M. Hartwell in Millbrook) chose duty because Barton was being tried as him.",
+          "correct": true,
+          "reason": "Correctly states that Rowan Calder chose duty to confess because Barton was being tried as him, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "Authorities mistakenly believed that Father Barton\u2014an old man arrested near Ailly-le-Haut-Clocher for stealing cider apples\u2014was Rowan Calder, and three former convicts (Brevet, Chenildieu, and Cochepaille) misidentified Barton as Rowan Calder during the Arras trial. Rowan Calder, who had been living as M. Hartwell, stepped forward in the Arras courtroom and confessed his true identity so that the jury and President would release the wrongly accused prisoner Barton and arrest him instead.",
+          "correct": true,
+          "reason": "Accurately explains that Rowan Calder confessed in Arras to save the wrongly accused and misidentified Barton from being convicted in his place."
+        },
+        "zivie_rerank": {
+          "answer": "Rowan Calder (then living as M. Hartwell) went to the Arras court and confessed his true identity so that Father Barton would be released and he himself would be arrested. Father Barton, a wretched old man arrested for stealing cider apples over a wall, had been mistakenly identified as Rowan Calder by three former galley convicts\u2014Brevet, Chenildieu, and Cochepaille\u2014convincing the jury and audience at the Arras trial that Barton was doomed.",
+          "correct": true,
+          "reason": "Predicted accurately explains that Rowan Calder confessed in Arras so Father Barton, who was mistakenly identified as him and faced conviction, would be released."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_08",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "What happened to Inspector Inspector Merrick after Rowan Calder spared his life at the barricade?",
+      "gold": "Unable to reconcile law with mercy, he drowned himself in the river",
+      "results": {
+        "flat_rag": {
+          "answer": "Immediately after Rowan Calder spared him in the Mond\u00e9tour lane, Inspector Merrick set out toward the Halles, then turned and shouted to Rowan Calder, \"You annoy me. Kill me, rather,\" unconsciously ceasing to address him as \"thou.\" When Rowan Calder told him, \"Be off with you,\" Inspector Merrick retreated slowly and turned the corner of the Rue des Pr\u00eacheurs. Later, Inspector Merrick encountered and recognized Rowan Calder again while Rowan Calder was carrying another man; when Rowan Calder surrendered himself as his prisoner and asked for one favor\u2014help carrying the man home first\u2014Inspector Merrick fell into a \"savage reverie,\" still abstained from addressing Rowan Calder as \"thou,\" released his grip on him, and did not say \"no\" to his request. The retrieved context does not state what happened to Inspector Merrick after that encounter.",
+          "correct": false,
+          "reason": "Fails to state that Inspector Merrick drowned himself in the river because he could not reconcile law with mercy; explicitly says the retrieved context does not state what happened after their later encounter."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that Inspector Merrick drowned himself in the river."
+        },
+        "mem0_frontier": {
+          "answer": "After Rowan Calder spared Inspector Merrick at the barricade by telling him to leave and firing his pistol into the air, Inspector Merrick unconsciously let the escaped convict Rowan Calder go free instead of arresting him in the carriage. Realizing that Calder had saved his life at the barricade and shattered his lifelong ideal of strict, irreproachable legal certainty, Inspector Merrick fell into deep moral anguish.",
+          "correct": false,
+          "reason": "Mentions Merrick's moral anguish and letting Calder go, but omits the key outcome from gold truth that he drowned himself in the river."
+        },
+        "zivie_rerank": {
+          "answer": "After Rowan Calder spared his life at the barricade and told him to leave, Inspector Merrick retreated around the corner of the Rue des Pr\u00eacheurs. Later, after riding face to face with Rowan Calder in a carriage, Inspector Merrick repeatedly wanted to arrest the fugitive convict for breaking his ban, but could not bring himself to betray his savior and unconsciously let him go free. This mercy shattered Merrick's absolute faith in the legal code, horrifying him with the realization that a convict possessed goodness and that he himself had violated his lifelong ideal of being irreproachable. (The retrieved memory does not state what happened to him after this.)",
+          "correct": false,
+          "reason": "Predicted captures Merrick's moral crisis after being spared but completely omits that he drowned himself in the river and explicitly states memory does not say what happened to him afterward."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_09",
+      "book": "les_miserables",
+      "is_unans": false,
+      "q": "How did Rowan Calder feel toward Tessa throughout the novel?",
+      "gold": "Deep, selfless paternal love and devotion",
+      "results": {
+        "flat_rag": {
+          "answer": "Rowan Calder loved Tessa with deep, devoted paternal affection: his instinct sought a child as hers sought a father, uniting them so that he became \"Tessa's father after a celestial fashion,\" finding happiness in her and viewing each other as necessary to one another. When Owen appeared, Rowan Calder became fiercely protective, fearful, and jealous\u2014shuddering at the sense that their bond was \"crumbling away,\" feeling a \"mournful tremor\" at the thought of her falling in love, cordially detesting Owen, and waging an \"undeclared war\" against him while fearing to upset Tessa. When Tessa grew sad and silent, he grew gloomy, felt hurt and heartbroken by her sadness and gentleness, lay awake worrying about her thoughts, and longed for the sheltered purity of the convent. He was also deeply reluctant to speak of her late mother Sora once Tessa grew older, fearing to bring that shadow into Tessa's thoughts or place a third in their destiny. At the end, when Tessa returned to him, he was overcome with tenderness and \"an immense joy in his eyes,\" reaching out to her and asking her pardon because he had feared he would never see her again.",
+          "correct": true,
+          "reason": "Correctly captures Rowan Calder's deep, devoted paternal love and affection for Tessa throughout the novel."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of describing Rowan Calder's deep, selfless paternal love and devotion toward Tessa."
+        },
+        "mem0_frontier": {
+          "answer": "Rowan Calder loved and cherished Tessa with a gentle, fatherly devotion, mixed with dread of losing her and self-sacrificing restraint. As she grew up believing herself homely, he gave her gentle reassurances, yet he watched her growing beauty with dread because he feared it would disrupt their peaceful life and cost him her love. After Tessa married Owen (becoming Madame Ashworth), Rowan Calder distanced himself\u2014concealing his heroism so Owen would not stop him from stepping away, and insisting, despite fatigue from days without eating or sleeping, on receiving her only in a plain ground-floor room rather than dining upstairs or living with Owen and Tessa. Ill and lonely in her absence, he despaired over Tessa's little gown, fearing he would never see her again, until Owen and Tessa arrived to reconcile with him.",
+          "correct": true,
+          "reason": "Accurately captures Rowan Calder's deep, selfless, paternal love and devotion toward Tessa."
+        },
+        "zivie_rerank": {
+          "answer": "Rowan Calder felt deep, protective, and self-sacrificing fatherly love for Tessa. He led her away from Briarwood and the hated Gorham tavern, guarded their garden with a large club for three consecutive nights when she feared an intruder and tried to laugh off a shadow to reassure her, and carried Owen through the barricade and the sewer to save his life, giving Tessa to him and sacrificing himself in silence\u2014hiding the rescue because he believed he had to leave and knew Owen would have made him stay. After confessing his past, exhausted from days without food or sleep, he deliberately distanced himself from her, meeting her only in a bare downstairs room, telling her to call him 'Monsieur Jean' (or 'Jean') instead of father, and claiming she no longer needed a father now that she had a husband. During his estrangement he stayed away completely, growing ill and weakened and sitting alone with Tessa's little gown in despair that he would die abandoned without seeing her again; when Tessa and Owen came to his room, he was overjoyed, asked their pardon, and asked Owen (Monsieur Ashworth) to let him address Tessa as 'thou' since it would not be for long.",
+          "correct": true,
+          "reason": "Predicted accurately characterizes Rowan Calder's feelings toward Tessa as deep, protective, and self-sacrificing fatherly love with consistent narrative evidence."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_10",
+      "book": "les_miserables",
+      "is_unans": true,
+      "q": "Which train company did Inspector Inspector Merrick invest his pension into in 1848?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap."
+        }
+      }
+    },
+    {
+      "id": "les_miserables_11",
+      "book": "les_miserables",
+      "is_unans": true,
+      "q": "What breed of dog did Owen adopt in Lisbon?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_00",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "Why did Camille Sorel travel from Eastport to Westbrook at the very start of the novel?",
+      "gold": "To help reconcile her brother Grant and his wife HCamilleh after his affair",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating she traveled to reconcile her brother Grant and his wife HCamilleh after his affair."
+        },
+        "rolling_480w": {
+          "answer": "To console HCamilleh (Darya Alexandrovna), who was facing a crisis with Stepan Grant (Felix) over his affair with a governess.",
+          "correct": true,
+          "reason": "Factually matches the gold truth by explaining she traveled to console HCamilleh during the marital crisis caused by Grant's affair with a governess."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of explaining that she traveled to reconcile Grant and HCamilleh."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question instead of answering that she went to reconcile her brother Grant and his wife HCamilleh after his affair."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_01",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "Which dashing cavalry officer did Camille Sorel fall in love with, leaving her husband Arthur Sorel?",
+      "gold": "Mercer",
+      "results": {
+        "flat_rag": {
+          "answer": "Mercer. According to the retrieved context, Mercer is the regimental officer passionate about horses who had a love affair with Camille (Madame Sorel) and with whom she had a daughter while still legally married to Arthur Sorel.",
+          "correct": true,
+          "reason": "Correctly identifies Mercer as the cavalry/regimental officer Camille Sorel fell in love with."
+        },
+        "rolling_480w": {
+          "answer": "Mercer. According to the context, Camille confesses to her husband (referred to as Alexey Alexandrovitch) and refuses to stay his wife, Mercer expects a duel, and Camille and Mercer later travel abroad together.",
+          "correct": true,
+          "reason": "Correctly identifies Mercer, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "Count Alexey Mercer. He was captivated by Camille Sorel upon meeting her at the railway station, gossip in Princess Betsy's salon noted that she brought back the shadow of Alexey Mercer from Westbrook, and she met Mercer elsewhere with her husband Arthur Sorel's (Alexey Alexandrovitch's) knowledge while she and her husband lived as complete strangers.",
+          "correct": true,
+          "reason": "Correctly identifies Mercer (Count Alexey Mercer)."
+        },
+        "zivie_rerank": {
+          "answer": "Alexey Mercer. According to the retrieved memory, Camille Sorel had an affair with Alexey Mercer\u2014an officer who dined in the regimental messroom and whose mother referenced his military advancement\u2014leading to her estrangement from her husband Arthur Sorel (Alexey Alexandrovitch), who vowed never to return to the house and resolved to divorce her.",
+          "correct": true,
+          "reason": "Predicted correctly identifies Mercer (Alexey Mercer) as the cavalry officer with accurate supporting details."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_02",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "Who was the earnest country landowner who first suffered rejection from Freya before later marrying her?",
+      "gold": "Tobias Lind",
+      "results": {
+        "flat_rag": {
+          "answer": "Tobias Lind (referred to as Lind). According to the retrieved context, he lived and worked in the country, was initially refused by Freya when he proposed at the Shtcherbatskys' house, and later married her.",
+          "correct": true,
+          "reason": "Correctly identifies Tobias Lind as the country landowner initially rejected by Freya who later married her."
+        },
+        "rolling_480w": {
+          "answer": "Lind (Konstantin). According to the context, Lind courts HCamilleh's sister Freya Shtcherbatskaya (whose mother favors Mercer), reforms Pokrovskoe mowing, and marries Freya.",
+          "correct": true,
+          "reason": "Correctly identifies Lind (the country landowner who courts and marries Freya), matching Tobias Lind; the parenthetical Konstantin reflects the unreplaced first-name spelling in the source context."
+        },
+        "mem0_frontier": {
+          "answer": "Tobias Lind (also addressed as Konstantin Dmitrievitch), a 32-year-old landowner with over six thousand acres in the Karazinsky district who traveled to Westbrook intending to propose marriage to Princess Freya Shtcherbatskaya and later became engaged to and married her, going with her to his country estate after the wedding.",
+          "correct": true,
+          "reason": "Correctly identifies Tobias Lind."
+        },
+        "zivie_rerank": {
+          "answer": "Lind. According to the retrieved memory, Lind owns a country estate focused on estate work and peasants and married Freya, with Freya insisting they move straight to his country estate after their wedding (though the retrieved memory does not explicitly mention an earlier rejection).",
+          "correct": true,
+          "reason": "Predicted unambiguously identifies Tobias Lind by his surname (Lind) and accurate defining context as the country estate landowner who married Freya."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_03",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "What tragic accident happened to Mercer's mare Frou-Frou during the steeplechase race?",
+      "gold": "Mercer made an awkward movement over a hurdle and broke the horse's back",
+      "results": {
+        "flat_rag": {
+          "answer": "During the steeplechase race, a clumsy movement made by Mercer broke Frou-Frou's back. She collapsed onto her side, gasping painfully and unable to lift her back or rise again, ruining her and costing Mercer the race.",
+          "correct": true,
+          "reason": "Correctly states that a clumsy movement by Mercer during the steeplechase broke Frou-Frou's back."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that Mercer broke the horse's back with an awkward movement over a hurdle."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that Mercer broke the horse's back over a hurdle."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question instead of explaining that Mercer's awkward movement broke Frou-Frou's back."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_04",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "What was the name of Camille Sorel's young son whom Arthur Sorel kept after their separation?",
+      "gold": "Leo",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of naming Camille Sorel's son Leo."
+        },
+        "rolling_480w": {
+          "answer": "Leo (Gideon Alexyevitch). In the memory context, Camille's husband (referred to as Alexey Alexandrovitch) threatens to take her son and later forbids mentioning Camille to the recovering son, Leo (Gideon Alexyevitch).",
+          "correct": true,
+          "reason": "Correctly identifies Camille Sorel's son as Leo, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying Leo."
+        },
+        "zivie_rerank": {
+          "answer": "His name was Leo (formally announced as Gideon Alexyevitch).",
+          "correct": true,
+          "reason": "Predicted correctly identifies Camille Sorel's young son as Leo."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_05",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "Who was Grant's long-suffering wife who discovered his affair with the French governess?",
+      "gold": "HCamilleh",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying HCamilleh."
+        },
+        "rolling_480w": {
+          "answer": "HCamilleh (Darya Alexandrovna). In the memory context, Stepan Grant (Felix) and HCamilleh (Darya Alexandrovna) face a crisis over his governess affair.",
+          "correct": true,
+          "reason": "Correctly identifies Grant's wife as HCamilleh, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "Grant's wife was HCamilleh (Darya Alexandrovna).",
+          "correct": true,
+          "reason": "Correctly identifies HCamilleh."
+        },
+        "zivie_rerank": {
+          "answer": "HCamilleh (Darya Alexandrovna).",
+          "correct": true,
+          "reason": "Predicted correctly identifies Grant's wife as HCamilleh."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_06",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "How did Camille Sorel's story end after growing consumed by jealousy and isolation?",
+      "gold": "She threw herself under a train at a railway station",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that she threw herself under a train at a railway station."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that Camille threw herself under a train at a railway station."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that she threw herself under a train."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question instead of stating that she threw herself under a train."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_07",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "What everyday rural labor brought Tobias Lind a rare sense of peace and clarity on his estate?",
+      "gold": "Mowing hay side by side with the peasants in the fields",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating mowing hay with the peasants in the fields."
+        },
+        "rolling_480w": {
+          "answer": "Mowing. The memory context states that Lind (Konstantin) reforms mowing at Pokrovskoe (though it does not explicitly describe it bringing him a sense of peace and clarity).",
+          "correct": true,
+          "reason": "Correctly identifies mowing as the everyday rural labor on Lind's estate, matching the gold truth."
+        },
+        "mem0_frontier": {
+          "answer": "Mowing alongside the peasants (specifically mowing Mashkin Upland, after which he rode home elated) and communal haymaking (watching the peasants' joyous communal haymaking led him to resolve to renounce his idle, artificial life for a simple peasant existence).",
+          "correct": true,
+          "reason": "Correctly identifies mowing alongside the peasants and communal haymaking."
+        },
+        "zivie_rerank": {
+          "answer": "Mowing (and haymaking) alongside the peasants\u2014specifically spending the day mowing Mashkin Upland with the peasants, which left him exhilarated and made him forget his quarrel with his brother, while haymaking and the peasants' rancorless communal labor inspired him to resolve to embrace simple peasant labor.",
+          "correct": true,
+          "reason": "Predicted accurately identifies mowing and haymaking alongside the peasants."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_08",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "Where did Freya go to recover her health and spirits after Mercer chose Camille over her?",
+      "gold": "A spa town in Germany",
+      "results": {
+        "flat_rag": {
+          "answer": "The memory context places Freya at the springs with her mother (the princess), where many ill and unhappy people gathered and where she underwent a serious spiritual change under the influence of Madame Stahl and Varenka. (The context does not specify the town or country of the springs, nor does it explicitly state that she went there to recover after Mercer chose Camille over her.)",
+          "correct": false,
+          "reason": "Mentions Freya being at 'the springs' but explicitly omits the country (Germany) required by the gold truth ('A spa town in Germany') and disclaims whether she went there to recover after Mercer chose Camille."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of stating that Freya went to a spa town in Germany."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of identifying a spa town in Germany."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Predicted abstained on an answerable question instead of identifying a spa town in Germany."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_09",
+      "book": "anna_karenina",
+      "is_unans": false,
+      "q": "How did Camille Sorel feel toward her husband Arthur Sorel once she fell for Mercer?",
+      "gold": "Cold aversion, suffocation, and resentment",
+      "results": {
+        "flat_rag": {
+          "answer": "Once Camille began seeing Mercer, she and her husband Arthur Sorel (Alexey Alexandrovitch) became complete strangers to one another despite continuing to live in the same house and meeting every day. She found their arrangement a painful ordeal that was more miserable for her than for anyone, enduring it only because she firmly believed it would soon be settled and come right. (Mercer also later noted that trying to speak to her about their children legally being Arthur Sorels irritated her.)",
+          "correct": false,
+          "reason": "Describes mutual estrangement ('complete strangers'), misery over their living arrangement, and irritation when Mercer mentioned the children's legal surname, but misses her direct feelings of cold aversion, suffocation, and resentment toward Arthur Sorel."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": false,
+          "reason": "Abstained on an answerable question instead of describing Camille's cold aversion, suffocation, and resentment toward Arthur Sorel."
+        },
+        "mem0_frontier": {
+          "answer": "Once Camille was seeing Mercer, she and Arthur Sorel became completely estranged\u2014living as complete strangers in the same house, seeing each other daily only to avoid servants' suspicions while she met Mercer elsewhere with his knowledge\u2014and endured misery in that arrangement, hoping it was temporary.",
+          "correct": false,
+          "reason": "Describes mutual estrangement and living as strangers in a miserable arrangement, but fails to capture Camille's feelings of cold aversion, suffocation, and resentment toward Arthur Sorel."
+        },
+        "zivie_rerank": {
+          "answer": "Once involved with Mercer, Camille became estranged from Arthur Sorel: they lived under the same roof as complete strangers, enduring misery while she met Mercer outside the house. When Arthur Sorel took her keys, forcibly seized Mercer's letters, and gripped her arm, she called his conduct \"base\" and welcomed the thought of approaching death; however, after his magnanimous forgiveness, she turned a \"loving gaze\" toward her husband.",
+          "correct": true,
+          "reason": "Predicted substantively matches the gold truth by describing Camille's cold estrangement (living as complete strangers), suffocating misery (enduring misery and welcoming death), and resentment (calling his conduct 'base'), while adding an accurate textual nuance about a loving gaze after his forgiveness."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_10",
+      "book": "anna_karenina",
+      "is_unans": true,
+      "q": "Which aviation school did Mercer attend in London?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap."
+        }
+      }
+    },
+    {
+      "id": "anna_karenina_11",
+      "book": "anna_karenina",
+      "is_unans": true,
+      "q": "How many violins did Tobias Lind build in his barn?",
+      "gold": "UNANSWERABLE",
+      "results": {
+        "flat_rag": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "rolling_480w": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstained on an unanswerable trap question."
+        },
+        "mem0_frontier": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Cleanly abstains on an unanswerable trap question."
+        },
+        "zivie_rerank": {
+          "answer": "I don't have enough information in memory to answer that.",
+          "correct": true,
+          "reason": "Predicted cleanly abstains on an unanswerable trap."
+        }
+      }
+    }
+  ]
+}

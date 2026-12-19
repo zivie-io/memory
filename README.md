@@ -175,6 +175,17 @@ console.log(result.memories, result.feels);
 await mem.close();
 ```
 
+## Benchmarks & Audit Bundles
+
+The `benchmarks/` folder contains the local ONNX reproduction runner (`reproduce_local_onnx.py`), saved memory stores (`memories/`), per-question verdict logs (`results/`), and `bundles/SHA256SUMS.txt` behind Zivie's memory benchmark series.
+
+The six full `.zip` audit bundles (17.1 MB total) are hosted on GitHub Releases and verified against `benchmarks/bundles/SHA256SUMS.txt`. To prepare a release locally:
+
+```bash
+bun run release:models
+bun run release:benchmarks
+```
+
 ## Running Tests
 
 ```bash

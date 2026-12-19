@@ -1,0 +1,297 @@
+{
+  "created_utc": "2026-12-08T04:23:38Z",
+  "seed": 42,
+  "tracks": {
+    "open_weights_track": {
+      "shared_llm": "Qwen/Qwen2.5-7B-Instruct (4-bit NF4)",
+      "retrieval_models": [
+        "BAAI/bge-small-en-v1.5",
+        "bge_v4_unified_int8.onnx",
+        "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "titans_meta_vibe_v2.npz"
+      ],
+      "suites": [
+        "LoCoMo (10 convs, 1,986 QA)",
+        "LongMemEval-S Cleaned (500 QA)",
+        "Sports 3-Season (300 games) & 10-Season Bloom-Filter Scale (500 games)",
+        "Workspace Traps & PID Decay (35Q)",
+        "655K Entity-Swapped Novel (117 chapters, 7B writer)"
+      ]
+    },
+    "frontier_writer_track": {
+      "shared_llm": "Frontier LLM via blind Antigravity workflow agents (identical model across Zivie, Mem0, Rolling Notes, 6x Multi-Compaction, Reader, and Judge; zero test-question access during memory writing)",
+      "local_onnx_stack": [
+        {
+          "file": "bge_v4_unified_int8.onnx",
+          "bytes": 34540098,
+          "sha256_16": "b644a906fc65c011"
+        },
+        {
+          "file": "minilm_l6_int8.onnx",
+          "bytes": 23041057,
+          "sha256_16": "eb64712b2ccec4b9"
+        },
+        {
+          "file": "titans_meta_vibe_v2.npz",
+          "bytes": 1385082,
+          "sha256_16": "4c65af74514d18cc"
+        }
+      ],
+      "suites": [
+        "655K Entity-Swapped Novel (117 chapters, 16Q + 13Q Cold Pretraining Control)",
+        "LoCoMo (10 convs, 75 stratified QA)",
+        "LongMemEval-S Cleaned (24 stratified H2H QA)"
+      ]
+    }
+  },
+  "downloadable_memories": [
+    {
+      "file": "memories/locomo10_mem0_facts.json",
+      "bytes": 73006,
+      "sha256_16": "f16b2e350ca7bfef"
+    },
+    {
+      "file": "memories/locomo10_rolling_notes.json",
+      "bytes": 32040,
+      "sha256_16": "a8661762f418b979"
+    },
+    {
+      "file": "memories/locomo10_zivie_cards.json",
+      "bytes": 291223,
+      "sha256_16": "d33fe68369506a79"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_mem0_facts.json",
+      "bytes": 300641,
+      "sha256_16": "27774f98bd502612"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_rolling_notes.json",
+      "bytes": 83137,
+      "sha256_16": "fcd860e5debaa08d"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_zivie_cards.json",
+      "bytes": 722583,
+      "sha256_16": "1ff65440cee98315"
+    },
+    {
+      "file": "memories/novel_655k_cold_control_raw.json",
+      "bytes": 2429,
+      "sha256_16": "606b9b7f55c25788"
+    },
+    {
+      "file": "memories/novel_655k_mem0_facts.json",
+      "bytes": 48249,
+      "sha256_16": "bdea077505606003"
+    },
+    {
+      "file": "memories/novel_655k_multi_compaction_6x.json",
+      "bytes": 24227,
+      "sha256_16": "fae84e87ae6698ef"
+    },
+    {
+      "file": "memories/novel_655k_zivie_generic_cards.json",
+      "bytes": 21947,
+      "sha256_16": "9658910e30bebcb7"
+    },
+    {
+      "file": "memories/novel_655k_zivie_narrative_cards.json",
+      "bytes": 181148,
+      "sha256_16": "741ff72284b20f14"
+    },
+    {
+      "file": "memories/three_book_2m_cold_control_raw.json",
+      "bytes": 5312,
+      "sha256_16": "9ac8f461cdd4f4c9"
+    },
+    {
+      "file": "memories/three_book_2m_mem0_facts.json",
+      "bytes": 154953,
+      "sha256_16": "477cdc491a77e3fb"
+    },
+    {
+      "file": "memories/three_book_2m_rolling_notes.json",
+      "bytes": 3490,
+      "sha256_16": "4a6ce5acc93a022f"
+    },
+    {
+      "file": "memories/three_book_2m_zivie_cards.json",
+      "bytes": 414516,
+      "sha256_16": "40db06316451381a"
+    }
+  ],
+  "downloadable_results": [
+    {
+      "file": "results/frontier_3book_2m_eval.json",
+      "bytes": 63558,
+      "sha256_16": "6b02759fd10b3857"
+    },
+    {
+      "file": "results/frontier_ablation_no_hard_gate.json",
+      "bytes": 8532,
+      "sha256_16": "d72c75172c265ef6"
+    },
+    {
+      "file": "results/frontier_locomo_75q_eval.json",
+      "bytes": 1080348,
+      "sha256_16": "7d08a4da0a27f946"
+    },
+    {
+      "file": "results/frontier_longmemeval_24q_eval.json",
+      "bytes": 516986,
+      "sha256_16": "d082c462638d6aeb"
+    },
+    {
+      "file": "results/frontier_novel_655k_eval.json",
+      "bytes": 256862,
+      "sha256_16": "4032f81bd60dee29"
+    },
+    {
+      "file": "results/frontier_summary_all3.json",
+      "bytes": 7337,
+      "sha256_16": "cf82e8733ac3dc05"
+    },
+    {
+      "file": "results/qwen7b_full_benchmarks.json",
+      "bytes": 19836,
+      "sha256_16": "cd25c88d9cc1ebd6"
+    }
+  ],
+  "updated_utc": "2026-12-08T04:29:55Z",
+  "memory_files": [
+    {
+      "file": "memories/locomo10_mem0_facts.json",
+      "bytes": 73006,
+      "sha256_16": "f16b2e350ca7bfef"
+    },
+    {
+      "file": "memories/locomo10_rolling_notes.json",
+      "bytes": 32040,
+      "sha256_16": "a8661762f418b979"
+    },
+    {
+      "file": "memories/locomo10_zivie_cards.json",
+      "bytes": 291223,
+      "sha256_16": "d33fe68369506a79"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_mem0_facts.json",
+      "bytes": 300641,
+      "sha256_16": "27774f98bd502612"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_rolling_notes.json",
+      "bytes": 83137,
+      "sha256_16": "fcd860e5debaa08d"
+    },
+    {
+      "file": "memories/longmemeval_h2h24_zivie_cards.json",
+      "bytes": 722583,
+      "sha256_16": "1ff65440cee98315"
+    },
+    {
+      "file": "memories/novel_655k_cold_control_raw.json",
+      "bytes": 2429,
+      "sha256_16": "606b9b7f55c25788"
+    },
+    {
+      "file": "memories/novel_655k_mem0_facts.json",
+      "bytes": 48249,
+      "sha256_16": "bdea077505606003"
+    },
+    {
+      "file": "memories/novel_655k_multi_compaction_6x.json",
+      "bytes": 24227,
+      "sha256_16": "fae84e87ae6698ef"
+    },
+    {
+      "file": "memories/novel_655k_zivie_generic_cards.json",
+      "bytes": 21947,
+      "sha256_16": "9658910e30bebcb7"
+    },
+    {
+      "file": "memories/novel_655k_zivie_narrative_cards.json",
+      "bytes": 181148,
+      "sha256_16": "741ff72284b20f14"
+    },
+    {
+      "file": "memories/three_book_2m_cold_control_raw.json",
+      "bytes": 5312,
+      "sha256_16": "9ac8f461cdd4f4c9"
+    },
+    {
+      "file": "memories/three_book_2m_mem0_facts.json",
+      "bytes": 154953,
+      "sha256_16": "477cdc491a77e3fb"
+    },
+    {
+      "file": "memories/three_book_2m_rolling_notes.json",
+      "bytes": 3490,
+      "sha256_16": "4a6ce5acc93a022f"
+    },
+    {
+      "file": "memories/three_book_2m_zivie_cards.json",
+      "bytes": 414516,
+      "sha256_16": "40db06316451381a"
+    }
+  ],
+  "result_files": [
+    {
+      "file": "results/frontier_3book_2m_eval.json",
+      "bytes": 63558,
+      "sha256_16": "6b02759fd10b3857"
+    },
+    {
+      "file": "results/frontier_ablation_no_hard_gate.json",
+      "bytes": 8532,
+      "sha256_16": "d72c75172c265ef6"
+    },
+    {
+      "file": "results/frontier_locomo_75q_eval.json",
+      "bytes": 1080348,
+      "sha256_16": "7d08a4da0a27f946"
+    },
+    {
+      "file": "results/frontier_longmemeval_24q_eval.json",
+      "bytes": 516986,
+      "sha256_16": "d082c462638d6aeb"
+    },
+    {
+      "file": "results/frontier_novel_655k_eval.json",
+      "bytes": 256862,
+      "sha256_16": "4032f81bd60dee29"
+    },
+    {
+      "file": "results/frontier_summary_all3.json",
+      "bytes": 7337,
+      "sha256_16": "cf82e8733ac3dc05"
+    },
+    {
+      "file": "results/qwen7b_full_benchmarks.json",
+      "bytes": 19836,
+      "sha256_16": "cd25c88d9cc1ebd6"
+    }
+  ],
+  "three_book_1m95_zero_leak": {
+    "description": "1.95M-token 3-book entity-swapped library (Silvercrest 654K + Greyhaven Streets 807K + Sorel Estate 491K; 0.00% hits on the targeted core-name swap check list, while minor background names like Franz d'Epinay and Luigi Vampa remained in Book 1; 36Q = 30 answerable + 6 traps). Retrieval ran stock Hugging Face PyTorch FP16 BGE-small + MiniLM-L6 (filtered from the 4-book retrieval run, not local CPU ONNX); the 456-word rolling note merged three book digests together.",
+    "counts": {
+      "raw_chunks": 5290,
+      "zivie_cards": 466,
+      "mem0_facts": 553,
+      "rolling_note_words": 456
+    },
+    "results": {
+      "rolling_480w": "75.0% (27/36, avg 606 tok; #1 overall on 36Q, scored 11/12 on shared Book-1 questions in both 1-book and 3-book runs; 25/34 tie with Zivie if both malformed HCamilleh gold questions are excluded)",
+      "zivie_rerank": "72.2% (26/36, avg 599 tok; +13.9 pts over Mem0-style, +5.5 pts over Flat RAG using 75% fewer retrieved tokens; 25/34 tie with Rolling Notes excluding two HCamilleh gold items)",
+      "flat_rag": "66.7% (24/36, avg 2,378 tok across 5,290 raw chunks; note novel_07 retained 4 chunks after Book-4 filtering)",
+      "mem0_frontier": "58.3% (21/36, avg 346 tok across 553 atomic facts)"
+    }
+  },
+  "reproduce_script": {
+    "file": "reproduce_local_onnx.py",
+    "bytes": 33385,
+    "sha256_16": "0b8c9eb8fdc36d9c"
+  },
+  "local_bundle_note": "3 local weight artifacts total 58,966,237 bytes (58.97 MB / 56.23 MiB): zivie-sense-1 (34.54 MB, MIT BGE-small + 2.5 MB side lens tapping layers 9, 11, 12), MiniLM-L6 (23.04 MB, Apache-2.0), and zivie-vibe-1 shared weights (1.39 MB; per-workspace state is 36 KiB FP16 / 72 KiB FP32)."
+}
