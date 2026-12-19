@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release-artifacts/
+.zm/
+.DS_Store
+
+# Model weights are hosted via GitHub Releases / Hugging Face and fetched via `zm models pull`.
+# Keep models/manifest.json tracked in git.
+models/*.onnx
+models/*.bin
+models/*.tokenizer.json
+models/zivie-feel-1.json

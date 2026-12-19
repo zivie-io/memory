@@ -1,0 +1,25 @@
+Zivie Memory (zivie-mem-1 / @zivie/mem / zm)
+Copyright 2026 Zivie
+
+This product includes software and trained model artifacts developed by Zivie
+and licensed under the Apache License, Version 2.0.
+
+Third-Party Model Backbones and Runtime Attributions:
+
+1. BAAI/bge-small-en-v1.5 (frozen encoder backbone for zivie-sense-1)
+   Copyright (c) Beijing Academy of Artificial Intelligence (BAAI)
+   Licensed under the MIT License.
+
+2. Alibaba-NLP/gte-modernbert-base (base backbone for zivie-rerank-1)
+   Copyright (c) Alibaba Group / Answer.AI (ModernBERT)
+   Licensed under the Apache License, Version 2.0.
+
+3. microsoft/deberta-v3-xsmall &
+   MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-binary
+   (base NLI model for zivie-verify-1)
+   Copyright (c) Microsoft Corporation / Moritz Laurer
+   Licensed under the MIT License.
+
+4. ONNX Runtime (onnxruntime-node)
+   Copyright (c) Microsoft Corporation
+   Licensed under the MIT License.

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "release": "zivie-mem-1",
+  "defaultBaseUrl": "https://github.com/zivie-io/memory/releases/download/models-v1",
+  "tiers": {
+    "core": "Always-on local models (~39 MiB total)",
+    "rerank": "Optional lazy 149M cross-encoder reranker (~147 MiB)",
+    "verify": "Optional lazy NLI evidence verifier (~83 MiB)"
+  },
+  "files": [
+    {
+      "file": "zivie-sense-1.onnx",
+      "model": "zivie-sense-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Unified 384-d encoder + valence/gate/half-life/lookup/widen heads",
+      "bytes": 34126745,
+      "sha256": "cbde8044479c08483603d21a8df9a5e4be48c3b8fd0fefcdc1583589f2a97213"
+    },
+    {
+      "file": "zivie-sense-1.tokenizer.json",
+      "model": "zivie-sense-1",
+      "tier": "core",
+      "license": "MIT",
+      "role": "BGE WordPiece tokenizer for zivie-sense-1",
+      "bytes": 711649,
+      "sha256": "1b19820b21bee2ab9a5d3f2ac461f9517c4589536c7d751d60d38877993c5e8b"
+    },
+    {
+      "file": "zivie-episode-1.onnx",
+      "model": "zivie-episode-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Temporal session pointer over session summaries",
+      "bytes": 486203,
+      "sha256": "58382bc7f111c6dddfd681d94ce991e38fd509217dd186047af1ba025df776ba"
+    },
+    {
+      "file": "zivie-lookup-1.onnx",
+      "model": "zivie-lookup-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Missing-detail evidence gate",
+      "bytes": 172029,
+      "sha256": "d7202036a8de824262c3a77600235256e6d24e7bd4eccc589247d4fe62da374f"
+    },
+    {
+      "file": "zivie-taste-1-step.onnx",
+      "model": "zivie-taste-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "448-byte zero-bias style state update",
+      "bytes": 49854,
+      "sha256": "e573e0c7aa48dee22b36c5b064fd596a919b91233f09876a3db6725bf227ec3d"
+    },
+    {
+      "file": "zivie-taste-1-scorer.onnx",
+      "model": "zivie-taste-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Candidate response style scorer",
+      "bytes": 31637,
+      "sha256": "380dcc65d3d4041a2bda58cb5278ad438fd6e14087ff29c751c9cb86defddfac"
+    },
+    {
+      "file": "zivie-expand-1-step.onnx",
+      "model": "zivie-expand-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Associative prototype state update",
+      "bytes": 820278,
+      "sha256": "2ba4a9801ef869e77cd17fa7ee3bef8c7c7c48727de6503c77e951ec42802e0f"
+    },
+    {
+      "file": "zivie-expand-1.onnx",
+      "model": "zivie-expand-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "Vague-query associative expansion",
+      "bytes": 3550678,
+      "sha256": "8cc715e5602b443b767b9ac231663c03e2b135275cc01f81ccf7f5ea64730bda"
+    },
+    {
+      "file": "zivie-feel-1.json",
+      "model": "zivie-feel-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "36 KiB holographic feel grid tensor manifest",
+      "bytes": 1399,
+      "sha256": "2fcd50518a0e82273bfa9547b15dd01f2b270c04adaf3273e6420e6c7cea9b98"
+    },
+    {
+      "file": "zivie-feel-1.bin",
+      "model": "zivie-feel-1",
+      "tier": "core",
+      "license": "Apache-2.0",
+      "role": "36 KiB holographic feel grid weights (1.38 MB FP16+FP32)",
+      "bytes": 1382628,
+      "sha256": "4a64fb33632567bce5fd996b043a5564a7bc9f2f91320c6e35ecd59a6a8b066a"
+    },
+    {
+      "file": "zivie-rerank-1.onnx",
+      "model": "zivie-rerank-1",
+      "tier": "rerank",
+      "license": "Apache-2.0",
+      "role": "149M 8K Weight-Only INT8 cross-encoder reranker (lazy)",
+      "bytes": 150500297,
+      "sha256": "a75a6c99bb2054c93001a7b1f07bbd0d0e8cf96452ee12898a9fea6eb39c73cd"
+    },
+    {
+      "file": "zivie-rerank-1.tokenizer.json",
+      "model": "zivie-rerank-1",
+      "tier": "rerank",
+      "license": "Apache-2.0",
+      "role": "Byte-level BPE tokenizer for zivie-rerank-1",
+      "bytes": 3583499,
+      "sha256": "2aea6ff4701d063e7e029b6be695a1659f2caaa2ae4fb0e8b18285818271becd"
+    },
+    {
+      "file": "zivie-verify-1.onnx",
+      "model": "zivie-verify-1",
+      "tier": "verify",
+      "license": "Apache-2.0",
+      "role": "DeBERTa-v3-xsmall NLI evidence verifier (lazy)",
+      "bytes": 87093415,
+      "sha256": "77cec3103aeb57ac74750bd3c6c342ba8db8f65a6304cd4f24fd377d6d036195"
+    },
+    {
+      "file": "zivie-verify-1.tokenizer.json",
+      "model": "zivie-verify-1",
+      "tier": "verify",
+      "license": "MIT",
+      "role": "SentencePiece Unigram tokenizer for zivie-verify-1 (fetched on pull)",
+      "optionalUrl": "https://huggingface.co/MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-binary/resolve/main/tokenizer.json",
+      "bytes": null,
+      "sha256": null
+    }
+  ]
+}

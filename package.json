@@ -1,0 +1,37 @@
+{
+  "name": "@zivie/mem",
+  "version": "0.1.0",
+  "description": "Local-first memory engine (zivie-mem-1), JS library, MCP server, and zm CLI for coding agents",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./models": "./src/models.js"
+  },
+  "bin": {
+    "zm": "./bin/zm.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "models/manifest.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "zm": "bun ./bin/zm.js",
+    "build": "bun ./scripts/build.js",
+    "test": "bun test",
+    "test:node": "node --test ./tests/node-compat.mjs",
+    "models:verify": "bun ./bin/zm.js models verify",
+    "release:models": "bun ./scripts/package-models.js"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.30.0"
+  }
+}
