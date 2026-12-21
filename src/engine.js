@@ -22,7 +22,7 @@ import {
 import { WordPieceTokenizer, ByteLevelBPETokenizer, UnigramTokenizer } from "./tokenizers.js";
 import { extractStylometrics, summarizeStyle, STYLO_DIM } from "./stylometrics.js";
 import { FeelGrid } from "./feel-grid.js";
-import { resolveModelFile, resolveModelsDir } from "./models.js";
+import { normalizeModelsDirs, resolveModelFile, resolveModelPair, resolveModelsDir, sha256File } from "./models.js";
 
 const _ortCache = new Map();
 const MAX_FEEL_HISTORY = 32;
@@ -567,58 +567,142 @@ function createEmptyDerivedBuffers() {
   };
 }
 
+const CORE_MODEL_KEYS = [
+  "senseModel",
+  "senseTokenizer",
+  "feelManifest",
+  "feelWeights",
+  "episodeModel",
+  "lookupModel",
+  "tasteStepModel",
+  "tasteScorerModel",
+  "expandStepModel",
+  "expandModel"
+];
+const RERANK_MODEL_KEYS = ["rerankModel", "rerankTokenizer"];
+const VERIFY_MODEL_KEYS = ["verifyModel", "verifyTokenizer"];
+const ALL_MODEL_KEYS = [...CORE_MODEL_KEYS, ...RERANK_MODEL_KEYS, ...VERIFY_MODEL_KEYS];
+const PRIVATE_RUNTIME_FLAG = Symbol("zivie.privateRuntime");
+const SPECIALIST_ERROR_TTL_MS = 60_000;
+
+function statAssetIdentity(filePath) {
+  if (!filePath) return null;
+  const canon = canonicalPath(filePath);
+  try {
+    const st = fs.statSync(canon);
+    if (!st.isFile()) return null;
+    return {
+      path: filePath,
+      canonicalPath: canon,
+      size: st.size,
+      mtimeMs: st.mtimeMs,
+      ino: st.ino
+    };
+  } catch {
+    return null;
+  }
+}
+
+function resolveAssetMap(dirs) {
+  const [senseModel, senseTokenizer] = resolveModelPair(dirs, "senseModel", "senseTokenizer");
+  const [feelManifest, feelWeights] = resolveModelPair(dirs, "feelManifest", "feelWeights");
+  const [rerankModel, rerankTokenizer] = resolveModelPair(dirs, "rerankModel", "rerankTokenizer");
+  const [verifyModel, verifyTokenizer] = resolveModelPair(dirs, "verifyModel", "verifyTokenizer");
+  const raw = {
+    senseModel,
+    senseTokenizer,
+    feelManifest,
+    feelWeights,
+    episodeModel: resolveModelFile(dirs, "episodeModel"),
+    lookupModel: resolveModelFile(dirs, "lookupModel"),
+    tasteStepModel: resolveModelFile(dirs, "tasteStepModel"),
+    tasteScorerModel: resolveModelFile(dirs, "tasteScorerModel"),
+    expandStepModel: resolveModelFile(dirs, "expandStepModel"),
+    expandModel: resolveModelFile(dirs, "expandModel"),
+    rerankModel,
+    rerankTokenizer,
+    verifyModel,
+    verifyTokenizer
+  };
+  const out = new Map();
+  for (const key of ALL_MODEL_KEYS) {
+    out.set(key, statAssetIdentity(raw[key]));
+  }
+  return out;
+}
+
+function assetIdentityEquals(a, b) {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  return a.canonicalPath === b.canonicalPath && a.size === b.size && a.mtimeMs === b.mtimeMs && a.ino === b.ino;
+}
+
+function assetKeysDiffer(prevMap, nextMap, keys) {
+  for (const k of keys) {
+    if (!assetIdentityEquals(prevMap.get(k), nextMap.get(k))) return true;
+  }
+  return false;
+}
+
+function assetPairSignature(a, b) {
+  if (!a || !b) return "";
+  return `${a.canonicalPath}|${a.size}|${a.mtimeMs}|${a.ino}::${b.canonicalPath}|${b.size}|${b.mtimeMs}|${b.ino}`;
+}
+
 export { resolveModelsDir };
 
 /**
- * Core local memory engine (`zivie-mem-1`) for Bun and Node 24+.
- * Embeddable directly in-process or wrapped by the `zm` CLI and MCP server.
+ * Shared stateless ONNX runtime & tokenizer pool for `zivie-mem-1`.
+ * One `MemoryRuntime` can back any number of concurrent `ZivieMemory` instances
+ * (e.g. multiple active projects) without duplicating ONNX sessions or weights,
+ * while each `ZivieMemory` keeps its own isolated store, feel grid, expand state,
+ * and style state.
  */
-export class ZivieMemory {
-  constructor({ dbPath = null, store = null, modelsDir, ort = null, ortPath = null, config = {} } = {}) {
-    if (!modelsDir) {
-      throw new Error("Missing required 'modelsDir' option for ZivieMemory.");
-    }
-    if (store) {
-      validateStore(store);
-    } else if (!dbPath) {
-      throw new Error("Either 'store' or 'dbPath' must be provided to ZivieMemory.");
+export class MemoryRuntime {
+  constructor(opts = {}) {
+    const { modelsDir, ort = null, ortPath = null, config = {} } = opts;
+    const dirs = normalizeModelsDirs(modelsDir);
+    if (dirs.length === 0) {
+      throw new Error("Missing required 'modelsDir' option for MemoryRuntime.");
     }
 
-    // Validate ONNX runtime and model assets BEFORE opening an owned SQLite handle
-    // so invalid configuration never leaks a database file descriptor.
     const loadedOrt = loadOrt({ ort, ortPath });
+    const initialAssets = resolveAssetMap(dirs);
 
-    const senseTokPath = resolveModelFile(modelsDir, "senseTokenizer");
-    if (!senseTokPath) {
-      throw new Error(`Missing tokenizer for zivie-sense-1 in ${modelsDir}`);
+    const senseAsset = initialAssets.get("senseModel");
+    if (!senseAsset) {
+      throw new Error(`Missing zivie-sense-1.onnx in ${dirs.join(", ")}`);
     }
-    const wordPiece = new WordPieceTokenizer(senseTokPath);
-
-    const feelManifestPath = resolveModelFile(modelsDir, "feelManifest");
-    const feelWeightsPath = resolveModelFile(modelsDir, "feelWeights");
-    if (!feelManifestPath || !feelWeightsPath) {
-      throw new Error(`Missing zivie-feel-1 grid assets in ${modelsDir}`);
+    const senseTokAsset = initialAssets.get("senseTokenizer");
+    if (!senseTokAsset) {
+      throw new Error(`Missing tokenizer for zivie-sense-1 in ${dirs.join(", ")}`);
     }
-    const feelGrid = new FeelGrid(feelManifestPath, feelWeightsPath);
+    const wordPiece = new WordPieceTokenizer(senseTokAsset.path);
 
-    this.modelsDir = modelsDir;
-    this.config = { ...DEFAULT_CONFIG, ...config };
+    const feelManifestAsset = initialAssets.get("feelManifest");
+    const feelWeightsAsset = initialAssets.get("feelWeights");
+    if (!feelManifestAsset || !feelWeightsAsset) {
+      throw new Error(`Missing zivie-feel-1 grid assets in ${dirs.join(", ")}`);
+    }
+    const feelGridTemplate = new FeelGrid(feelManifestAsset.path, feelWeightsAsset.path);
+
+    this._shared = !opts[PRIVATE_RUNTIME_FLAG];
+    this._modelsDirs = dirs;
+    this._committedAssets = initialAssets;
+    this._fingerprintCache = null;
     this.ort = loadedOrt;
     this.wordPiece = wordPiece;
-    this.feelGrid = feelGrid;
-    this.vibeGrid = this.feelGrid;
+    this._feelGridTemplate = feelGridTemplate;
+    this.config = this._shared
+      ? {
+          loading: config.loading ?? DEFAULT_CONFIG.loading,
+          rerank: config.rerank ?? DEFAULT_CONFIG.rerank,
+          verify: config.verify ?? DEFAULT_CONFIG.verify,
+          idleUnloadMs: config.idleUnloadMs ?? DEFAULT_CONFIG.idleUnloadMs
+        }
+      : config;
 
-    if (store) {
-      this.store = store;
-      this._ownsStore = false;
-      this.dbPath = dbPath ?? store.dbPath ?? null;
-    } else {
-      this.dbPath = dbPath;
-      this.store = new MemoryStore(dbPath);
-      this._ownsStore = true;
-    }
-
-    // Always-on core ONNX sessions (~38 MiB total)
+    // Always-on core ONNX sessions (~38 MiB total, shared across all attached instances)
     this.senseSess = null;
     this.episodeSess = null;
     this.lookupSess = null;
@@ -630,78 +714,116 @@ export class ZivieMemory {
     // Lazy specialists (loaded on demand, auto-evicted after idleUnloadMs)
     this.rerankSess = null;
     this.rerankTokenizer = null;
+    this._rerankTokenizerSig = null;
     this._rerankTimer = null;
     this._rerankReleasePromise = null;
 
     this.verifySess = null;
     this.verifyTokenizer = null;
+    this._verifyTokenizerSig = null;
     this._verifyTimer = null;
     this._verifyReleasePromise = null;
 
-    // Lifecycle, concurrency, and active-operation leases
+    // Negative failure cache for optional specialists during nested recall
+    this._specialistErrors = new Map();
+
+    // Lifecycle, concurrency, reconfiguration, and active-operation leases
     this._coreLoaded = false;
-    this._statesLoaded = false;
-    this._statesVersion = 0;
     this._closing = false;
     this._disposed = false;
-    this._storeClosed = false;
     this._lifecycleGen = 0;
-    this._specialistGen = 0;
+    this._rerankGen = 0;
+    this._verifyGen = 0;
     this._coreLoadPromise = null;
-    this._rebuildPromise = null;
     this._rerankLoadPromise = null;
     this._verifyLoadPromise = null;
     this._unloadCorePromise = null;
     this._unloadSpecialistsPromise = null;
-    this._closePromise = null;
-    this._storeClosePromise = null;
-    this._mutationTail = Promise.resolve();
+    this._reconfigurePromise = null;
+    this._rerankReconfigurePromise = null;
+    this._verifyReconfigurePromise = null;
+    this._setModelsDirTail = Promise.resolve();
+    this._disposePromise = null;
 
     this._activeOps = { core: 0, rerank: 0, verify: 0 };
     this._idleWaiters = { core: [], rerank: [], verify: [] };
-
-    // Scope-aware cached privacy policy for synchronous inspection and ingestion
-    this._privacyByScope = new Map();
-
-    // Pre-imprint FeelGrid baselines keyed per (speaker, target) so multi-scope
-    // impressions share the true neutral pre-imprint baseline.
-    this._feelBaselines = new Map();
-
-    this._resetStates();
-    this.impressionsMap = new Map();
-    this._entityEmbCache = new Map();
-    this._userEmb = null;
-    this.coldStartMs = 0;
+    this._clients = new Set();
   }
 
-  get statesLoaded() {
-    return this._statesLoaded;
+  get modelsDir() {
+    return this._modelsDirs[0];
+  }
+
+  get modelsDirs() {
+    return [...this._modelsDirs];
+  }
+
+  get closing() {
+    return this._closing;
+  }
+
+  get disposed() {
+    return this._disposed;
+  }
+
+  get clientCount() {
+    return this._clients.size;
+  }
+
+  /**
+   * Return a cached SHA-256 fingerprint of the currently committed model assets
+   * so hosts (such as Zivie's `memory-index.db`) can version persisted vectors
+   * and trigger re-embedding when the sense encoder changes.
+   */
+  getModelFingerprint() {
+    if (this._fingerprintCache) {
+      return { ...this._fingerprintCache };
+    }
+    const hashOf = (key) => {
+      const asset = this._committedAssets.get(key);
+      if (!asset) return null;
+      try {
+        return sha256File(asset.canonicalPath);
+      } catch {
+        return null;
+      }
+    };
+    const senseAsset = this._committedAssets.get("senseModel");
+    const fp = {
+      sensePath: senseAsset ? senseAsset.canonicalPath : null,
+      senseSize: senseAsset ? senseAsset.size : null,
+      senseMtimeMs: senseAsset ? senseAsset.mtimeMs : null,
+      senseSha256: hashOf("senseModel"),
+      feelSha256: hashOf("feelWeights"),
+      rerankSha256: hashOf("rerankModel"),
+      verifySha256: hashOf("verifyModel")
+    };
+    this._fingerprintCache = fp;
+    return { ...fp };
+  }
+
+  _attachClient(client) {
+    this._clients.add(client);
+  }
+
+  _detachClient(client) {
+    this._clients.delete(client);
+  }
+
+  createFeelGrid() {
+    return this._feelGridTemplate.cloneEmpty();
   }
 
   _assertOpen() {
     if (this._closing || this._disposed) {
-      throw new Error("ZivieMemory instance has been disposed.");
+      throw new Error("MemoryRuntime instance has been disposed.");
     }
   }
 
   _assertNotDisposed() {
     if (this._disposed) {
-      throw new Error("ZivieMemory instance has been disposed.");
+      throw new Error("MemoryRuntime instance has been disposed.");
     }
-  }
-
-  _enqueueMutation(fn) {
-    this._assertOpen();
-    const run = this._mutationTail.then(() => {
-      // Already-accepted mutations drain during close() before _disposed flips true.
-      this._assertNotDisposed();
-      return fn();
-    });
-    this._mutationTail = run.then(
-      () => {},
-      () => {}
-    );
-    return run;
   }
 
   _releaseOp(kind) {
@@ -719,16 +841,35 @@ export class ZivieMemory {
     });
   }
 
-  async _withCoreLease(fn, { ensureStates = true, allowClosing = false } = {}) {
+  getLoadedModels() {
+    return {
+      core: this._coreLoaded && Boolean(this.senseSess),
+      sense: Boolean(this.senseSess),
+      episode: Boolean(this.episodeSess),
+      lookup: Boolean(this.lookupSess),
+      tasteStep: Boolean(this.tasteStepSess),
+      tasteScorer: Boolean(this.tasteScorerSess),
+      expandStep: Boolean(this.expandStepSess),
+      expand: Boolean(this.expandSess),
+      rerank: Boolean(this.rerankSess),
+      verify: Boolean(this.verifySess)
+    };
+  }
+
+  async _withCoreLease(fn, { allowClosing = false } = {}) {
     const check = () => (allowClosing ? this._assertNotDisposed() : this._assertOpen());
     while (true) {
       check();
+      if (this._reconfigurePromise) {
+        await this._reconfigurePromise.catch(() => {});
+        continue;
+      }
       if (this._unloadCorePromise) {
         await this._unloadCorePromise;
         continue;
       }
       await this._ensureCoreSessions({ allowClosing });
-      if (this._unloadCorePromise || !this._coreLoaded || !this.senseSess) {
+      if (this._reconfigurePromise || this._unloadCorePromise || !this._coreLoaded || !this.senseSess) {
         check();
         continue;
       }
@@ -737,46 +878,85 @@ export class ZivieMemory {
     }
 
     try {
-      if (ensureStates && !this._statesLoaded) {
-        await this._ensureStatesLoadedInternal();
-      }
       return await fn();
     } finally {
       this._releaseOp("core");
     }
   }
 
-  async _withSpecialistLease(kind, fn, { allowClosing = false } = {}) {
+  async _withSpecialistLease(kind, fn, { allowClosing = false, nestedInCore = false } = {}) {
     const isRerank = kind === "rerank";
+    const getSpecReconfig = () => (isRerank ? this._rerankReconfigurePromise : this._verifyReconfigurePromise);
     const check = () => (allowClosing ? this._assertNotDisposed() : this._assertOpen());
+
     while (true) {
+      // If called while already holding a core lease (e.g. recall()) and a core unload,
+      // full reconfiguration, or shutdown is waiting for core ops to drain, skip optional
+      // specialist loading immediately to avoid deadlocks and let core drain cleanly.
+      if (nestedInCore && (this._closing || this._disposed || this._unloadCorePromise || this._reconfigurePromise)) {
+        return { loaded: false, value: null };
+      }
       check();
+      if (this._reconfigurePromise) {
+        await this._reconfigurePromise.catch(() => {});
+        continue;
+      }
+      const specReconfig = getSpecReconfig();
+      if (specReconfig) {
+        await specReconfig.catch(() => {});
+        continue;
+      }
       if (this._unloadSpecialistsPromise) {
         await this._unloadSpecialistsPromise;
         continue;
       }
-      if (!allowClosing && this._unloadCorePromise) {
+      if (!nestedInCore && !allowClosing && this._unloadCorePromise) {
         await this._unloadCorePromise;
         continue;
       }
-      const status = isRerank
-        ? await this._ensureRerankerLoadedInternal({ allowClosing })
-        : await this._ensureVerifierLoadedInternal({ allowClosing });
 
-      if (status === "missing") return { loaded: false, value: null };
-      if (status === "aborted") {
+      let loadRes;
+      try {
+        loadRes = isRerank
+          ? await this._ensureRerankerLoadedInternal({ allowClosing: allowClosing && !nestedInCore, nestedInCore })
+          : await this._ensureVerifierLoadedInternal({ allowClosing: allowClosing && !nestedInCore, nestedInCore });
+      } catch (err) {
+        if (nestedInCore) {
+          return { loaded: false, value: null, error: err?.message || String(err) };
+        }
+        throw err;
+      }
+
+      if (loadRes.status === "missing") return { loaded: false, value: null };
+      if (loadRes.status === "failed") return { loaded: false, value: null, error: loadRes.error };
+      if (loadRes.status === "aborted") {
+        if (nestedInCore && (this._closing || this._disposed || this._unloadCorePromise || this._reconfigurePromise)) {
+          return { loaded: false, value: null };
+        }
         check();
+        if (this._reconfigurePromise) await this._reconfigurePromise.catch(() => {});
+        const sr = getSpecReconfig();
+        if (sr) await sr.catch(() => {});
         if (this._unloadSpecialistsPromise) await this._unloadSpecialistsPromise;
-        if (!allowClosing && this._unloadCorePromise) await this._unloadCorePromise;
+        if (!nestedInCore && !allowClosing && this._unloadCorePromise) await this._unloadCorePromise;
         continue;
       }
 
-      if (this._unloadSpecialistsPromise || (!allowClosing && this._unloadCorePromise)) {
+      if (
+        this._reconfigurePromise ||
+        getSpecReconfig() ||
+        this._unloadSpecialistsPromise ||
+        (!nestedInCore && !allowClosing && this._unloadCorePromise)
+      ) {
+        if (nestedInCore && (this._closing || this._disposed || this._unloadCorePromise || this._reconfigurePromise)) {
+          return { loaded: false, value: null };
+        }
         check();
         continue;
       }
       const sess = isRerank ? this.rerankSess : this.verifySess;
-      if (!sess) {
+      const tokenizer = isRerank ? this.rerankTokenizer : this.verifyTokenizer;
+      if (!sess || !tokenizer) {
         check();
         continue;
       }
@@ -793,7 +973,7 @@ export class ZivieMemory {
       }
       this._activeOps[kind]++;
       try {
-        const value = await fn(sess);
+        const value = await fn(sess, tokenizer);
         return { loaded: true, value };
       } finally {
         this._releaseOp(kind);
@@ -802,12 +982,1103 @@ export class ZivieMemory {
           !this._closing &&
           !this._disposed &&
           !this._unloadSpecialistsPromise &&
+          !this._reconfigurePromise &&
+          !getSpecReconfig() &&
           (isRerank ? this.rerankSess === sess : this.verifySess === sess)
         ) {
           if (isRerank) this._bumpRerankIdleTimer();
           else this._bumpVerifyIdleTimer();
         }
       }
+    }
+  }
+
+  async _createCoreSessionSet(assets) {
+    const ort = this.ort;
+    const sessOpts = (threads = 1) => ({
+      executionProviders: ["cpu"],
+      intraOpNumThreads: threads,
+      interOpNumThreads: 1,
+      graphOptimizationLevel: "all"
+    });
+
+    const senseAsset = assets.get("senseModel");
+    if (!senseAsset) {
+      throw new Error(`Missing zivie-sense-1.onnx in ${this._modelsDirs.join(", ")}`);
+    }
+
+    const loadOptional = async (key, threads = 1) => {
+      const asset = assets.get(key);
+      if (!asset) return null;
+      return ort.InferenceSession.create(asset.path, sessOpts(threads));
+    };
+
+    // Use allSettled so a single failure never orphans remaining in-flight native sessions.
+    const settled = await Promise.allSettled([
+      ort.InferenceSession.create(senseAsset.path, sessOpts(4)),
+      loadOptional("episodeModel", 1),
+      loadOptional("lookupModel", 1),
+      loadOptional("tasteStepModel", 1),
+      loadOptional("tasteScorerModel", 1),
+      loadOptional("expandStepModel", 1),
+      loadOptional("expandModel", 1)
+    ]);
+
+    const fulfilledSessions = settled.filter((r) => r.status === "fulfilled" && r.value).map((r) => r.value);
+    const firstRejected = settled.find((r) => r.status === "rejected");
+
+    if (firstRejected) {
+      await Promise.allSettled(fulfilledSessions.map(safeReleaseSession));
+      throw firstRejected.reason;
+    }
+
+    const [sense, episode, lookup, tasteStep, tasteScorer, expandStep, expand] = settled.map((r) => r.value);
+    return {
+      sense,
+      episode,
+      lookup,
+      tasteStep,
+      tasteScorer,
+      expandStep,
+      expand,
+      all: fulfilledSessions
+    };
+  }
+
+  async _ensureCoreSessions({ allowClosing = false } = {}) {
+    if (allowClosing) this._assertNotDisposed();
+    else this._assertOpen();
+    if (this._coreLoaded && this.senseSess) return;
+    if (this._coreLoadPromise) {
+      await this._coreLoadPromise;
+      return;
+    }
+
+    const gen = this._lifecycleGen;
+    const assets = this._committedAssets;
+
+    const loadTask = (async () => {
+      const created = await this._createCoreSessionSet(assets);
+      if (this._disposed || gen !== this._lifecycleGen || this._reconfigurePromise) {
+        await Promise.allSettled(created.all.map(safeReleaseSession));
+        return;
+      }
+      this.senseSess = created.sense;
+      this.episodeSess = created.episode;
+      this.lookupSess = created.lookup;
+      this.tasteStepSess = created.tasteStep;
+      this.tasteScorerSess = created.tasteScorer;
+      this.expandStepSess = created.expandStep;
+      this.expandSess = created.expand;
+      this._coreLoaded = true;
+    })().finally(() => {
+      if (this._coreLoadPromise === loadTask) {
+        this._coreLoadPromise = null;
+      }
+    });
+
+    this._coreLoadPromise = loadTask;
+    await loadTask;
+  }
+
+  async ensureCoreLoaded() {
+    this._assertOpen();
+    await this._withCoreLease(async () => {});
+    return this;
+  }
+
+  async init() {
+    this._assertOpen();
+    await this.ensureCoreLoaded();
+    if (this.config.loading === "eager") {
+      if (this.config.rerank !== "off") await this.ensureRerankerLoaded();
+      if (this.config.verify !== "off") await this.ensureVerifierLoaded();
+    }
+    return this;
+  }
+
+  /**
+   * Update the ordered model search directories on a live runtime (for example,
+   * hot-attaching background-downloaded `rerank` weights alongside bundled `core`
+   * weights without interrupting warm core sessions or active projects).
+   *
+   * Core swaps are staged atomically: candidate tokenizer, feel weights, and (when
+   * core is loaded) candidate ONNX sessions are constructed BEFORE unloading existing
+   * sessions, so corrupt or invalid replacement files leave the live runtime intact.
+   */
+  async setModelsDir(modelsDir) {
+    this._assertOpen();
+    const newDirs = normalizeModelsDirs(modelsDir);
+    if (newDirs.length === 0) {
+      throw new Error("Missing required 'modelsDir' option for setModelsDir().");
+    }
+
+    const run = this._setModelsDirTail.then(async () => {
+      this._assertOpen();
+
+      const nextAssets = resolveAssetMap(newDirs);
+
+      // Validate all required core assets exist in newDirs BEFORE mutating anything.
+      const senseAsset = nextAssets.get("senseModel");
+      if (!senseAsset) {
+        throw new Error(`Missing zivie-sense-1.onnx in ${newDirs.join(", ")}`);
+      }
+      const senseTokAsset = nextAssets.get("senseTokenizer");
+      if (!senseTokAsset) {
+        throw new Error(`Missing tokenizer for zivie-sense-1 in ${newDirs.join(", ")}`);
+      }
+      const feelManifestAsset = nextAssets.get("feelManifest");
+      const feelWeightsAsset = nextAssets.get("feelWeights");
+      if (!feelManifestAsset || !feelWeightsAsset) {
+        throw new Error(`Missing zivie-feel-1 grid assets in ${newDirs.join(", ")}`);
+      }
+
+      const prevAssets = this._committedAssets;
+      const coreChanged = assetKeysDiffer(prevAssets, nextAssets, CORE_MODEL_KEYS);
+      const senseModelChanged = !assetIdentityEquals(prevAssets.get("senseModel"), nextAssets.get("senseModel"));
+      const feelChanged =
+        !assetIdentityEquals(prevAssets.get("feelManifest"), nextAssets.get("feelManifest")) ||
+        !assetIdentityEquals(prevAssets.get("feelWeights"), nextAssets.get("feelWeights"));
+      const rerankChanged = assetKeysDiffer(prevAssets, nextAssets, RERANK_MODEL_KEYS);
+      const verifyChanged = assetKeysDiffer(prevAssets, nextAssets, VERIFY_MODEL_KEYS);
+
+      if (!coreChanged) {
+        const needRerankReset =
+          rerankChanged && Boolean(this.rerankSess || this._rerankLoadPromise || this.rerankTokenizer);
+        const needVerifyReset =
+          verifyChanged && Boolean(this.verifySess || this._verifyLoadPromise || this.verifyTokenizer);
+
+        if (!needRerankReset && !needVerifyReset) {
+          this._assertOpen();
+          this._modelsDirs = newDirs;
+          this._committedAssets = nextAssets;
+          this._fingerprintCache = null;
+          if (rerankChanged) this._specialistErrors.delete("rerank");
+          if (verifyChanged) this._specialistErrors.delete("verify");
+          return {
+            modelsDirs: [...this._modelsDirs],
+            coreReloaded: false,
+            senseModelChanged: false,
+            specialistsChanged: rerankChanged || verifyChanged,
+            specialistsReset: false
+          };
+        }
+
+        const drainRerank = async () => {
+          this._rerankGen++;
+          if (this._rerankLoadPromise) {
+            await this._rerankLoadPromise.catch(() => {});
+          }
+          await this._waitForOpsIdle("rerank");
+          await this._unloadReranker();
+          this.rerankTokenizer?.clearCache?.();
+          this.rerankTokenizer = null;
+          this._rerankTokenizerSig = null;
+          this._specialistErrors.delete("rerank");
+        };
+
+        const drainVerify = async () => {
+          this._verifyGen++;
+          if (this._verifyLoadPromise) {
+            await this._verifyLoadPromise.catch(() => {});
+          }
+          await this._waitForOpsIdle("verify");
+          await this._unloadVerifier();
+          this.verifyTokenizer = null;
+          this._verifyTokenizerSig = null;
+          this._specialistErrors.delete("verify");
+        };
+
+        let releaseRerankGate = null;
+        let releaseVerifyGate = null;
+        if (needRerankReset) {
+          this._rerankReconfigurePromise = new Promise((r) => {
+            releaseRerankGate = r;
+          });
+        }
+        if (needVerifyReset) {
+          this._verifyReconfigurePromise = new Promise((r) => {
+            releaseVerifyGate = r;
+          });
+        }
+
+        try {
+          await Promise.all([
+            needRerankReset ? drainRerank() : Promise.resolve(),
+            needVerifyReset ? drainVerify() : Promise.resolve()
+          ]);
+          this._assertOpen();
+          this._modelsDirs = newDirs;
+          this._committedAssets = nextAssets;
+          this._fingerprintCache = null;
+          if (rerankChanged) this._specialistErrors.delete("rerank");
+          if (verifyChanged) this._specialistErrors.delete("verify");
+        } finally {
+          if (releaseRerankGate) {
+            this._rerankReconfigurePromise = null;
+            releaseRerankGate();
+          }
+          if (releaseVerifyGate) {
+            this._verifyReconfigurePromise = null;
+            releaseVerifyGate();
+          }
+        }
+        return {
+          modelsDirs: [...this._modelsDirs],
+          coreReloaded: false,
+          senseModelChanged: false,
+          specialistsChanged: true,
+          specialistsReset: true
+        };
+      }
+
+      // Core assets changed: stage tokenizer, feel weights, and (when core is loaded)
+      // new ONNX sessions BEFORE disrupting existing live sessions.
+      const nextWordPiece = !assetIdentityEquals(prevAssets.get("senseTokenizer"), nextAssets.get("senseTokenizer"))
+        ? new WordPieceTokenizer(senseTokAsset.path)
+        : this.wordPiece;
+      const nextFeelTemplate = feelChanged
+        ? new FeelGrid(feelManifestAsset.path, feelWeightsAsset.path)
+        : this._feelGridTemplate;
+
+      const stageCoreSessions = this._coreLoaded || Boolean(this._coreLoadPromise);
+      let stagedCore = null;
+      if (stageCoreSessions) {
+        stagedCore = await this._createCoreSessionSet(nextAssets);
+      }
+
+      if (this._closing || this._disposed) {
+        if (stagedCore) {
+          await Promise.allSettled(stagedCore.all.map(safeReleaseSession));
+        }
+        this._assertOpen();
+      }
+
+      const coreTask = (async () => {
+        try {
+          this._lifecycleGen++;
+          if (this._coreLoadPromise) {
+            await this._coreLoadPromise.catch(() => {});
+          }
+          await this._waitForOpsIdle("core");
+          if (this._coreLoadPromise) {
+            await this._coreLoadPromise.catch(() => {});
+          }
+
+          const oldCoreSessions = [
+            this.senseSess,
+            this.episodeSess,
+            this.lookupSess,
+            this.tasteStepSess,
+            this.tasteScorerSess,
+            this.expandStepSess,
+            this.expandSess
+          ].filter(Boolean);
+
+          const hadSpecialists = Boolean(
+            this.rerankSess ||
+            this._rerankLoadPromise ||
+            this.rerankTokenizer ||
+            this.verifySess ||
+            this._verifyLoadPromise ||
+            this.verifyTokenizer
+          );
+          await this.unloadSpecialists();
+
+          if (this._closing || this._disposed) {
+            if (stagedCore) {
+              await Promise.allSettled(stagedCore.all.map(safeReleaseSession));
+              stagedCore = null;
+            }
+            this._assertOpen();
+          }
+
+          this._modelsDirs = newDirs;
+          this._committedAssets = nextAssets;
+          this._fingerprintCache = null;
+          this._specialistErrors.clear();
+          this.wordPiece = nextWordPiece;
+          this._feelGridTemplate = nextFeelTemplate;
+          this.rerankTokenizer?.clearCache?.();
+          this.rerankTokenizer = null;
+          this._rerankTokenizerSig = null;
+          this.verifyTokenizer = null;
+          this._verifyTokenizerSig = null;
+
+          if (stagedCore) {
+            this.senseSess = stagedCore.sense;
+            this.episodeSess = stagedCore.episode;
+            this.lookupSess = stagedCore.lookup;
+            this.tasteStepSess = stagedCore.tasteStep;
+            this.tasteScorerSess = stagedCore.tasteScorer;
+            this.expandStepSess = stagedCore.expandStep;
+            this.expandSess = stagedCore.expand;
+            this._coreLoaded = true;
+            stagedCore = null;
+          } else {
+            this.senseSess = null;
+            this.episodeSess = null;
+            this.lookupSess = null;
+            this.tasteStepSess = null;
+            this.tasteScorerSess = null;
+            this.expandStepSess = null;
+            this.expandSess = null;
+            this._coreLoaded = false;
+          }
+
+          for (const client of this._clients) {
+            client._onCoreModelsSwapped(nextFeelTemplate, feelChanged);
+          }
+
+          if (oldCoreSessions.length > 0) {
+            await Promise.allSettled(oldCoreSessions.map(safeReleaseSession));
+          }
+
+          return {
+            modelsDirs: [...this._modelsDirs],
+            coreReloaded: true,
+            senseModelChanged,
+            specialistsChanged: rerankChanged || verifyChanged,
+            specialistsReset: hadSpecialists
+          };
+        } catch (err) {
+          if (stagedCore) {
+            await Promise.allSettled(stagedCore.all.map(safeReleaseSession));
+          }
+          throw err;
+        }
+      })().finally(() => {
+        if (this._reconfigurePromise === coreTask) {
+          this._reconfigurePromise = null;
+        }
+      });
+
+      this._reconfigurePromise = coreTask;
+      return coreTask;
+    });
+
+    this._setModelsDirTail = run.then(
+      () => {},
+      () => {}
+    );
+    return run;
+  }
+
+  /**
+   * Evict heavy lazy specialists (`zivie-rerank-1`, `zivie-verify-1`) while keeping
+   * the ~39 MiB core models warm. Waits for any active specialist inference and
+   * pending idle-timer releases to finish first.
+   */
+  async unloadSpecialists() {
+    if (this._unloadSpecialistsPromise) {
+      return this._unloadSpecialistsPromise;
+    }
+    const task = (async () => {
+      this._rerankGen++;
+      this._verifyGen++;
+      this._specialistErrors.clear();
+      if (this._rerankLoadPromise) {
+        await this._rerankLoadPromise.catch(() => {});
+      }
+      if (this._verifyLoadPromise) {
+        await this._verifyLoadPromise.catch(() => {});
+      }
+      await Promise.all([this._waitForOpsIdle("rerank"), this._waitForOpsIdle("verify")]);
+      await Promise.all([this._unloadReranker(), this._unloadVerifier()]);
+    })().finally(() => {
+      if (this._unloadSpecialistsPromise === task) {
+        this._unloadSpecialistsPromise = null;
+      }
+    });
+    this._unloadSpecialistsPromise = task;
+    return task;
+  }
+
+  /**
+   * Release all ONNX Runtime sessions (core + specialists) to reclaim native memory
+   * under memory pressure. Waits for active operations across all attached instances
+   * to complete before releasing sessions. Subsequent calls reload transparently
+   * unless `dispose()` / `close()` was called.
+   */
+  async unloadAll() {
+    if (this._unloadCorePromise) {
+      return this._unloadCorePromise;
+    }
+    const task = (async () => {
+      this._lifecycleGen++;
+      if (this._coreLoadPromise) {
+        await this._coreLoadPromise.catch(() => {});
+      }
+      // Wait for active core ops across all clients before unloading specialists or core.
+      await this._waitForOpsIdle("core");
+      if (this._coreLoadPromise) {
+        await this._coreLoadPromise.catch(() => {});
+      }
+
+      const coreSessions = [
+        this.senseSess,
+        this.episodeSess,
+        this.lookupSess,
+        this.tasteStepSess,
+        this.tasteScorerSess,
+        this.expandStepSess,
+        this.expandSess
+      ].filter(Boolean);
+
+      this.senseSess = null;
+      this.episodeSess = null;
+      this.lookupSess = null;
+      this.tasteStepSess = null;
+      this.tasteScorerSess = null;
+      this.expandStepSess = null;
+      this.expandSess = null;
+      this._coreLoaded = false;
+
+      await this.unloadSpecialists();
+
+      if (coreSessions.length > 0) {
+        await Promise.allSettled(coreSessions.map(safeReleaseSession));
+      }
+    })().finally(() => {
+      if (this._unloadCorePromise === task) {
+        this._unloadCorePromise = null;
+      }
+    });
+    this._unloadCorePromise = task;
+    return task;
+  }
+
+  async dispose() {
+    this._closing = true;
+    if (!this._disposePromise) {
+      this._disposePromise = (async () => {
+        // 1. Drain and close all attached clients so already-accepted queued writes
+        //    commit and owned SQLite handles close cleanly while core sessions stay live.
+        const attached = [...this._clients];
+        for (const client of attached) {
+          client._closing = true;
+        }
+        if (attached.length > 0) {
+          await Promise.allSettled(attached.map((client) => client._closeForRuntimeDispose()));
+        }
+
+        // 2. Wait for any in-flight reconfiguration before releasing ONNX sessions.
+        if (this._reconfigurePromise) {
+          await this._reconfigurePromise.catch(() => {});
+        }
+        if (this._rerankReconfigurePromise) {
+          await this._rerankReconfigurePromise.catch(() => {});
+        }
+        if (this._verifyReconfigurePromise) {
+          await this._verifyReconfigurePromise.catch(() => {});
+        }
+
+        await this.unloadAll();
+        this._disposed = true;
+        await this.unloadSpecialists();
+        this.rerankTokenizer?.clearCache?.();
+        this.rerankTokenizer = null;
+        this._rerankTokenizerSig = null;
+        this.verifyTokenizer = null;
+        this._verifyTokenizerSig = null;
+        this._specialistErrors.clear();
+        this._clients.clear();
+      })();
+    }
+    await this._disposePromise;
+  }
+
+  async close() {
+    return this.dispose();
+  }
+
+  async _ensureRerankerLoadedInternal({ allowClosing = false, nestedInCore = false } = {}) {
+    if (allowClosing) this._assertNotDisposed();
+    else this._assertOpen();
+    if (this._rerankReleasePromise) {
+      await this._rerankReleasePromise.catch(() => {});
+      // Force the caller loop to re-check transition gates, directories, and generation.
+      return { status: "aborted" };
+    }
+    if (this.rerankSess && this.rerankTokenizer) return { status: "loaded" };
+    if (this._rerankLoadPromise) {
+      return this._rerankLoadPromise;
+    }
+
+    const modelAsset = this._committedAssets.get("rerankModel");
+    const tokAsset = this._committedAssets.get("rerankTokenizer");
+    if (!modelAsset || !tokAsset) return { status: "missing" };
+
+    const pairSig = assetPairSignature(modelAsset, tokAsset);
+    if (nestedInCore) {
+      const cachedErr = this._specialistErrors.get("rerank");
+      if (cachedErr && cachedErr.sig === pairSig && Date.now() - cachedErr.at < SPECIALIST_ERROR_TTL_MS) {
+        return { status: "failed", error: cachedErr.message };
+      }
+    }
+
+    const tokSig = `${tokAsset.canonicalPath}|${tokAsset.size}|${tokAsset.mtimeMs}|${tokAsset.ino}`;
+    const gen = this._rerankGen;
+    const threads = Math.min(8, Math.max(4, os.cpus().length));
+    const task = (async () => {
+      try {
+        const tokenizer =
+          this.rerankTokenizer && this._rerankTokenizerSig === tokSig
+            ? this.rerankTokenizer
+            : new ByteLevelBPETokenizer(tokAsset.path);
+        const sess = await this.ort.InferenceSession.create(modelAsset.path, {
+          executionProviders: ["cpu"],
+          intraOpNumThreads: threads,
+          interOpNumThreads: 1,
+          graphOptimizationLevel: "all"
+        });
+        if (
+          this._disposed ||
+          (!allowClosing && this._closing) ||
+          gen !== this._rerankGen ||
+          this._reconfigurePromise ||
+          this._rerankReconfigurePromise ||
+          this._unloadSpecialistsPromise
+        ) {
+          await safeReleaseSession(sess);
+          return { status: "aborted" };
+        }
+        this.rerankTokenizer = tokenizer;
+        this._rerankTokenizerSig = tokSig;
+        this.rerankSess = sess;
+        this._specialistErrors.delete("rerank");
+        return { status: "loaded" };
+      } catch (err) {
+        const message = err?.message || String(err);
+        if (gen === this._rerankGen) {
+          this._specialistErrors.set("rerank", { sig: pairSig, message, at: Date.now() });
+        }
+        if (nestedInCore) {
+          return { status: "failed", error: message };
+        }
+        throw err;
+      }
+    })().finally(() => {
+      if (this._rerankLoadPromise === task) {
+        this._rerankLoadPromise = null;
+      }
+    });
+
+    this._rerankLoadPromise = task;
+    return task;
+  }
+
+  async ensureRerankerLoaded() {
+    while (true) {
+      this._assertOpen();
+      if (this._reconfigurePromise) {
+        await this._reconfigurePromise.catch(() => {});
+        continue;
+      }
+      if (this._rerankReconfigurePromise) {
+        await this._rerankReconfigurePromise.catch(() => {});
+        continue;
+      }
+      if (this._unloadSpecialistsPromise) {
+        await this._unloadSpecialistsPromise;
+        continue;
+      }
+      if (this._unloadCorePromise) {
+        await this._unloadCorePromise;
+        continue;
+      }
+      const res = await this._ensureRerankerLoadedInternal({ allowClosing: false, nestedInCore: false });
+      if (res.status === "missing") return false;
+      if (res.status === "aborted") {
+        this._assertOpen();
+        continue;
+      }
+      if (this._activeOps.rerank === 0 && !this._closing && !this._disposed) {
+        this._bumpRerankIdleTimer();
+      }
+      return true;
+    }
+  }
+
+  _bumpRerankIdleTimer() {
+    if (this._rerankTimer) {
+      clearTimeout(this._rerankTimer);
+      this._rerankTimer = null;
+    }
+    if (this._closing || this._disposed || this._activeOps.rerank > 0) return;
+    const ms = Number(this.config.idleUnloadMs ?? 0);
+    if (ms > 0) {
+      this._rerankTimer = setTimeout(() => {
+        if (this._activeOps.rerank === 0) {
+          this._unloadReranker().catch(() => {});
+        }
+      }, ms);
+      this._rerankTimer.unref?.();
+    }
+  }
+
+  async _unloadReranker() {
+    if (this._rerankTimer) {
+      clearTimeout(this._rerankTimer);
+      this._rerankTimer = null;
+    }
+    if (this._activeOps.rerank > 0) return;
+    this.rerankTokenizer?.clearCache?.();
+    const sess = this.rerankSess;
+    this.rerankSess = null;
+    if (sess) {
+      const p = safeReleaseSession(sess).finally(() => {
+        if (this._rerankReleasePromise === p) this._rerankReleasePromise = null;
+      });
+      this._rerankReleasePromise = p;
+      await p;
+    } else if (this._rerankReleasePromise) {
+      await this._rerankReleasePromise.catch(() => {});
+    }
+  }
+
+  async _ensureVerifierLoadedInternal({ allowClosing = false, nestedInCore = false } = {}) {
+    if (allowClosing) this._assertNotDisposed();
+    else this._assertOpen();
+    if (this._verifyReleasePromise) {
+      await this._verifyReleasePromise.catch(() => {});
+      // Force the caller loop to re-check transition gates, directories, and generation.
+      return { status: "aborted" };
+    }
+    if (this.verifySess && this.verifyTokenizer) return { status: "loaded" };
+    if (this._verifyLoadPromise) {
+      return this._verifyLoadPromise;
+    }
+
+    const modelAsset = this._committedAssets.get("verifyModel");
+    const tokAsset = this._committedAssets.get("verifyTokenizer");
+    if (!modelAsset || !tokAsset) return { status: "missing" };
+
+    const pairSig = assetPairSignature(modelAsset, tokAsset);
+    if (nestedInCore) {
+      const cachedErr = this._specialistErrors.get("verify");
+      if (cachedErr && cachedErr.sig === pairSig && Date.now() - cachedErr.at < SPECIALIST_ERROR_TTL_MS) {
+        return { status: "failed", error: cachedErr.message };
+      }
+    }
+
+    const tokSig = `${tokAsset.canonicalPath}|${tokAsset.size}|${tokAsset.mtimeMs}|${tokAsset.ino}`;
+    const gen = this._verifyGen;
+    const threads = Math.min(8, Math.max(4, os.cpus().length));
+    const task = (async () => {
+      try {
+        const tokenizer =
+          this.verifyTokenizer && this._verifyTokenizerSig === tokSig
+            ? this.verifyTokenizer
+            : new UnigramTokenizer(tokAsset.path);
+        const sess = await this.ort.InferenceSession.create(modelAsset.path, {
+          executionProviders: ["cpu"],
+          intraOpNumThreads: threads,
+          interOpNumThreads: 1,
+          graphOptimizationLevel: "all"
+        });
+        if (
+          this._disposed ||
+          (!allowClosing && this._closing) ||
+          gen !== this._verifyGen ||
+          this._reconfigurePromise ||
+          this._verifyReconfigurePromise ||
+          this._unloadSpecialistsPromise
+        ) {
+          await safeReleaseSession(sess);
+          return { status: "aborted" };
+        }
+        this.verifyTokenizer = tokenizer;
+        this._verifyTokenizerSig = tokSig;
+        this.verifySess = sess;
+        this._specialistErrors.delete("verify");
+        return { status: "loaded" };
+      } catch (err) {
+        const message = err?.message || String(err);
+        if (gen === this._verifyGen) {
+          this._specialistErrors.set("verify", { sig: pairSig, message, at: Date.now() });
+        }
+        if (nestedInCore) {
+          return { status: "failed", error: message };
+        }
+        throw err;
+      }
+    })().finally(() => {
+      if (this._verifyLoadPromise === task) {
+        this._verifyLoadPromise = null;
+      }
+    });
+
+    this._verifyLoadPromise = task;
+    return task;
+  }
+
+  async ensureVerifierLoaded() {
+    while (true) {
+      this._assertOpen();
+      if (this._reconfigurePromise) {
+        await this._reconfigurePromise.catch(() => {});
+        continue;
+      }
+      if (this._verifyReconfigurePromise) {
+        await this._verifyReconfigurePromise.catch(() => {});
+        continue;
+      }
+      if (this._unloadSpecialistsPromise) {
+        await this._unloadSpecialistsPromise;
+        continue;
+      }
+      if (this._unloadCorePromise) {
+        await this._unloadCorePromise;
+        continue;
+      }
+      const res = await this._ensureVerifierLoadedInternal({ allowClosing: false, nestedInCore: false });
+      if (res.status === "missing") return false;
+      if (res.status === "aborted") {
+        this._assertOpen();
+        continue;
+      }
+      if (this._activeOps.verify === 0 && !this._closing && !this._disposed) {
+        this._bumpVerifyIdleTimer();
+      }
+      return true;
+    }
+  }
+
+  _bumpVerifyIdleTimer() {
+    if (this._verifyTimer) {
+      clearTimeout(this._verifyTimer);
+      this._verifyTimer = null;
+    }
+    if (this._closing || this._disposed || this._activeOps.verify > 0) return;
+    const ms = Number(this.config.idleUnloadMs ?? 0);
+    if (ms > 0) {
+      this._verifyTimer = setTimeout(() => {
+        if (this._activeOps.verify === 0) {
+          this._unloadVerifier().catch(() => {});
+        }
+      }, ms);
+      this._verifyTimer.unref?.();
+    }
+  }
+
+  async _unloadVerifier() {
+    if (this._verifyTimer) {
+      clearTimeout(this._verifyTimer);
+      this._verifyTimer = null;
+    }
+    if (this._activeOps.verify > 0) return;
+    const sess = this.verifySess;
+    this.verifySess = null;
+    if (sess) {
+      const p = safeReleaseSession(sess).finally(() => {
+        if (this._verifyReleasePromise === p) this._verifyReleasePromise = null;
+      });
+      this._verifyReleasePromise = p;
+      await p;
+    } else if (this._verifyReleasePromise) {
+      await this._verifyReleasePromise.catch(() => {});
+    }
+  }
+}
+
+export async function createSharedRuntime(opts = {}) {
+  const explicitDir = opts.dir ? path.resolve(opts.dir) : null;
+  const repoDir = explicitDir || process.cwd();
+  const modelsDir = resolveModelsDir(opts.modelsDir, repoDir);
+  const runtime = new MemoryRuntime({
+    modelsDir,
+    ort: opts.ort || null,
+    ortPath: opts.ortPath || null,
+    config: opts.config || {}
+  });
+  try {
+    await runtime.init();
+    return runtime;
+  } catch (err) {
+    await runtime.dispose().catch(() => {});
+    throw err;
+  }
+}
+
+/**
+ * Core local memory engine (`zivie-mem-1`) for Bun and Node 24+.
+ * Embeddable directly in-process (standalone or attached to a shared `MemoryRuntime`)
+ * or wrapped by the `zm` CLI and MCP server.
+ */
+export class ZivieMemory {
+  constructor({
+    dbPath = null,
+    store = null,
+    runtime = null,
+    modelsDir,
+    ort = null,
+    ortPath = null,
+    config = {}
+  } = {}) {
+    const mergedConfig = { ...DEFAULT_CONFIG, ...config };
+
+    if (store) {
+      validateStore(store);
+    } else if (!dbPath) {
+      throw new Error("Either 'store' or 'dbPath' must be provided to ZivieMemory.");
+    }
+
+    let resolvedRuntime;
+    let ownsRuntime;
+
+    if (runtime !== null && runtime !== undefined) {
+      if (!(runtime instanceof MemoryRuntime)) {
+        throw new TypeError("'runtime' option must be an instance of MemoryRuntime.");
+      }
+      if (!runtime._shared) {
+        throw new TypeError(
+          "Cannot attach to a privately owned MemoryRuntime; create a shared runtime with createSharedRuntime()."
+        );
+      }
+      if (runtime._closing || runtime._disposed) {
+        throw new Error("Cannot create ZivieMemory with a disposed MemoryRuntime.");
+      }
+      if (modelsDir !== undefined && modelsDir !== null) {
+        throw new TypeError("Do not pass 'modelsDir' alongside 'runtime'; configure modelsDir on MemoryRuntime.");
+      }
+      if (ort !== null && ort !== undefined) {
+        throw new TypeError("Do not pass 'ort' alongside 'runtime'; configure ort on MemoryRuntime.");
+      }
+      if (ortPath !== null && ortPath !== undefined) {
+        throw new TypeError("Do not pass 'ortPath' alongside 'runtime'; configure ortPath on MemoryRuntime.");
+      }
+      resolvedRuntime = runtime;
+      ownsRuntime = false;
+    } else {
+      if (!modelsDir) {
+        throw new Error("Missing required 'modelsDir' option for ZivieMemory.");
+      }
+      // Validate ONNX runtime and model assets BEFORE opening an owned SQLite handle
+      // so invalid configuration never leaks a database file descriptor.
+      resolvedRuntime = new MemoryRuntime({
+        modelsDir,
+        ort,
+        ortPath,
+        config: mergedConfig,
+        [PRIVATE_RUNTIME_FLAG]: true
+      });
+      ownsRuntime = true;
+    }
+
+    this._runtime = resolvedRuntime;
+    this._ownsRuntime = ownsRuntime;
+    this.config = mergedConfig;
+    this.feelGrid = resolvedRuntime.createFeelGrid();
+    this.vibeGrid = this.feelGrid;
+
+    if (store) {
+      this.store = store;
+      this._ownsStore = false;
+      this.dbPath = dbPath ?? store.dbPath ?? null;
+    } else {
+      this.dbPath = dbPath;
+      this.store = new MemoryStore(dbPath);
+      this._ownsStore = true;
+    }
+
+    // Per-instance derived state, concurrency, and lifecycle
+    this._statesLoaded = false;
+    this._statesVersion = 0;
+    this._closing = false;
+    this._disposed = false;
+    this._storeClosed = false;
+    this._rebuildPromise = null;
+    this._closePromise = null;
+    this._storeClosePromise = null;
+    this._mutationTail = Promise.resolve();
+    this._projectActiveOps = 0;
+    this._projectIdleWaiters = [];
+
+    // Scope-aware cached privacy policy for synchronous inspection and ingestion
+    this._privacyByScope = new Map();
+
+    // Pre-imprint FeelGrid baselines keyed per (speaker, target) so multi-scope
+    // impressions share the true neutral pre-imprint baseline.
+    this._feelBaselines = new Map();
+
+    this._resetStates();
+    this.impressionsMap = new Map();
+    this._entityEmbCache = new Map();
+    this._userEmb = null;
+    this.coldStartMs = 0;
+
+    this._runtime._attachClient(this);
+  }
+
+  get runtime() {
+    return this._runtime;
+  }
+
+  get modelsDir() {
+    return this._runtime.modelsDir;
+  }
+
+  get modelsDirs() {
+    return this._runtime.modelsDirs;
+  }
+
+  get ort() {
+    return this._runtime.ort;
+  }
+
+  get wordPiece() {
+    return this._runtime.wordPiece;
+  }
+
+  get senseSess() {
+    return this._runtime.senseSess;
+  }
+
+  get episodeSess() {
+    return this._runtime.episodeSess;
+  }
+
+  get lookupSess() {
+    return this._runtime.lookupSess;
+  }
+
+  get tasteStepSess() {
+    return this._runtime.tasteStepSess;
+  }
+
+  get tasteScorerSess() {
+    return this._runtime.tasteScorerSess;
+  }
+
+  get expandStepSess() {
+    return this._runtime.expandStepSess;
+  }
+
+  get expandSess() {
+    return this._runtime.expandSess;
+  }
+
+  get rerankSess() {
+    return this._runtime.rerankSess;
+  }
+
+  get rerankTokenizer() {
+    return this._runtime.rerankTokenizer;
+  }
+
+  get verifySess() {
+    return this._runtime.verifySess;
+  }
+
+  get verifyTokenizer() {
+    return this._runtime.verifyTokenizer;
+  }
+
+  get statesLoaded() {
+    return this._statesLoaded;
+  }
+
+  getModelFingerprint() {
+    return this._runtime.getModelFingerprint();
+  }
+
+  _assertOpen() {
+    if (this._closing || this._disposed) {
+      throw new Error("ZivieMemory instance has been disposed.");
+    }
+    this._runtime._assertOpen();
+  }
+
+  _assertNotDisposed() {
+    if (this._disposed) {
+      throw new Error("ZivieMemory instance has been disposed.");
+    }
+    this._runtime._assertNotDisposed();
+  }
+
+  _onCoreModelsSwapped(newFeelTemplate, feelChanged) {
+    if (feelChanged) {
+      this.feelGrid.replaceWeightsFrom(newFeelTemplate);
+    } else {
+      this.feelGrid.reset();
+    }
+    this.impressionsMap.clear();
+    this._feelBaselines.clear();
+    this._privacyByScope.clear();
+    this._resetStates();
+    this._entityEmbCache.clear();
+    this._userEmb = null;
+    this._statesVersion++;
+    this._statesLoaded = false;
+  }
+
+  _enqueueMutation(fn) {
+    this._assertOpen();
+    const run = this._mutationTail.then(() => {
+      // Already-accepted mutations drain during close() / runtime.dispose() before _disposed flips true.
+      this._assertNotDisposed();
+      return fn();
+    });
+    this._mutationTail = run.then(
+      () => {},
+      () => {}
+    );
+    return run;
+  }
+
+  _releaseProjectOp() {
+    if (this._projectActiveOps > 0) this._projectActiveOps--;
+    if (this._projectActiveOps === 0 && this._projectIdleWaiters.length > 0) {
+      const waiters = this._projectIdleWaiters.splice(0);
+      for (const resolve of waiters) resolve();
+    }
+  }
+
+  _waitForProjectOpsIdle() {
+    if (this._projectActiveOps === 0) return Promise.resolve();
+    return new Promise((resolve) => {
+      this._projectIdleWaiters.push(resolve);
+    });
+  }
+
+  async _withCoreLease(fn, { ensureStates = true, allowClosing = false } = {}) {
+    if (allowClosing) this._assertNotDisposed();
+    else this._assertOpen();
+    this._projectActiveOps++;
+    try {
+      return await this._runtime._withCoreLease(
+        async () => {
+          if (ensureStates && !this._statesLoaded) {
+            await this._ensureStatesLoadedInternal();
+          }
+          return await fn();
+        },
+        { allowClosing }
+      );
+    } finally {
+      this._releaseProjectOp();
+    }
+  }
+
+  async _withSpecialistLease(kind, fn, { allowClosing = false, nestedInCore = false } = {}) {
+    if (nestedInCore) {
+      if (this._disposed) {
+        throw new Error("ZivieMemory instance has been disposed.");
+      }
+    } else if (allowClosing) {
+      this._assertNotDisposed();
+    } else {
+      this._assertOpen();
+    }
+    this._projectActiveOps++;
+    try {
+      return await this._runtime._withSpecialistLease(kind, fn, {
+        allowClosing: allowClosing && !nestedInCore,
+        nestedInCore
+      });
+    } finally {
+      this._releaseProjectOp();
     }
   }
 
@@ -829,91 +2100,7 @@ export class ZivieMemory {
   }
 
   getLoadedModels() {
-    return {
-      core: this._coreLoaded && Boolean(this.senseSess),
-      sense: Boolean(this.senseSess),
-      episode: Boolean(this.episodeSess),
-      lookup: Boolean(this.lookupSess),
-      tasteStep: Boolean(this.tasteStepSess),
-      tasteScorer: Boolean(this.tasteScorerSess),
-      expandStep: Boolean(this.expandStepSess),
-      expand: Boolean(this.expandSess),
-      rerank: Boolean(this.rerankSess),
-      verify: Boolean(this.verifySess)
-    };
-  }
-
-  async _ensureCoreSessions({ allowClosing = false } = {}) {
-    if (allowClosing) this._assertNotDisposed();
-    else this._assertOpen();
-    if (this._coreLoaded && this.senseSess) return;
-    if (this._coreLoadPromise) {
-      await this._coreLoadPromise;
-      return;
-    }
-
-    const gen = this._lifecycleGen;
-    const ort = this.ort;
-    const sessOpts = (threads = 1) => ({
-      executionProviders: ["cpu"],
-      intraOpNumThreads: threads,
-      interOpNumThreads: 1,
-      graphOptimizationLevel: "all"
-    });
-
-    const loadOptional = async (key, threads = 1) => {
-      const p = resolveModelFile(this.modelsDir, key);
-      if (!p) return null;
-      return ort.InferenceSession.create(p, sessOpts(threads));
-    };
-
-    const loadTask = (async () => {
-      const sensePath = resolveModelFile(this.modelsDir, "senseModel");
-      if (!sensePath) {
-        throw new Error(`Missing zivie-sense-1.onnx in ${this.modelsDir}`);
-      }
-
-      // Use allSettled so a single failure never orphans remaining in-flight native sessions.
-      const settled = await Promise.allSettled([
-        ort.InferenceSession.create(sensePath, sessOpts(4)),
-        loadOptional("episodeModel", 1),
-        loadOptional("lookupModel", 1),
-        loadOptional("tasteStepModel", 1),
-        loadOptional("tasteScorerModel", 1),
-        loadOptional("expandStepModel", 1),
-        loadOptional("expandModel", 1)
-      ]);
-
-      const fulfilledSessions = settled.filter((r) => r.status === "fulfilled" && r.value).map((r) => r.value);
-      const firstRejected = settled.find((r) => r.status === "rejected");
-
-      if (firstRejected) {
-        await Promise.allSettled(fulfilledSessions.map(safeReleaseSession));
-        throw firstRejected.reason;
-      }
-
-      if (this._disposed || gen !== this._lifecycleGen) {
-        await Promise.allSettled(fulfilledSessions.map(safeReleaseSession));
-        return;
-      }
-
-      const [sense, episode, lookup, tasteStep, tasteScorer, expandStep, expand] = settled.map((r) => r.value);
-      this.senseSess = sense;
-      this.episodeSess = episode;
-      this.lookupSess = lookup;
-      this.tasteStepSess = tasteStep;
-      this.tasteScorerSess = tasteScorer;
-      this.expandStepSess = expandStep;
-      this.expandSess = expand;
-      this._coreLoaded = true;
-    })().finally(() => {
-      if (this._coreLoadPromise === loadTask) {
-        this._coreLoadPromise = null;
-      }
-    });
-
-    this._coreLoadPromise = loadTask;
-    await loadTask;
+    return this.runtime.getLoadedModels();
   }
 
   /**
@@ -1000,7 +2187,7 @@ export class ZivieMemory {
 
   async init() {
     this._assertOpen();
-    const alreadyReady = this._coreLoaded && this._statesLoaded;
+    const alreadyReady = this.runtime._coreLoaded && this._statesLoaded;
     const t0 = performance.now();
     await this.ensureCoreLoaded();
 
@@ -1021,26 +2208,8 @@ export class ZivieMemory {
    * pending idle-timer releases to finish first.
    */
   async unloadSpecialists() {
-    if (this._unloadSpecialistsPromise) {
-      return this._unloadSpecialistsPromise;
-    }
-    const task = (async () => {
-      this._specialistGen++;
-      if (this._rerankLoadPromise) {
-        await this._rerankLoadPromise.catch(() => {});
-      }
-      if (this._verifyLoadPromise) {
-        await this._verifyLoadPromise.catch(() => {});
-      }
-      await Promise.all([this._waitForOpsIdle("rerank"), this._waitForOpsIdle("verify")]);
-      await Promise.all([this._unloadReranker(), this._unloadVerifier()]);
-    })().finally(() => {
-      if (this._unloadSpecialistsPromise === task) {
-        this._unloadSpecialistsPromise = null;
-      }
-    });
-    this._unloadSpecialistsPromise = task;
-    return task;
+    this._assertOpen();
+    return this.runtime.unloadSpecialists();
   }
 
   /**
@@ -1050,74 +2219,38 @@ export class ZivieMemory {
    * core sessions transparently unless `close()` / `dispose()` was called.
    */
   async unloadAll() {
-    if (this._unloadCorePromise) {
-      return this._unloadCorePromise;
-    }
-    const task = (async () => {
-      this._lifecycleGen++;
-      if (this._coreLoadPromise) {
-        await this._coreLoadPromise.catch(() => {});
-      }
-      // Wait for active core ops (including any recall that may still invoke a specialist)
-      // before unloading specialists or detaching core sessions.
-      await this._waitForOpsIdle("core");
-      if (this._coreLoadPromise) {
-        await this._coreLoadPromise.catch(() => {});
-      }
+    this._assertOpen();
+    return this.runtime.unloadAll();
+  }
 
-      const coreSessions = [
-        this.senseSess,
-        this.episodeSess,
-        this.lookupSess,
-        this.tasteStepSess,
-        this.tasteScorerSess,
-        this.expandStepSess,
-        this.expandSess
-      ].filter(Boolean);
-
-      this.senseSess = null;
-      this.episodeSess = null;
-      this.lookupSess = null;
-      this.tasteStepSess = null;
-      this.tasteScorerSess = null;
-      this.expandStepSess = null;
-      this.expandSess = null;
-      this._coreLoaded = false;
-
-      await this.unloadSpecialists();
-
-      if (coreSessions.length > 0) {
-        await Promise.allSettled(coreSessions.map(safeReleaseSession));
-      }
-    })().finally(() => {
-      if (this._unloadCorePromise === task) {
-        this._unloadCorePromise = null;
-      }
-    });
-    this._unloadCorePromise = task;
-    return task;
+  async _closeForRuntimeDispose() {
+    return this.close({ closeStore: this._ownsStore, _fromRuntimeDispose: true });
   }
 
   /**
-   * Drain accepted mutations and active operations, release all ONNX sessions and JS
-   * caches, and optionally close the backing store. Host-provided `store` instances
-   * are left open by default unless `{ closeStore: true }` is passed.
+   * Drain accepted mutations and active operations on this instance, release JS
+   * caches, and (when owning a private runtime) release ONNX sessions. Shared
+   * `MemoryRuntime` instances passed via `{ runtime }` are left active for other
+   * attached instances. Host-provided `store` instances are left open by default
+   * unless `{ closeStore: true }` is passed.
    */
-  async close({ closeStore = this._ownsStore } = {}) {
+  async close({ closeStore = this._ownsStore, _fromRuntimeDispose = false } = {}) {
     this._closing = true;
     try {
       if (!this._closePromise) {
         const task = (async () => {
-          // 1. Drain already-accepted queued mutations while core sessions remain usable
+          // 1. Drain already-accepted queued mutations while sessions remain usable
           await this._mutationTail;
-          // 2. Drain active core ops & unload core + specialists
-          await this.unloadAll();
-          // 3. Flip hard-disposed and drain any specialist that slipped in during unloadAll()
+          // 2. Drain any in-flight reads/encodes/specialists started on this instance
+          await this._waitForProjectOpsIdle();
+          // 3. Mark instance disposed and detach from runtime
           this._disposed = true;
-          await this.unloadSpecialists();
-          // 4. Release retained JS-side tokenizers and caches on full disposal
-          this.rerankTokenizer = null;
-          this.verifyTokenizer = null;
+          this._runtime._detachClient(this);
+          // 4. Only dispose runtime if owned privately by this instance
+          if (this._ownsRuntime && !_fromRuntimeDispose) {
+            await this._runtime.dispose();
+          }
+          // 5. Release per-instance JS caches
           this._entityEmbCache.clear();
           this.impressionsMap.clear();
           this._feelBaselines.clear();
@@ -1154,214 +2287,14 @@ export class ZivieMemory {
     return this.close(opts);
   }
 
-  async _ensureRerankerLoadedInternal({ allowClosing = false } = {}) {
-    if (allowClosing) this._assertNotDisposed();
-    else this._assertOpen();
-    if (this._rerankReleasePromise) {
-      await this._rerankReleasePromise.catch(() => {});
-      if (allowClosing) this._assertNotDisposed();
-      else this._assertOpen();
-    }
-    if (this.rerankSess) return "loaded";
-    if (this._rerankLoadPromise) {
-      return this._rerankLoadPromise;
-    }
-
-    const modelPath = resolveModelFile(this.modelsDir, "rerankModel");
-    const tokPath = resolveModelFile(this.modelsDir, "rerankTokenizer");
-    if (!modelPath || !tokPath) return "missing";
-    if (!this.rerankTokenizer) {
-      this.rerankTokenizer = new ByteLevelBPETokenizer(tokPath);
-    }
-
-    const gen = this._specialistGen;
-    const threads = Math.min(8, Math.max(4, os.cpus().length));
-    const task = (async () => {
-      const sess = await this.ort.InferenceSession.create(modelPath, {
-        executionProviders: ["cpu"],
-        intraOpNumThreads: threads,
-        interOpNumThreads: 1,
-        graphOptimizationLevel: "all"
-      });
-      if (this._disposed || (!allowClosing && this._closing) || gen !== this._specialistGen) {
-        await safeReleaseSession(sess);
-        return "aborted";
-      }
-      this.rerankSess = sess;
-      return "loaded";
-    })().finally(() => {
-      if (this._rerankLoadPromise === task) {
-        this._rerankLoadPromise = null;
-      }
-    });
-
-    this._rerankLoadPromise = task;
-    return task;
-  }
-
   async ensureRerankerLoaded() {
-    while (true) {
-      this._assertOpen();
-      if (this._unloadSpecialistsPromise) {
-        await this._unloadSpecialistsPromise;
-        continue;
-      }
-      if (this._unloadCorePromise) {
-        await this._unloadCorePromise;
-        continue;
-      }
-      const status = await this._ensureRerankerLoadedInternal({ allowClosing: false });
-      if (status === "missing") return false;
-      if (status === "aborted") {
-        this._assertOpen();
-        continue;
-      }
-      if (this._activeOps.rerank === 0 && !this._closing && !this._disposed) {
-        this._bumpRerankIdleTimer();
-      }
-      return true;
-    }
-  }
-
-  _bumpRerankIdleTimer() {
-    if (this._rerankTimer) {
-      clearTimeout(this._rerankTimer);
-      this._rerankTimer = null;
-    }
-    if (this._closing || this._disposed || this._activeOps.rerank > 0) return;
-    const ms = Number(this.config.idleUnloadMs ?? 0);
-    if (ms > 0) {
-      this._rerankTimer = setTimeout(() => {
-        if (this._activeOps.rerank === 0) {
-          this._unloadReranker().catch(() => {});
-        }
-      }, ms);
-      this._rerankTimer.unref?.();
-    }
-  }
-
-  async _unloadReranker() {
-    if (this._rerankTimer) {
-      clearTimeout(this._rerankTimer);
-      this._rerankTimer = null;
-    }
-    if (this._activeOps.rerank > 0) return;
-    const sess = this.rerankSess;
-    this.rerankSess = null;
-    if (sess) {
-      const p = safeReleaseSession(sess).finally(() => {
-        if (this._rerankReleasePromise === p) this._rerankReleasePromise = null;
-      });
-      this._rerankReleasePromise = p;
-      await p;
-    } else if (this._rerankReleasePromise) {
-      await this._rerankReleasePromise.catch(() => {});
-    }
-  }
-
-  async _ensureVerifierLoadedInternal({ allowClosing = false } = {}) {
-    if (allowClosing) this._assertNotDisposed();
-    else this._assertOpen();
-    if (this._verifyReleasePromise) {
-      await this._verifyReleasePromise.catch(() => {});
-      if (allowClosing) this._assertNotDisposed();
-      else this._assertOpen();
-    }
-    if (this.verifySess) return "loaded";
-    if (this._verifyLoadPromise) {
-      return this._verifyLoadPromise;
-    }
-
-    const modelPath = resolveModelFile(this.modelsDir, "verifyModel");
-    const tokPath = resolveModelFile(this.modelsDir, "verifyTokenizer");
-    if (!modelPath || !tokPath) return "missing";
-    if (!this.verifyTokenizer) {
-      this.verifyTokenizer = new UnigramTokenizer(tokPath);
-    }
-
-    const gen = this._specialistGen;
-    const threads = Math.min(8, Math.max(4, os.cpus().length));
-    const task = (async () => {
-      const sess = await this.ort.InferenceSession.create(modelPath, {
-        executionProviders: ["cpu"],
-        intraOpNumThreads: threads,
-        interOpNumThreads: 1,
-        graphOptimizationLevel: "all"
-      });
-      if (this._disposed || (!allowClosing && this._closing) || gen !== this._specialistGen) {
-        await safeReleaseSession(sess);
-        return "aborted";
-      }
-      this.verifySess = sess;
-      return "loaded";
-    })().finally(() => {
-      if (this._verifyLoadPromise === task) {
-        this._verifyLoadPromise = null;
-      }
-    });
-
-    this._verifyLoadPromise = task;
-    return task;
+    this._assertOpen();
+    return this.runtime.ensureRerankerLoaded();
   }
 
   async ensureVerifierLoaded() {
-    while (true) {
-      this._assertOpen();
-      if (this._unloadSpecialistsPromise) {
-        await this._unloadSpecialistsPromise;
-        continue;
-      }
-      if (this._unloadCorePromise) {
-        await this._unloadCorePromise;
-        continue;
-      }
-      const status = await this._ensureVerifierLoadedInternal({ allowClosing: false });
-      if (status === "missing") return false;
-      if (status === "aborted") {
-        this._assertOpen();
-        continue;
-      }
-      if (this._activeOps.verify === 0 && !this._closing && !this._disposed) {
-        this._bumpVerifyIdleTimer();
-      }
-      return true;
-    }
-  }
-
-  _bumpVerifyIdleTimer() {
-    if (this._verifyTimer) {
-      clearTimeout(this._verifyTimer);
-      this._verifyTimer = null;
-    }
-    if (this._closing || this._disposed || this._activeOps.verify > 0) return;
-    const ms = Number(this.config.idleUnloadMs ?? 0);
-    if (ms > 0) {
-      this._verifyTimer = setTimeout(() => {
-        if (this._activeOps.verify === 0) {
-          this._unloadVerifier().catch(() => {});
-        }
-      }, ms);
-      this._verifyTimer.unref?.();
-    }
-  }
-
-  async _unloadVerifier() {
-    if (this._verifyTimer) {
-      clearTimeout(this._verifyTimer);
-      this._verifyTimer = null;
-    }
-    if (this._activeOps.verify > 0) return;
-    const sess = this.verifySess;
-    this.verifySess = null;
-    if (sess) {
-      const p = safeReleaseSession(sess).finally(() => {
-        if (this._verifyReleasePromise === p) this._verifyReleasePromise = null;
-      });
-      this._verifyReleasePromise = p;
-      await p;
-    } else if (this._verifyReleasePromise) {
-      await this._verifyReleasePromise.catch(() => {});
-    }
+    this._assertOpen();
+    return this.runtime.ensureVerifierLoaded();
   }
 
   async _encodeInternal(texts, maxLen = 160) {
@@ -2286,12 +3219,12 @@ export class ZivieMemory {
     );
   }
 
-  async _rerankInternal(query, docs, { allowClosing = false } = {}) {
+  async _rerankInternal(query, docs, { allowClosing = false, nestedInCore = false } = {}) {
     if (!docs.length) return { executed: false, scores: [] };
     const leased = await this._withSpecialistLease(
       "rerank",
-      async (sess) => {
-        if (!this.rerankTokenizer) return null;
+      async (sess, tokenizer) => {
+        if (!tokenizer) return null;
         const ort = this.ort;
         const order = docs.map((_, i) => i).sort((a, b) => docs[a].length - docs[b].length);
         const scores = new Array(docs.length).fill(-10.0);
@@ -2299,7 +3232,7 @@ export class ZivieMemory {
         for (let start = 0; start < order.length; start += bs) {
           const idxs = order.slice(start, start + bs);
           const slice = idxs.map((i) => docs[i]);
-          const batch = this.rerankTokenizer.encodePairBatch(query, slice, 512);
+          const batch = tokenizer.encodePairBatch(query, slice, 512);
           const outs = await sess.run({
             input_ids: new ort.Tensor("int64", batch.inputIds, [batch.batchSize, batch.seqLen]),
             attention_mask: new ort.Tensor("int64", batch.attentionMask, [batch.batchSize, batch.seqLen])
@@ -2311,10 +3244,10 @@ export class ZivieMemory {
         }
         return scores;
       },
-      { allowClosing }
+      { allowClosing, nestedInCore }
     );
     if (!leased.loaded || !Array.isArray(leased.value)) {
-      return { executed: false, scores: docs.map(() => 0) };
+      return { executed: false, scores: docs.map(() => 0), ...(leased.error ? { error: leased.error } : {}) };
     }
     return { executed: true, scores: leased.value };
   }
@@ -2322,25 +3255,25 @@ export class ZivieMemory {
   async rerank(query, docs) {
     this._assertOpen();
     if (!docs.length) return [];
-    const { scores } = await this._rerankInternal(query, docs, { allowClosing: false });
+    const { scores } = await this._rerankInternal(query, docs, { allowClosing: false, nestedInCore: false });
     return scores;
   }
 
-  async _verifyInternal(query, passages, { threshold = 0.5, allowClosing = false } = {}) {
+  async _verifyInternal(query, passages, { threshold = 0.5, allowClosing = false, nestedInCore = false } = {}) {
     if (!passages.length) {
       return { available: false, sufficient: false, maxEntailProb: 0, passages: [] };
     }
     const leased = await this._withSpecialistLease(
       "verify",
-      async (sess) => {
-        if (!this.verifyTokenizer) return null;
+      async (sess, tokenizer) => {
+        if (!tokenizer) return null;
         const ort = this.ort;
         const clipped = passages.map((p) => String(p || "").slice(0, 1400));
         const perItem = new Array(clipped.length);
         const bs = 4;
         for (let start = 0; start < clipped.length; start += bs) {
           const slice = clipped.slice(start, start + bs);
-          const batch = this.verifyTokenizer.encodePairBatch(slice, String(query || ""), 512);
+          const batch = tokenizer.encodePairBatch(slice, String(query || ""), 512);
           const outs = await sess.run({
             input_ids: new ort.Tensor("int64", batch.inputIds, [batch.batchSize, batch.seqLen]),
             attention_mask: new ort.Tensor("int64", batch.attentionMask, [batch.batchSize, batch.seqLen])
@@ -2368,7 +3301,7 @@ export class ZivieMemory {
           passages: perItem
         };
       },
-      { allowClosing }
+      { allowClosing, nestedInCore }
     );
 
     if (!leased.loaded || !leased.value) {
@@ -2376,7 +3309,8 @@ export class ZivieMemory {
         available: false,
         sufficient: null,
         maxEntailProb: null,
-        passages: passages.map((text, index) => ({ index, entailProb: null, logOdds: null, text }))
+        passages: passages.map((text, index) => ({ index, entailProb: null, logOdds: null, text })),
+        ...(leased.error ? { error: leased.error } : {})
       };
     }
     return leased.value;
@@ -3050,6 +3984,7 @@ export class ZivieMemory {
       let rerankExecuted = false;
       let reranked = false;
       let rerankShortlistCount = 0;
+      let rerankError = null;
       let ranked = scored;
       const tRerank0 = performance.now();
       if (shouldRerank) {
@@ -3062,9 +3997,10 @@ export class ZivieMemory {
         const rr = await this._rerankInternal(
           question,
           shortlist.map((m) => `[${m.kind} | ${m.entity}] ${m.fact}`),
-          { allowClosing: true }
+          { allowClosing: true, nestedInCore: true }
         );
         rerankExecuted = rr.executed;
+        if (rr.error) rerankError = rr.error;
         if (rr.executed && rr.scores.length === shortlist.length) {
           reranked = true;
           const rerankedHead = shortlist
@@ -3075,7 +4011,13 @@ export class ZivieMemory {
         }
       }
       const rerankMs = roundMs(performance.now() - tRerank0);
-      if (shouldRerank) emitStage("rerank", "end", { ms: rerankMs, applied: reranked });
+      if (shouldRerank) {
+        emitStage("rerank", "end", {
+          ms: rerankMs,
+          applied: reranked,
+          ...(rerankError ? { error: rerankError } : {})
+        });
+      }
 
       const memories = ranked.slice(0, finalLimit).map((m) => ({
         id: m.id,
@@ -3100,14 +4042,16 @@ export class ZivieMemory {
         (verifyMode === "always" || (verifyMode === "auto" && (topDirectCos < 0.62 || missingDetailProb >= 0.25)));
       let verified = false;
       let verification = null;
+      let verifyError = null;
       const tVerify0 = performance.now();
       if (shouldVerify) {
         emitStage("verify", "start");
         const vRes = await this._verifyInternal(
           question,
           memories.slice(0, 5).map((m) => `[${m.entity}] ${m.fact}`),
-          { allowClosing: true }
+          { allowClosing: true, nestedInCore: true }
         );
+        if (vRes.error) verifyError = vRes.error;
         if (vRes.available) {
           verified = true;
           verification = {
@@ -3117,7 +4061,13 @@ export class ZivieMemory {
         }
       }
       const verifyMs = roundMs(performance.now() - tVerify0);
-      if (shouldVerify) emitStage("verify", "end", { ms: verifyMs, ran: verified });
+      if (shouldVerify) {
+        emitStage("verify", "end", {
+          ms: verifyMs,
+          ran: verified,
+          ...(verifyError ? { error: verifyError } : {})
+        });
+      }
 
       // Match tracked topic impressions from 36 KiB feel grid
       const tFeel0 = performance.now();
@@ -3257,14 +4207,16 @@ export class ZivieMemory {
               applied: reranked,
               mode: rerankMode,
               ms: rerankMs,
-              shortlist: rerankShortlistCount
+              shortlist: rerankShortlistCount,
+              ...(rerankError ? { error: rerankError } : {})
             },
             verify: {
               ran: verified,
               mode: verifyMode,
               ms: verifyMs,
               sufficient: verification?.sufficient ?? null,
-              maxEntailProb: verification?.maxEntailProb ?? null
+              maxEntailProb: verification?.maxEntailProb ?? null,
+              ...(verifyError ? { error: verifyError } : {})
             },
             feel: {
               ran: true,
@@ -3299,10 +4251,12 @@ export async function createZivieMemory(opts = {}) {
   }
 
   const dbPath = hasCustomStore ? (opts.dbPath ?? null) : opts.dbPath || path.join(zmDir, "memory.db");
-  const modelsDir = resolveModelsDir(opts.modelsDir, repoDir);
+  const hasRuntime = opts.runtime !== undefined && opts.runtime !== null;
+  const modelsDir = hasRuntime ? opts.modelsDir : resolveModelsDir(opts.modelsDir, repoDir);
   const mem = new ZivieMemory({
     store: opts.store || null,
     dbPath,
+    runtime: opts.runtime || null,
     modelsDir,
     ort: opts.ort || null,
     ortPath: opts.ortPath || null,

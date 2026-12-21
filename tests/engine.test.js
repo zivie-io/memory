@@ -6,14 +6,20 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { Database } from "bun:sqlite";
 import {
+  MemoryRuntime,
+  createSharedRuntime,
   ZivieMemory,
   createZivieMemory,
   MemoryStore,
   STORE_REQUIRED_METHODS,
   validateStore,
+  normalizeModelsDirs,
+  resolveModelFile,
   resolveModelsDir,
+  sha256FileAsync,
   UnigramTokenizer,
   verifyModels,
+  verifyModelsAsync,
   pullModels
 } from "../src/index.js";
 import { formatRecallText } from "../src/cli.js";
@@ -1762,4 +1768,673 @@ describe("@zivie/mem end-to-end", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   }, 60_000);
+
+  test("Shared MemoryRuntime: multi-dir modelsDir, isolated multi-project instances, hot-attach rerank, and lifecycle", async () => {
+    const coreDir = makeTempDir("zm-core-tier-");
+    const rerankDir = makeTempDir("zm-rerank-tier-");
+    const emptyDir = makeTempDir("zm-empty-tier-");
+    const dirA = makeTempDir("zm-proj-a-");
+    const dirB = makeTempDir("zm-proj-b-");
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(MODELS_DIR, "manifest.json"), "utf8"));
+      for (const entry of manifest.files) {
+        const src = path.join(MODELS_DIR, entry.file);
+        if (!fs.existsSync(src)) continue;
+        if (entry.tier === "core") {
+          fs.symlinkSync(src, path.join(coreDir, entry.file));
+        } else if (entry.tier === "rerank") {
+          fs.symlinkSync(src, path.join(rerankDir, entry.file));
+        }
+      }
+
+      // 1. Multi-dir model helpers & fail-fast validation
+      expect(normalizeModelsDirs([coreDir, rerankDir, coreDir])).toEqual([
+        path.resolve(coreDir),
+        path.resolve(rerankDir)
+      ]);
+      expect(resolveModelsDir([coreDir, rerankDir])).toEqual([path.resolve(coreDir), path.resolve(rerankDir)]);
+      expect(() => resolveModelsDir([])).toThrow(/empty/i);
+      expect(() => resolveModelsDir([emptyDir])).toThrow(/does not contain/i);
+      expect(() => new MemoryRuntime({ modelsDir: emptyDir })).toThrow(/zivie-sense-1\.onnx/i);
+      expect(resolveModelFile([coreDir], "rerankModel")).toBeNull();
+      expect(resolveModelFile([coreDir, rerankDir], "rerankModel")).toBe(
+        path.join(path.resolve(rerankDir), "zivie-rerank-1.onnx")
+      );
+
+      const multiCheck = verifyModels([coreDir, rerankDir]);
+      expect(multiCheck.ok).toBe(true);
+      expect(multiCheck.tiers.core).toBe(true);
+      expect(multiCheck.tiers.rerank).toBe(true);
+      expect(multiCheck.modelsDirs).toEqual([path.resolve(coreDir), path.resolve(rerankDir)]);
+      const rrEntry = multiCheck.files.find((f) => f.file === "zivie-rerank-1.onnx");
+      expect(rrEntry?.status).toBe("ok");
+      expect(rrEntry?.resolvedPath).toBe(path.join(path.resolve(rerankDir), "zivie-rerank-1.onnx"));
+
+      // Tier-specific verification (Sol H6, Opus H5): rerank-only dir passes for tiers:["rerank"],
+      // while core-only dir fails for tiers:["core", "rerank"].
+      const rerankOnlyCheck = verifyModels(rerankDir, { tiers: ["rerank"] });
+      expect(rerankOnlyCheck.ok).toBe(true);
+      expect(rerankOnlyCheck.tiers.core).toBe(false);
+      expect(rerankOnlyCheck.tiers.rerank).toBe(true);
+      const coreMissingRerank = await verifyModelsAsync([coreDir], { tiers: ["core", "rerank"] });
+      expect(coreMissingRerank.ok).toBe(false);
+      expect(coreMissingRerank.tiers.core).toBe(true);
+      expect(coreMissingRerank.tiers.rerank).toBe(false);
+      expect(await sha256FileAsync(path.join(rerankDir, "zivie-rerank-1.tokenizer.json"))).toBe(
+        manifest.files.find((f) => f.file === "zivie-rerank-1.tokenizer.json").sha256
+      );
+
+      // 2. Single shared runtime started with core-only directory
+      const runtime = await createSharedRuntime({ modelsDir: [coreDir], config: { idleUnloadMs: 0 } });
+      expect(runtime.modelsDirs).toEqual([path.resolve(coreDir)]);
+      expect(runtime.getLoadedModels().core).toBe(true);
+      expect(runtime.getLoadedModels().rerank).toBe(false);
+      expect(runtime.clientCount).toBe(0);
+
+      // Conflicting options alongside runtime throw TypeError
+      await expect(createZivieMemory({ runtime, modelsDir: coreDir, dir: dirA })).rejects.toThrow(TypeError);
+      await expect(createZivieMemory({ runtime, ortPath: "/tmp/nope.cjs", dir: dirA })).rejects.toThrow(TypeError);
+
+      // 3. Attach two independent projects concurrently to the same runtime
+      const [projA, projB] = await Promise.all([
+        createZivieMemory({ runtime, dir: dirA, config: { rerank: "auto" } }),
+        createZivieMemory({ runtime, dir: dirB, config: { rerank: "auto" } })
+      ]);
+      expect(runtime.clientCount).toBe(2);
+      expect(projA.senseSess).toBe(projB.senseSess);
+      expect(projA.feelGrid).not.toBe(projB.feelGrid);
+      expect(projA.feelGrid.rS).toBe(projB.feelGrid.rS);
+
+      await Promise.all([
+        projA.save({
+          memories: [
+            { kind: "decision", entity: "alpha-db", fact: "Project Alpha uses SQLite WAL for local state." },
+            { kind: "fact", entity: "alpha-ui", fact: "Project Alpha uses Svelte 5 runes for reactivity." }
+          ],
+          feels: [{ speaker: "Val", target: "AlphaBuild", valence: 0.85, cue: "Super fast build" }]
+        }),
+        projB.save({
+          memories: [
+            { kind: "decision", entity: "beta-db", fact: "Project Beta uses PlanetScale Postgres in the cloud." },
+            { kind: "fact", entity: "beta-api", fact: "Project Beta serves JSON over HTTP/2." }
+          ],
+          feels: [{ speaker: "Val", target: "BetaDeploy", valence: -0.82, cue: "Timeout during rollout" }]
+        })
+      ]);
+
+      // Zero cross-project bleed
+      const recA = await projA.recall("Which database does the project use?", { rerank: "always" });
+      const recB = await projB.recall("Which database does the project use?", { rerank: "always" });
+      expect(recA.memories[0].fact).toContain("SQLite WAL");
+      expect(recA.memories.some((m) => m.fact.includes("PlanetScale"))).toBe(false);
+      expect(recA.reranked).toBe(false); // rerankDir not mounted yet
+      expect(recB.memories[0].fact).toContain("PlanetScale");
+      expect(recB.memories.some((m) => m.fact.includes("SQLite WAL"))).toBe(false);
+      expect(projA.getFeels().map((f) => f.target)).toEqual(["AlphaBuild"]);
+      expect(projB.getFeels().map((f) => f.target)).toEqual(["BetaDeploy"]);
+
+      // 4. Hot-attach rerankDir via runtime.setModelsDir() without disturbing warm core sessions
+      const warmSenseBefore = projA.senseSess;
+      const swapRes = await runtime.setModelsDir([coreDir, rerankDir]);
+      expect(swapRes.coreReloaded).toBe(false);
+      expect(swapRes.specialistsChanged).toBe(true);
+      expect(swapRes.specialistsReset).toBe(false); // rerank was not loaded yet
+      expect(projA.senseSess).toBe(warmSenseBefore);
+      expect(projA.modelsDirs).toEqual([path.resolve(coreDir), path.resolve(rerankDir)]);
+      const fp = runtime.getModelFingerprint();
+      expect(fp.senseSha256).toBe(manifest.files.find((f) => f.file === "zivie-sense-1.onnx").sha256);
+      expect(fp.rerankSha256).toBe(manifest.files.find((f) => f.file === "zivie-rerank-1.onnx").sha256);
+
+      const recAReranked = await projA.recall("Which database does the project use?", { rerank: "always" });
+      expect(recAReranked.reranked).toBe(true);
+      expect(recAReranked.memories[0].fact).toContain("SQLite WAL");
+      expect(runtime.getLoadedModels().rerank).toBe(true);
+
+      // 5. Closing projA detaches it cleanly without disposing the shared runtime or disturbing projB
+      await projA.close();
+      expect(runtime.clientCount).toBe(1);
+      expect(runtime.disposed).toBe(false);
+      expect(runtime.getLoadedModels().core).toBe(true);
+      await expect(projA.recall("anything")).rejects.toThrow(/disposed/i);
+
+      const recBAfter = await projB.recall("Which database does the project use?", { rerank: "always" });
+      expect(recBAfter.reranked).toBe(true);
+      expect(recBAfter.memories[0].fact).toContain("PlanetScale");
+
+      // 6. Disposing shared runtime releases all ONNX sessions and rejects subsequent ops on attached clients
+      await runtime.dispose();
+      expect(runtime.disposed).toBe(true);
+      expect(runtime.clientCount).toBe(0);
+      expect(runtime.getLoadedModels().core).toBe(false);
+      expect(runtime.getLoadedModels().rerank).toBe(false);
+      await expect(projB.recall("anything")).rejects.toThrow(/disposed/i);
+      expect(() => projB.getFeels()).toThrow(/disposed/i);
+      await expect(createZivieMemory({ runtime, dir: dirB })).rejects.toThrow(/disposed/i);
+
+      // Closing projB after runtime.dispose() succeeds cleanly and closes its owned store
+      await projB.close();
+    } finally {
+      fs.rmSync(coreDir, { recursive: true, force: true });
+      fs.rmSync(rerankDir, { recursive: true, force: true });
+      fs.rmSync(emptyDir, { recursive: true, force: true });
+      fs.rmSync(dirA, { recursive: true, force: true });
+      fs.rmSync(dirB, { recursive: true, force: true });
+    }
+  }, 90_000);
+
+  test("Shared MemoryRuntime concurrency: deadlock-free recall vs unloadAll, hot specialist/core swap, and independent close", async () => {
+    const coreDir1 = makeTempDir("zm-fake-core1-");
+    const coreDir2 = makeTempDir("zm-fake-core2-");
+    const rerankDir1 = makeTempDir("zm-fake-rr1-");
+    const rerankDir2 = makeTempDir("zm-fake-rr2-");
+    const emptyDir = makeTempDir("zm-fake-empty-");
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(MODELS_DIR, "manifest.json"), "utf8"));
+      for (const entry of manifest.files) {
+        const src = path.join(MODELS_DIR, entry.file);
+        if (!fs.existsSync(src)) continue;
+        if (entry.tier === "core") {
+          // Copy core files into two distinct real paths so canonicalPath detects a genuine core swap
+          fs.copyFileSync(src, path.join(coreDir1, entry.file));
+          fs.copyFileSync(src, path.join(coreDir2, entry.file));
+        } else if (entry.tier === "rerank") {
+          fs.copyFileSync(src, path.join(rerankDir1, entry.file));
+          fs.copyFileSync(src, path.join(rerankDir2, entry.file));
+        }
+      }
+
+      let created = 0;
+      let released = 0;
+      let embDimCursor = 0;
+      let pauseSenseOnce = false;
+      let releaseSense;
+      let senseHitResolve;
+      let senseHit = new Promise((r) => {
+        senseHitResolve = r;
+      });
+      let pauseRerankOnce = false;
+      let releaseRerank;
+      let rerankHitResolve;
+      let rerankHit = new Promise((r) => {
+        rerankHitResolve = r;
+      });
+      const rerankPathsLoaded = [];
+
+      const fakeOrt = {
+        Tensor: class FakeTensor {
+          constructor(type, data, dims) {
+            this.type = type;
+            this.data = data;
+            this.dims = dims;
+          }
+        },
+        InferenceSession: {
+          async create(modelPath) {
+            created++;
+            const isRerank = String(modelPath).includes("rerank");
+            const isSense = String(modelPath).includes("sense");
+            if (isRerank) rerankPathsLoaded.push(modelPath);
+            let isReleased = false;
+            return {
+              modelPath,
+              async run(feeds) {
+                if (isSense && pauseSenseOnce) {
+                  pauseSenseOnce = false;
+                  senseHitResolve();
+                  await new Promise((r) => {
+                    releaseSense = r;
+                  });
+                }
+                if (isRerank && pauseRerankOnce) {
+                  pauseRerankOnce = false;
+                  rerankHitResolve();
+                  await new Promise((r) => {
+                    releaseRerank = r;
+                  });
+                }
+                if (isRerank) {
+                  const bs = feeds.input_ids.dims[0];
+                  const val = String(modelPath).includes(path.basename(rerankDir2)) ? 0.91 : 0.33;
+                  return { logits: { data: new Float32Array(bs).fill(val) } };
+                }
+                if (feeds.input_ids) {
+                  const bs = feeds.input_ids.dims[0];
+                  const emb = new Float32Array(bs * 384);
+                  for (let i = 0; i < bs; i++) emb[i * 384 + (embDimCursor++ % 384)] = 1.0;
+                  return {
+                    emb: { data: emb },
+                    valence: { data: new Float32Array(bs).fill(0.5) },
+                    write_sig: { data: new Float32Array(bs).fill(0.8) },
+                    log_halflife: { data: new Float32Array(bs).fill(4.0) },
+                    lookup_prob: { data: new Float32Array(bs).fill(0.1) },
+                    widen_prob: { data: new Float32Array(bs).fill(0.1) },
+                    vibe_vec: { data: new Float32Array(bs * 64) }
+                  };
+                }
+                if (feeds.state && feeds.chunk) return { next_state: { data: new Float32Array(16 * 384) } };
+                if (feeds.query && feeds.state) return { expanded: { data: new Float32Array(384) } };
+                if (feeds.M_slow) {
+                  return {
+                    next_M_slow: { data: new Float32Array(128) },
+                    next_M_fast: { data: new Float32Array(128) },
+                    next_y_slow: { data: new Float32Array(32) },
+                    next_y_fast: { data: new Float32Array(32) },
+                    next_n_eff: { data: new Float32Array([1]) },
+                    taste_scores: { data: new Float32Array([0.5]) }
+                  };
+                }
+                if (feeds.ev_stats) return { need_lookup_prob: { data: new Float32Array([0.1]) } };
+                return { logits: { data: new Float32Array([0.1]) } };
+              },
+              async release() {
+                if (!isReleased) {
+                  isReleased = true;
+                  released++;
+                }
+              }
+            };
+          }
+        }
+      };
+
+      const makeMemStore = () => {
+        const mems = new Map();
+        const feels = [];
+        let n = 0;
+        return {
+          async nextMemoryId() {
+            return `m${++n}`;
+          },
+          async upsertMemory(r) {
+            mems.set(r.id, r);
+          },
+          async loadMemories() {
+            return [...mems.values()];
+          },
+          async ftsSearchMemories() {
+            return new Map();
+          },
+          async forgetByIdOrTopic() {
+            return { removedMemories: 0, removedFeels: 0, removedVibes: 0 };
+          },
+          async insertFeelSignal(s) {
+            feels.push(s);
+          },
+          async loadFeelSignals() {
+            return [...feels];
+          },
+          async upsertSession() {},
+          async loadSessions() {
+            return [];
+          },
+          async insertStyleTurn() {},
+          async loadStyleTurns() {
+            return [];
+          },
+          async counts() {
+            return {
+              activeMemories: mems.size,
+              totalMemories: mems.size,
+              feelSignals: feels.length,
+              vibeSignals: feels.length,
+              sessions: 0,
+              styleTurns: 0
+            };
+          }
+        };
+      };
+
+      const runtime = await createSharedRuntime({
+        modelsDir: [coreDir1, rerankDir1],
+        ort: fakeOrt,
+        config: { idleUnloadMs: 0 }
+      });
+      const projA = await createZivieMemory({ runtime, store: makeMemStore(), config: { rerank: "always" } });
+      const projB = await createZivieMemory({ runtime, store: makeMemStore(), config: { rerank: "always" } });
+
+      await projA.save({
+        memories: [
+          { kind: "fact", entity: "a1", fact: "First memory in project A." },
+          { kind: "fact", entity: "a2", fact: "Second memory in project A." }
+        ],
+        feels: [{ speaker: "User", target: "TopicA", valence: 0.7, cue: "Good" }]
+      });
+      await projB.save({
+        memories: [
+          { kind: "fact", entity: "b1", fact: "First memory in project B." },
+          { kind: "fact", entity: "b2", fact: "Second memory in project B." }
+        ],
+        feels: [{ speaker: "User", target: "TopicB", valence: -0.7, cue: "Slow" }]
+      });
+
+      // 1. Deadlock-free proof: recall holding core lease reaches nested rerank while runtime.unloadAll() waits for core
+      pauseSenseOnce = true;
+      const racingRecall = projA.recall("First memory", { rerank: "always" });
+      await senseHit;
+      const unloadP = runtime.unloadAll();
+      releaseSense();
+      const [recOut] = await Promise.all([racingRecall, unloadP]);
+      expect(recOut.memories.length).toBeGreaterThan(0);
+      expect(recOut.reranked).toBe(false); // cleanly skipped optional nested rerank to unblock unloadAll
+      expect(runtime.getLoadedModels().core).toBe(false);
+      expect(released).toBe(created);
+
+      // 2. Hot specialist upgrade while rerankV1 is actively running (core stays warm)
+      await projA.ensureCoreLoaded();
+      const coreSessBefore = projA.senseSess;
+      pauseRerankOnce = true;
+      const activeRr = projA.rerank("q", ["doc1", "doc2"]);
+      await rerankHit;
+      const swapSpecialistP = runtime.setModelsDir([coreDir1, rerankDir2]);
+      releaseRerank();
+      const [rr1Scores, swapSpecialistRes] = await Promise.all([activeRr, swapSpecialistP]);
+      expect(rr1Scores[0]).toBeCloseTo(0.33, 2);
+      expect(swapSpecialistRes.coreReloaded).toBe(false);
+      expect(swapSpecialistRes.specialistsReset).toBe(true);
+      expect(projA.senseSess).toBe(coreSessBefore);
+
+      const rr2Scores = await projB.rerank("q", ["doc1", "doc2"]);
+      expect(rr2Scores[0]).toBeCloseTo(0.91, 2);
+      expect(rerankPathsLoaded.some((p) => p.includes(path.basename(rerankDir2)))).toBe(true);
+
+      // 3. Invalid setModelsDir fails fast and leaves runtime intact
+      await expect(runtime.setModelsDir(emptyDir)).rejects.toThrow(/zivie-sense-1\.onnx/i);
+      expect(runtime.modelsDirs).toEqual([path.resolve(coreDir1), path.resolve(rerankDir2)]);
+      expect(projA.senseSess).toBe(coreSessBefore);
+
+      // 4. Hot core model swap preserves client feelGrid identity, invalidates states, and reloads new core
+      const gridRefB = projB.feelGrid;
+      const coreSwapRes = await runtime.setModelsDir([coreDir2, rerankDir2]);
+      expect(coreSwapRes.coreReloaded).toBe(true);
+      expect(projB.feelGrid).toBe(gridRefB);
+      expect(projB.statesLoaded).toBe(false);
+      const recBAfterSwap = await projB.recall("First memory", { rerank: "off" });
+      expect(recBAfterSwap.memories.length).toBeGreaterThan(0);
+      expect(projB.statesLoaded).toBe(true);
+      expect(projB.getFeels("TopicB").length).toBe(1);
+      expect(projB.senseSess.modelPath).toContain(path.basename(coreDir2));
+
+      // 5. Closing projA drains projA's queued save while projB recalls concurrently on the same runtime
+      const sA = projA.save({ memories: [{ kind: "fact", entity: "a3", fact: "Drained save on close." }] });
+      const closeAP = projA.close();
+      const recBConcurrent = projB.recall("Second memory", { rerank: "always" });
+      const [savedA, recBOut] = await Promise.all([sA, recBConcurrent, closeAP]);
+      expect(savedA.savedMemories.length).toBe(1);
+      expect(recBOut.reranked).toBe(true);
+      expect(runtime.clientCount).toBe(1);
+
+      await runtime.dispose();
+      await projB.close();
+      expect(released).toBe(created);
+    } finally {
+      fs.rmSync(coreDir1, { recursive: true, force: true });
+      fs.rmSync(coreDir2, { recursive: true, force: true });
+      fs.rmSync(rerankDir1, { recursive: true, force: true });
+      fs.rmSync(rerankDir2, { recursive: true, force: true });
+      fs.rmSync(emptyDir, { recursive: true, force: true });
+    }
+  }, 30_000);
+
+  test("v0.2.0 review regressions: resilient corrupt rerank, atomic core swap rollback, dispose draining & nested fallback, release-await race, private runtime guard", async () => {
+    const coreDir1 = makeTempDir("zm-v02-core1-");
+    const coreDirBad = makeTempDir("zm-v02-corebad-");
+    const rerankDir1 = makeTempDir("zm-v02-rr1-");
+    const rerankDir2 = makeTempDir("zm-v02-rr2-");
+    const dirOwned = makeTempDir("zm-v02-owned-");
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(MODELS_DIR, "manifest.json"), "utf8"));
+      for (const entry of manifest.files) {
+        const src = path.join(MODELS_DIR, entry.file);
+        if (!fs.existsSync(src)) continue;
+        if (entry.tier === "core") {
+          fs.copyFileSync(src, path.join(coreDir1, entry.file));
+          fs.copyFileSync(src, path.join(coreDirBad, entry.file));
+        } else if (entry.tier === "rerank") {
+          fs.copyFileSync(src, path.join(rerankDir1, entry.file));
+          fs.copyFileSync(src, path.join(rerankDir2, entry.file));
+        }
+      }
+
+      let created = 0;
+      let released = 0;
+      let embDim = 0;
+      let failRerankCreate = false;
+      let rerankCreateCalls = 0;
+      let holdRerankRelease = false;
+      let releaseHeldRerank;
+      let heldRerankHitResolve;
+      let heldRerankHit = new Promise((r) => {
+        heldRerankHitResolve = r;
+      });
+
+      const fakeOrt = {
+        Tensor: class FakeTensor {
+          constructor(type, data, dims) {
+            this.type = type;
+            this.data = data;
+            this.dims = dims;
+          }
+        },
+        InferenceSession: {
+          async create(modelPath) {
+            const p = String(modelPath);
+            const isRerank = p.includes("rerank");
+            if (p.includes(path.basename(coreDirBad)) && p.includes("sense")) {
+              throw new Error("corrupt replacement sense onnx");
+            }
+            if (isRerank) {
+              rerankCreateCalls++;
+              if (failRerankCreate) {
+                throw new Error("corrupt rerank onnx");
+              }
+            }
+            created++;
+            let isReleased = false;
+            return {
+              modelPath: p,
+              async run(feeds) {
+                if (isRerank) {
+                  const bs = feeds.input_ids.dims[0];
+                  const val = p.includes(path.basename(rerankDir2)) ? 0.88 : 0.22;
+                  return { logits: { data: new Float32Array(bs).fill(val) } };
+                }
+                if (feeds.input_ids) {
+                  const bs = feeds.input_ids.dims[0];
+                  const emb = new Float32Array(bs * 384);
+                  for (let i = 0; i < bs; i++) emb[i * 384 + (embDim++ % 384)] = 1.0;
+                  return {
+                    emb: { data: emb },
+                    valence: { data: new Float32Array(bs).fill(0.5) },
+                    write_sig: { data: new Float32Array(bs).fill(0.8) },
+                    log_halflife: { data: new Float32Array(bs).fill(4.0) },
+                    lookup_prob: { data: new Float32Array(bs).fill(0.1) },
+                    widen_prob: { data: new Float32Array(bs).fill(0.1) },
+                    vibe_vec: { data: new Float32Array(bs * 64) }
+                  };
+                }
+                if (feeds.state && feeds.chunk) return { next_state: { data: new Float32Array(16 * 384) } };
+                if (feeds.query && feeds.state) return { expanded: { data: new Float32Array(384) } };
+                if (feeds.M_slow) {
+                  return {
+                    next_M_slow: { data: new Float32Array(128) },
+                    next_M_fast: { data: new Float32Array(128) },
+                    next_y_slow: { data: new Float32Array(32) },
+                    next_y_fast: { data: new Float32Array(32) },
+                    next_n_eff: { data: new Float32Array([1]) },
+                    taste_scores: { data: new Float32Array([0.5]) }
+                  };
+                }
+                if (feeds.ev_stats) return { need_lookup_prob: { data: new Float32Array([0.1]) } };
+                return { logits: { data: new Float32Array([0.1]) } };
+              },
+              async release() {
+                if (isRerank && holdRerankRelease) {
+                  holdRerankRelease = false;
+                  heldRerankHitResolve();
+                  await new Promise((r) => {
+                    releaseHeldRerank = r;
+                  });
+                }
+                if (!isReleased) {
+                  isReleased = true;
+                  released++;
+                }
+              }
+            };
+          }
+        }
+      };
+
+      const makeStore = (delayMs = 0) => {
+        const mems = new Map();
+        const feels = [];
+        let n = 0;
+        let closed = 0;
+        return {
+          get closedCount() {
+            return closed;
+          },
+          async nextMemoryId() {
+            if (delayMs > 0) await new Promise((r) => setTimeout(r, delayMs));
+            return `m${++n}`;
+          },
+          async upsertMemory(r) {
+            mems.set(r.id, r);
+          },
+          async loadMemories() {
+            return [...mems.values()];
+          },
+          async ftsSearchMemories() {
+            return new Map();
+          },
+          async forgetByIdOrTopic() {
+            return { removedMemories: 0, removedFeels: 0, removedVibes: 0 };
+          },
+          async insertFeelSignal(s) {
+            feels.push(s);
+          },
+          async loadFeelSignals() {
+            return [...feels];
+          },
+          async upsertSession() {},
+          async loadSessions() {
+            return [];
+          },
+          async insertStyleTurn() {},
+          async loadStyleTurns() {
+            return [];
+          },
+          async counts() {
+            return {
+              activeMemories: mems.size,
+              totalMemories: mems.size,
+              feelSignals: feels.length,
+              vibeSignals: feels.length,
+              sessions: 0,
+              styleTurns: 0
+            };
+          },
+          async close() {
+            closed++;
+          }
+        };
+      };
+
+      // 1. Standalone privately owned runtime cannot be attached to a second project (Sol M4)
+      const standalone = await createZivieMemory({
+        store: makeStore(),
+        modelsDir: coreDir1,
+        ort: fakeOrt,
+        config: { rerank: "off", verify: "off" }
+      });
+      expect(() => new ZivieMemory({ store: makeStore(), runtime: standalone.runtime })).toThrow(TypeError);
+      await standalone.close();
+
+      // 2. Corrupt optional reranker never fails recall() and negatively caches (Opus H1)
+      const runtime = await createSharedRuntime({
+        modelsDir: [coreDir1, rerankDir1],
+        ort: fakeOrt,
+        config: { idleUnloadMs: 0 }
+      });
+      const storeA = makeStore(15);
+      const projA = await createZivieMemory({ runtime, store: storeA, config: { rerank: "always" } });
+      await projA.save({
+        memories: [
+          { kind: "fact", entity: "x1", fact: "First durable note." },
+          { kind: "fact", entity: "x2", fact: "Second durable note." }
+        ]
+      });
+
+      failRerankCreate = true;
+      const rErr1 = await projA.recall("First durable", { rerank: "always" });
+      expect(rErr1.memories.length).toBe(2);
+      expect(rErr1.reranked).toBe(false);
+      expect(rErr1.trace.stages.rerank.error).toMatch(/corrupt rerank onnx/i);
+      const callsAfterFirst = rerankCreateCalls;
+      const rErr2 = await projA.recall("Second durable", { rerank: "always" });
+      expect(rErr2.reranked).toBe(false);
+      expect(rerankCreateCalls).toBe(callsAfterFirst); // negative cache skipped repeated load
+      failRerankCreate = false;
+
+      // 3. Staged atomic core swap rollback: corrupt core leaves live sessions working (Sol H2, Opus H4)
+      const liveSenseBefore = projA.senseSess;
+      await expect(runtime.setModelsDir([coreDirBad, rerankDir1])).rejects.toThrow(/corrupt replacement sense onnx/i);
+      expect(runtime.modelsDirs).toEqual([path.resolve(coreDir1), path.resolve(rerankDir1)]);
+      expect(projA.senseSess).toBe(liveSenseBefore);
+      const stillWorks = await projA.recall("First durable", { rerank: "off" });
+      expect(stillWorks.memories.length).toBe(2);
+
+      // 4. Release-await race: loader awaiting idle release cannot publish stale session after setModelsDir (Sol H1)
+      await runtime.unloadSpecialists(); // clears negative cache
+      expect(await runtime.ensureRerankerLoaded()).toBe(true);
+      holdRerankRelease = true;
+      const idleUnloadP = runtime._unloadReranker();
+      await heldRerankHit;
+      const racingEnsureP = runtime.ensureRerankerLoaded();
+      const swapWhileReleasingP = runtime.setModelsDir([coreDir1, rerankDir2]);
+      releaseHeldRerank();
+      await Promise.all([idleUnloadP, racingEnsureP, swapWhileReleasingP]);
+      expect(runtime.rerankSess === null || runtime.rerankSess.modelPath.includes(path.basename(rerankDir2))).toBe(
+        true
+      );
+      const rrAfterRace = await projA.rerank("q", ["a", "b"]);
+      expect(rrAfterRace[0]).toBeCloseTo(0.88, 2);
+
+      // 5. runtime.dispose() during nested rerank lets admitted recall finish AND drains queued saves + closes owned stores (Sol M1, Opus H2, Opus M1)
+      const projOwned = await createZivieMemory({ runtime, dir: dirOwned, config: { rerank: "always" } });
+      await projOwned.save({
+        memories: [
+          { kind: "fact", entity: "o1", fact: "Owned project first note." },
+          { kind: "fact", entity: "o2", fact: "Owned project second note." }
+        ]
+      });
+
+      const queuedSave = projA.save({ memories: [{ kind: "fact", entity: "q1", fact: "Queued before dispose." }] });
+      let disposeP;
+      const recallDuringDispose = projOwned.recall("Owned project", {
+        rerank: "always",
+        onStage(ev) {
+          if (ev.stage === "rerank" && ev.phase === "start" && !disposeP) {
+            disposeP = runtime.dispose();
+          }
+        }
+      });
+      const [recDone, saveDone] = await Promise.all([recallDuringDispose, queuedSave]);
+      await disposeP;
+
+      expect(recDone.memories.length).toBe(2);
+      expect(recDone.reranked).toBe(false); // graceful nested fallback instead of rejecting
+      expect(saveDone.savedMemories.length).toBe(1); // queued write drained cleanly
+      expect(runtime.disposed).toBe(true);
+      expect(projOwned._storeClosed).toBe(true); // owned SQLite store closed by runtime.dispose()
+      expect(storeA.closedCount).toBe(0); // host-provided store left open
+      expect(released).toBe(created);
+    } finally {
+      fs.rmSync(coreDir1, { recursive: true, force: true });
+      fs.rmSync(coreDirBad, { recursive: true, force: true });
+      fs.rmSync(rerankDir1, { recursive: true, force: true });
+      fs.rmSync(rerankDir2, { recursive: true, force: true });
+      fs.rmSync(dirOwned, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

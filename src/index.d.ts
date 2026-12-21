@@ -1,7 +1,16 @@
+import type {
+  ModelsDirInput,
+  ModelFileInspection,
+  ModelFileVerification,
+  VerifyModelsOptions,
+  VerifyModelsResult
+} from "./models.js";
+
 export type MaybePromise<T> = T | Promise<T>;
 export type TimestampInput = string | number | Date;
 export type JsonMeta = Record<string, unknown>;
 export type EmbeddingInput = Float32Array | Uint8Array | number[];
+export type { ModelsDirInput, ModelFileInspection, ModelFileVerification, VerifyModelsOptions, VerifyModelsResult };
 
 export interface ZivieMemoryConfig {
   localToneGuard?: boolean;
@@ -127,24 +136,67 @@ export interface OrtLike {
   env?: object;
 }
 
-export interface ZivieMemoryOptions {
-  dbPath?: string | null;
-  store?: MemoryStoreAdapter | null;
-  modelsDir: string;
-  ort?: OrtLike | null;
-  ortPath?: string | null;
-  config?: ZivieMemoryConfig;
+export interface MemoryRuntimeConfig {
+  loading?: "lazy" | "eager";
+  rerank?: "off" | "auto" | "always";
+  verify?: "off" | "auto" | "always";
+  idleUnloadMs?: number;
 }
 
-export interface CreateZivieMemoryOptions {
+export interface MemoryRuntimeOptions {
+  modelsDir: ModelsDirInput;
+  ort?: OrtLike | null;
+  ortPath?: string | null;
+  config?: MemoryRuntimeConfig;
+}
+
+export interface CreateSharedRuntimeOptions {
+  dir?: string;
+  modelsDir?: ModelsDirInput;
+  ort?: OrtLike | null;
+  ortPath?: string | null;
+  config?: MemoryRuntimeConfig;
+}
+
+export interface ModelFingerprint {
+  sensePath: string | null;
+  senseSize: number | null;
+  senseMtimeMs: number | null;
+  senseSha256: string | null;
+  feelSha256: string | null;
+  rerankSha256: string | null;
+  verifySha256: string | null;
+}
+
+export interface SetModelsDirResult {
+  modelsDirs: string[];
+  coreReloaded: boolean;
+  senseModelChanged: boolean;
+  specialistsChanged: boolean;
+  specialistsReset: boolean;
+}
+
+type ZivieMemoryStoreSource = { dbPath: string; store?: null } | { store: MemoryStoreAdapter; dbPath?: string | null };
+
+type ZivieMemoryRuntimeSource =
+  | { runtime: MemoryRuntime; modelsDir?: never; ort?: never; ortPath?: never }
+  | { runtime?: null; modelsDir: ModelsDirInput; ort?: OrtLike | null; ortPath?: string | null };
+
+export type ZivieMemoryOptions = ZivieMemoryStoreSource &
+  ZivieMemoryRuntimeSource & {
+    config?: ZivieMemoryConfig;
+  };
+
+type CreateZivieMemoryRuntimeSource =
+  | { runtime: MemoryRuntime; modelsDir?: never; ort?: never; ortPath?: never }
+  | { runtime?: null; modelsDir?: ModelsDirInput; ort?: OrtLike | null; ortPath?: string | null };
+
+export type CreateZivieMemoryOptions = CreateZivieMemoryRuntimeSource & {
   dir?: string;
   dbPath?: string | null;
   store?: MemoryStoreAdapter | null;
-  modelsDir?: string;
-  ort?: OrtLike | null;
-  ortPath?: string | null;
   config?: ZivieMemoryConfig;
-}
+};
 
 export interface SaveMemoryInput {
   id?: string;
@@ -199,6 +251,10 @@ export interface RecallStageEvent {
   [key: string]: unknown;
 }
 
+/**
+ * Pure, non-reentrant candidate filter callback. Must not await lifecycle operations
+ * (`unloadAll`, `setModelsDir`, `dispose`, `close`) on the same runtime.
+ */
 export type RecallFilterCallback = (
   item: Record<string, unknown>,
   type: "memory" | "session" | "feel"
@@ -365,7 +421,9 @@ export function isBoundaryMemory(kind?: string, fact?: string): boolean;
 export function containsPrivacyMarker(text?: string): boolean;
 export function normalizeScope(scope?: string | null): string;
 export function cloneJsonMeta(meta?: unknown): JsonMeta;
-export function resolveModelsDir(explicitDir?: string, repoRoot?: string): string;
+export function resolveModelsDir(explicitDir: string[], repoRoot?: string): string[];
+export function resolveModelsDir(explicitDir?: string | null, repoRoot?: string): string;
+export function resolveModelsDir(explicitDir?: ModelsDirInput | null, repoRoot?: string): string | string[];
 
 export class MemoryStore implements MemoryStoreAdapter {
   dbPath: string;
@@ -404,6 +462,7 @@ export class FeelGrid {
   constructor(manifestPath: string, binPath: string);
   reset(): void;
   cloneEmpty(): FeelGrid;
+  replaceWeightsFrom(template: FeelGrid): void;
   imprint(
     eSp: Float32Array,
     eTg: Float32Array,
@@ -421,9 +480,37 @@ export class FeelGrid {
 
 export const Vibe1Grid: typeof FeelGrid;
 
+export class MemoryRuntime {
+  readonly modelsDir: string;
+  readonly modelsDirs: string[];
+  readonly closing: boolean;
+  readonly disposed: boolean;
+  readonly clientCount: number;
+  ort: OrtLike;
+  wordPiece: WordPieceTokenizer;
+  config: Required<MemoryRuntimeConfig>;
+  constructor(opts: MemoryRuntimeOptions);
+  init(): Promise<this>;
+  createFeelGrid(): FeelGrid;
+  getModelFingerprint(): ModelFingerprint;
+  ensureCoreLoaded(): Promise<this>;
+  ensureRerankerLoaded(): Promise<boolean>;
+  ensureVerifierLoaded(): Promise<boolean>;
+  getLoadedModels(): LoadedModelsStatus;
+  setModelsDir(modelsDir: ModelsDirInput): Promise<SetModelsDirResult>;
+  unloadSpecialists(): Promise<void>;
+  unloadAll(): Promise<void>;
+  close(): Promise<void>;
+  dispose(): Promise<void>;
+}
+
+export function createSharedRuntime(opts?: CreateSharedRuntimeOptions): Promise<MemoryRuntime>;
+
 export class ZivieMemory {
   dbPath: string | null;
-  modelsDir: string;
+  readonly modelsDir: string;
+  readonly modelsDirs: string[];
+  readonly runtime: MemoryRuntime;
   config: Required<ZivieMemoryConfig>;
   store: MemoryStoreAdapter;
   feelGrid: FeelGrid;
@@ -432,6 +519,7 @@ export class ZivieMemory {
   readonly statesLoaded: boolean;
   constructor(opts: ZivieMemoryOptions);
   init(): Promise<this>;
+  getModelFingerprint(): ModelFingerprint;
   ensureCoreLoaded(): Promise<this>;
   invalidateStates(): void;
   refresh(): Promise<{ trackedFeels: number; styleTurns: number }>;
@@ -540,6 +628,7 @@ export class WordPieceTokenizer {
 
 export class ByteLevelBPETokenizer {
   constructor(tokenizerPath: string);
+  clearCache(): void;
   encodePairBatch(
     query: string,
     docs: string[],
@@ -560,4 +649,16 @@ export const STYLO_DIM: number;
 export function extractStylometrics(text: string): Float32Array;
 export function summarizeStyle(vec: Float32Array): Record<string, unknown> | null;
 
-export { MODEL_FILES, resolveModelFile, loadModelManifest, inspectModels, verifyModels, pullModels } from "./models.js";
+export {
+  MODEL_FILES,
+  normalizeModelsDirs,
+  resolveModelFile,
+  resolveModelPair,
+  loadModelManifest,
+  sha256File,
+  sha256FileAsync,
+  inspectModels,
+  verifyModels,
+  verifyModelsAsync,
+  pullModels
+} from "./models.js";

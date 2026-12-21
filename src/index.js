@@ -1,4 +1,4 @@
-export { ZivieMemory, createZivieMemory, resolveModelsDir } from "./engine.js";
+export { MemoryRuntime, createSharedRuntime, ZivieMemory, createZivieMemory, resolveModelsDir } from "./engine.js";
 export {
   MemoryStore,
   STORE_REQUIRED_METHODS,
@@ -14,4 +14,16 @@ export {
 export { FeelGrid, Vibe1Grid } from "./feel-grid.js";
 export { WordPieceTokenizer, ByteLevelBPETokenizer, UnigramTokenizer } from "./tokenizers.js";
 export { extractStylometrics, summarizeStyle, STYLO_DIM } from "./stylometrics.js";
-export { MODEL_FILES, resolveModelFile, loadModelManifest, inspectModels, verifyModels, pullModels } from "./models.js";
+export {
+  MODEL_FILES,
+  normalizeModelsDirs,
+  resolveModelFile,
+  resolveModelPair,
+  loadModelManifest,
+  sha256File,
+  sha256FileAsync,
+  inspectModels,
+  verifyModels,
+  verifyModelsAsync,
+  pullModels
+} from "./models.js";

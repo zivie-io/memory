@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { createZivieMemory } from "../src/index.js";
+import { createSharedRuntime, createZivieMemory } from "../src/index.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MODELS_DIR = process.env.ZM_MODELS_DIR ? path.resolve(process.env.ZM_MODELS_DIR) : path.join(REPO_ROOT, "models");
@@ -99,6 +99,33 @@ describe("Node.js 24+ native compatibility (node:sqlite + onnxruntime-node)", ()
       assert.match(parsed.memories[0].fact, /Node 24/);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("shares one MemoryRuntime across two Node.js instances with multi-dir modelsDir", async () => {
+    const dirA = fs.mkdtempSync(path.join(os.tmpdir(), "zm-node-rt-a-"));
+    const dirB = fs.mkdtempSync(path.join(os.tmpdir(), "zm-node-rt-b-"));
+    try {
+      const runtime = await createSharedRuntime({ modelsDir: [MODELS_DIR], config: { idleUnloadMs: 0 } });
+      const [a, b] = await Promise.all([
+        createZivieMemory({ runtime, dir: dirA, config: { rerank: "off" } }),
+        createZivieMemory({ runtime, dir: dirB, config: { rerank: "off" } })
+      ]);
+      assert.equal(runtime.clientCount, 2);
+      assert.equal(a.senseSess, b.senseSess);
+      await a.save({ memories: [{ kind: "fact", entity: "alpha", fact: "Alpha lives in dirA." }] });
+      await b.save({ memories: [{ kind: "fact", entity: "beta", fact: "Beta lives in dirB." }] });
+      const recA = await a.recall("Where does Alpha live?");
+      const recB = await b.recall("Where does Beta live?");
+      assert.match(recA.memories[0].fact, /dirA/);
+      assert.match(recB.memories[0].fact, /dirB/);
+      await a.close();
+      assert.equal(runtime.clientCount, 1);
+      await runtime.dispose();
+      await b.close();
+    } finally {
+      fs.rmSync(dirA, { recursive: true, force: true });
+      fs.rmSync(dirB, { recursive: true, force: true });
     }
   });
 });

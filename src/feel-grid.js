@@ -89,6 +89,25 @@ export class FeelGrid {
     return copy;
   }
 
+  /**
+   * Swap immutable projection weights in place from another FeelGrid template
+   * and zero holoM/holoS while preserving FeelGrid object identity.
+   */
+  replaceWeightsFrom(template) {
+    const prevM = this.holoM;
+    const prevS = this.holoS;
+    Object.assign(this, template);
+    const needed = this.nSlots * 9;
+    if (prevM.length === needed && prevS.length === needed) {
+      this.holoM = prevM;
+      this.holoS = prevS;
+      this.reset();
+    } else {
+      this.holoM = new Float32Array(needed);
+      this.holoS = new Float32Array(needed);
+    }
+  }
+
   _assembly(eSp, eTg) {
     const D = this.dEmb;
     const B = this.dBind;

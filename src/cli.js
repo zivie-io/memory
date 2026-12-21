@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import pkg from "../package.json" with { type: "json" };
 import { createZivieMemory } from "./engine.js";
 import { runMcpServer } from "./mcp.js";
 import { inspectModels, verifyModels, pullModels, resolveModelsDir } from "./models.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = pkg.version;
 
 export function parseArgs(argv) {
   const flags = {};

@@ -172,6 +172,10 @@ export class ByteLevelBPETokenizer {
     return map;
   }
 
+  clearCache() {
+    this._bpeCache.clear();
+  }
+
   _bpe(token) {
     const cached = this._bpeCache.get(token);
     if (cached) return cached;

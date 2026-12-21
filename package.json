@@ -1,6 +1,6 @@
 {
   "name": "@zivie/mem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-first memory engine (zivie-mem-1), JS library, MCP server, and zm CLI for coding agents",
   "license": "Apache-2.0",
   "type": "module",
