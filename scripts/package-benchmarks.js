@@ -49,4 +49,6 @@ fs.writeFileSync(path.join(BUNDLES_DIR, "SHA256SUMS.txt"), checksumLines.join("\
 fs.writeFileSync(path.join(OUT_DIR, "SHA256SUMS.txt"), checksumLines.join("\n") + "\n");
 
 console.log(`Packaged ${copied} benchmark bundles into ${OUT_DIR}`);
-console.log('Upload with: gh release create benchmarks-v1 release-artifacts/benchmarks/* --title "zivie-mem-1 benchmark bundles v1"');
+console.log(
+  'Upload with: gh release create benchmarks-v1 release-artifacts/benchmarks/* --title "zivie-mem-1 benchmark bundles v1"'
+);

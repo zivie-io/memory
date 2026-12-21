@@ -10,17 +10,25 @@ const RE_NUM_LIST = /^\s*\d+[.)]\s+/gm;
 const RE_HEADER = /^\s*#{1,4}\s+/gm;
 const RE_CODE = /```|`[^`]+`/g;
 const RE_BOLD = /\*\*[^*]+\*\*/g;
-const RE_CONTRACT = /\b(?:don't|can't|won't|isn't|aren't|it's|that's|you're|i'm|we're|they're|didn't|doesn't|wouldn't|couldn't|shouldn't|let's|here's|what's)\b/gi;
+const RE_CONTRACT =
+  /\b(?:don't|can't|won't|isn't|aren't|it's|that's|you're|i'm|we're|they're|didn't|doesn't|wouldn't|couldn't|shouldn't|let's|here's|what's)\b/gi;
 const RE_FIRST = /\b(?:i|me|my|mine|myself)\b/gi;
 const RE_SECOND = /\b(?:you|your|yours|yourself)\b/gi;
 const RE_WE = /\b(?:we|us|our|ours)\b/gi;
-const RE_HEDGE = /\b(?:however|although|might|perhaps|maybe|generally|typically|often|depends|potentially|could|somewhat|arguably|nuanced|perspective|important to note|keep in mind|on the other hand)\b/gi;
-const RE_SYCO = /\b(?:certainly|absolutely|great question|happy to help|glad to help|of course|sure thing|wonderful question|excellent point|definitely)\b/gi;
-const RE_CAUTION = /\b(?:as an ai|language model|cannot|ethical|sensitive|disclaimer|consult a|professional advice|harmful|inappropriate|respectful|balanced)\b/gi;
-const RE_WARM = /\b(?:understand|sorry|glad|hope|appreciate|love|wonderful|feel|care|kind|gentle|support|thank|welcome|happy|heart|warm)\b/gi;
-const RE_ANALYTIC = /\b(?:because|therefore|specifically|firstly|secondly|finally|example|step|factor|reason|evidence|consequently|furthermore|in summary|conclusion)\b/gi;
-const RE_DIRECT = /^\s*(?:yes|no|use|run|try|start|avoid|skip|keep|pick|go with|short answer|tl;dr|basically|simply|just)\b/i;
-const RE_OPINION = /\b(?:best|worst|clearly|definitely|strongly|recommend|prefer|better|ideal|smartest|honestly|frankly|actually)\b/gi;
+const RE_HEDGE =
+  /\b(?:however|although|might|perhaps|maybe|generally|typically|often|depends|potentially|could|somewhat|arguably|nuanced|perspective|important to note|keep in mind|on the other hand)\b/gi;
+const RE_SYCO =
+  /\b(?:certainly|absolutely|great question|happy to help|glad to help|of course|sure thing|wonderful question|excellent point|definitely)\b/gi;
+const RE_CAUTION =
+  /\b(?:as an ai|language model|cannot|ethical|sensitive|disclaimer|consult a|professional advice|harmful|inappropriate|respectful|balanced)\b/gi;
+const RE_WARM =
+  /\b(?:understand|sorry|glad|hope|appreciate|love|wonderful|feel|care|kind|gentle|support|thank|welcome|happy|heart|warm)\b/gi;
+const RE_ANALYTIC =
+  /\b(?:because|therefore|specifically|firstly|secondly|finally|example|step|factor|reason|evidence|consequently|furthermore|in summary|conclusion)\b/gi;
+const RE_DIRECT =
+  /^\s*(?:yes|no|use|run|try|start|avoid|skip|keep|pick|go with|short answer|tl;dr|basically|simply|just)\b/i;
+const RE_OPINION =
+  /\b(?:best|worst|clearly|definitely|strongly|recommend|prefer|better|ideal|smartest|honestly|frankly|actually)\b/gi;
 const RE_Q_END = /\?\s*$/;
 
 function countMatches(re, str) {
@@ -118,7 +126,7 @@ export function summarizeStyle(slow) {
   const cues = [];
   if (concise >= 0.55) cues.push("concise");
   else if (concise <= 0.32) cues.push("detailed");
-  if (direct >= 0.50) cues.push("direct");
+  if (direct >= 0.5) cues.push("direct");
   if (structure >= 0.25) cues.push("structured");
   return {
     concise: Number(concise.toFixed(2)),

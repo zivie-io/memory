@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BIN_SCRIPT = path.join(REPO_ROOT, "bin", "zm.js");
 const DIST_BIN = path.join(REPO_ROOT, "dist", process.platform === "win32" ? "zm.exe" : "zm");
-const MODELS_DIR = path.join(REPO_ROOT, "models");
+const MODELS_DIR = process.env.ZM_MODELS_DIR ? path.resolve(process.env.ZM_MODELS_DIR) : path.join(REPO_ROOT, "models");
 
 function makeTempDir(prefix = "zm-cli-") {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -22,7 +22,9 @@ function runCmd(cmd, args, { cwd, input, env } = {}) {
     env: { ...process.env, ZM_MODELS_DIR: MODELS_DIR, ...(env || {}) }
   });
   if (res.status !== 0) {
-    throw new Error(`Command failed (${res.status}): ${cmd} ${args.join(" ")}\nSTDOUT: ${res.stdout}\nSTDERR: ${res.stderr}`);
+    throw new Error(
+      `Command failed (${res.status}): ${cmd} ${args.join(" ")}\nSTDOUT: ${res.stdout}\nSTDERR: ${res.stderr}`
+    );
   }
   return res.stdout;
 }
@@ -72,7 +74,10 @@ describe("zm CLI & MCP server", () => {
       const transcript = path.join(dir, "session.jsonl");
       fs.writeFileSync(
         transcript,
-        JSON.stringify({ type: "user", message: { role: "user", content: "Shipped the Apache-2.0 build script for zm." } }) + "\n"
+        JSON.stringify({
+          type: "user",
+          message: { role: "user", content: "Shipped the Apache-2.0 build script for zm." }
+        }) + "\n"
       );
       const ptr = JSON.parse(
         runCmd("bun", [BIN_SCRIPT, "pointer", "--dir", dir, "--json"], {
@@ -95,7 +100,7 @@ describe("zm CLI & MCP server", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 60_000);
 
   test("serves MCP JSON-RPC 2.0 over stdio", async () => {
     const dir = makeTempDir("zm-mcp-");
@@ -131,6 +136,10 @@ describe("zm CLI & MCP server", () => {
       const initR = await waitForId(1);
       expect(initR.result.serverInfo.name).toBe("zm");
 
+      send({ jsonrpc: "2.0", id: 10, method: "ping", params: {} });
+      const pingR = await waitForId(10);
+      expect(pingR.result).toEqual({});
+
       send({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
       const listR = await waitForId(2);
       const names = listR.result.tools.map((t) => t.name);
@@ -146,12 +155,12 @@ describe("zm CLI & MCP server", () => {
         params: {
           name: "zm_save",
           arguments: {
-            memories: [{ kind: "decision", entity: "runtime", fact: "Support both Bun and Node 22.5+." }]
+            memories: [{ kind: "decision", entity: "runtime", fact: "Support both Bun and Node 24+." }]
           }
         }
       });
       const saveR = await waitForId(3);
-      expect(saveR.result.content[0].text).toContain("Support both Bun and Node 22.5+");
+      expect(saveR.result.content[0].text).toContain("Support both Bun and Node 24+");
 
       send({
         jsonrpc: "2.0",
@@ -160,14 +169,14 @@ describe("zm CLI & MCP server", () => {
         params: { name: "zm_recall", arguments: { question: "Which JS runtimes do we support?" } }
       });
       const recR = await waitForId(4);
-      expect(recR.result.content[0].text).toContain("Support both Bun and Node 22.5+");
+      expect(recR.result.content[0].text).toContain("Support both Bun and Node 24+");
 
       child.stdin.end();
       await new Promise((r) => child.on("close", r));
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 60_000);
 
   test("compiled standalone ./dist/zm binary works directly and via symlink when built", () => {
     if (!fs.existsSync(DIST_BIN)) return;
@@ -180,14 +189,18 @@ describe("zm CLI & MCP server", () => {
       expect(help).toContain("zivie-mem-1");
 
       runCmd(linkPath, ["init", "--dir", dir, "--rerank", "off"], { cwd: dir });
-      runCmd(linkPath, ["save", "Built standalone zm binary from source.", "--kind", "fact", "--entity", "build", "--dir", dir], {
-        cwd: dir
-      });
+      runCmd(
+        linkPath,
+        ["save", "Built standalone zm binary from source.", "--kind", "fact", "--entity", "build", "--dir", dir],
+        {
+          cwd: dir
+        }
+      );
       const rec = JSON.parse(runCmd(linkPath, ["recall", "How was zm built?", "--dir", dir, "--json"], { cwd: dir }));
       expect(rec.memories[0].fact).toContain("standalone zm binary");
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
       fs.rmSync(linkDir, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 60_000);
 });

@@ -17,7 +17,11 @@ export async function runMcpServer(mem, formatRecallText, version = "0.1.0") {
           question: { type: "string", description: "Question or topic to recall" },
           limit: { type: "integer", description: "Max memories to return (default 8)" },
           rerank: { type: "string", enum: ["auto", "always", "off"], description: "Override reranker mode" },
-          verify: { type: "string", enum: ["off", "auto", "always"], description: "Override NLI evidence verifier mode" }
+          verify: {
+            type: "string",
+            enum: ["off", "auto", "always"],
+            description: "Override NLI evidence verifier mode"
+          }
         },
         required: ["question"]
       }
@@ -34,7 +38,10 @@ export async function runMcpServer(mem, formatRecallText, version = "0.1.0") {
             items: {
               type: "object",
               properties: {
-                kind: { type: "string", description: "decision | preference | fact | pattern | rule | boundary | private" },
+                kind: {
+                  type: "string",
+                  description: "decision | preference | fact | pattern | rule | boundary | private"
+                },
                 entity: { type: "string" },
                 fact: { type: "string" },
                 supersedes: { type: "array", items: { type: "string" } }
@@ -142,6 +149,8 @@ export async function runMcpServer(mem, formatRecallText, version = "0.1.0") {
             serverInfo: { name: "zm", version }
           }
         });
+      } else if (method === "ping") {
+        send({ jsonrpc: "2.0", id, result: {} });
       } else if (method === "tools/list") {
         send({ jsonrpc: "2.0", id, result: { tools } });
       } else if (method === "tools/call") {
@@ -181,7 +190,7 @@ export async function runMcpServer(mem, formatRecallText, version = "0.1.0") {
               dbPath: mem.dbPath,
               modelsDir: mem.modelsDir,
               config: mem.config,
-              counts: mem.store.counts(),
+              counts: await mem.store.counts(),
               trackedFeels: mem.getFeels().length
             },
             null,

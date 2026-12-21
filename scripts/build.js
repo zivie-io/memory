@@ -75,10 +75,7 @@ if (!built.success) {
 }
 let ortCode = await built.outputs[0].text();
 // Replace dynamic require(`../bin/napi-v6/${process.platform}/${process.arch}/onnxruntime_binding.node`)
-ortCode = ortCode.replace(
-  /require\(`[^`]*onnxruntime_binding\.node`\)/g,
-  'require("./onnxruntime_binding.node")'
-);
+ortCode = ortCode.replace(/require\(`[^`]*onnxruntime_binding\.node`\)/g, 'require("./onnxruntime_binding.node")');
 fs.writeFileSync(ortBundlePath, ortCode);
 
 const manifestSrc = path.join(ROOT, "models", "manifest.json");
@@ -88,5 +85,7 @@ if (fs.existsSync(manifestSrc)) {
 }
 
 const binSize = (fs.statSync(OUT_BIN).size / (1024 * 1024)).toFixed(1);
-console.log(`Built ${OUT_BIN} (${binSize} MiB) with self-contained ${process.platform}/${process.arch} ONNX Runtime in dist/runtime/.`);
+console.log(
+  `Built ${OUT_BIN} (${binSize} MiB) with self-contained ${process.platform}/${process.arch} ONNX Runtime in dist/runtime/.`
+);
 console.log(`Symlink onto PATH with: ln -sf "${OUT_BIN}" /usr/local/bin/zm`);

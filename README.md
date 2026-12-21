@@ -6,14 +6,14 @@ Licensed under **Apache-2.0**.
 
 ## Works With
 
-- **Bun 1.2+** (`bun:sqlite` built-in) and **Node 22.5+** (`node:sqlite` built-in), with zero native SQLite compilation
+- **Bun 1.2+** (`bun:sqlite` built-in) and **Node 24+** (`node:sqlite` built-in with FTS5, plus an automatic BM25 fallback on custom SQLite builds without FTS5), with zero native SQLite compilation
 - **Claude Code**, **Codex**, **Antigravity**, or any agent that can run CLI commands or speak MCP over stdio
 - **Embedded in-process** via `import { createZivieMemory } from "@zivie/mem"`
 
 ## Build From Source
 
 ```bash
-git clone <repo-url> memory
+git clone https://github.com/zivie-io/memory.git
 cd memory
 bun install
 ```
@@ -30,13 +30,13 @@ ln -sf "$(pwd)/dist/zm" /usr/local/bin/zm
 
 `bun run build` compiles `./dist/zm` and places only your platform's ONNX Runtime native binding in `dist/runtime/`, so `dist/` works from any directory (including through a symlink).
 
-### Option B: Run directly with Bun or Node 22.5+
+### Option B: Run directly with Bun or Node 24+
 
 ```bash
 # With Bun
 bun ./bin/zm.js help
 
-# With Node 22.5+
+# With Node 24+
 node ./bin/zm.js help
 
 # Or link globally
@@ -170,10 +170,19 @@ await mem.save({
 });
 
 const result = await mem.recall("Which database did we pick?");
-console.log(result.memories, result.feels);
+console.log(result.memories, result.feels, result.trace);
 
 await mem.close();
 ```
+
+### Embedding In A Host App
+
+`@zivie/mem` supports embedding into larger desktop or server apps without changing the core engine:
+
+- **Custom store adapter**: pass `{ store }` to `createZivieMemory()` or `new ZivieMemory()` implementing `STORE_REQUIRED_METHODS` (sync or async methods; TypeScript definitions in `src/index.d.ts`). Host-provided stores are left open on `close()` / `dispose()` unless `{ closeStore: true }` is passed. Call `invalidateStates()` or `await refresh()` if your host mutates store rows directly outside the engine.
+- **Scopes, metadata, and filters**: tag `save()` and `recordPointer()` records with `scope` and plain-JSON `meta`, and filter `recall(q, { scope, kinds, since, filter })` or `getFeels("", { scope, since, filter, includeHistory: true })`. Session IDs are unique per store (prefix with scope when storing scoped sessions). Explicit `[PRIVACY REDACT]` / `kind: "private"` guards always run before host filters, never echo private content, and are only removable by exact ID.
+- **Inspection & visualization**: every `recall()` returns a structured `trace` (stage timings, candidate counts, active models) and supports an optional live `onStage` callback. `getFeels("", { includeHistory: true })` exposes per-scope dial history, and `getFeelGridSnapshot()` returns a JSON-serializable snapshot of all 1,024 instance-wide feel-grid slots (36 KiB state + 36 KiB momentum).
+- **Runtime & memory lifecycle**: pass `{ ort, ortPath, modelsDir }` explicitly (explicit `ortPath` and `modelsDir` fail fast without silent fallback), call `unloadSpecialists()` to drop `zivie-rerank-1` / `zivie-verify-1`, `unloadAll()` to release all ONNX sessions under memory pressure (waits for active ops and reloads transparently on the next call), or `dispose()` / `close()` for full teardown.
 
 ## Benchmarks & Audit Bundles
 
@@ -186,13 +195,25 @@ bun run release:models
 bun run release:benchmarks
 ```
 
-## Running Tests
+## Running Tests & Checks
+
+On a fresh clone, pull the local ONNX models into `./models` first (or point `ZM_MODELS_DIR` at an existing models folder):
 
 ```bash
-bun test            # Full Bun test suite + compiled CLI + MCP round-trip
-bun run test:node   # Verify Node 22.5+ compatibility (node:sqlite + ONNX)
+bun ./bin/zm.js models pull --all --target ./models
+```
+
+Then run Bun's built-in checks and test suites:
+
+```bash
+bun check            # Type check src/*.d.ts
+bun lint             # Lint JS/TS sources and tests
+bun fmt              # Format code (bun fmt --check in CI)
+bun test             # Full Bun test suite + compiled CLI + MCP round-trip
+bun run verify       # Run bun check + bun lint + bun fmt --check + bun test
+bun run test:node    # Verify Node 24+ compatibility (node:sqlite + ONNX)
 ```
 
 ## License
 
-Apache License 2.0. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for upstream model backbone attributions.
+Apache License 2.0 for Zivie's code, CLI, and trained model artifacts. Third-party model backbones and derived benchmark excerpts under `benchmarks/` retain their upstream licenses (see [LICENSE](./LICENSE) and [NOTICE](./NOTICE)).

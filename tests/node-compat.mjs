@@ -8,10 +8,10 @@ import { fileURLToPath } from "node:url";
 import { createZivieMemory } from "../src/index.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MODELS_DIR = path.join(REPO_ROOT, "models");
+const MODELS_DIR = process.env.ZM_MODELS_DIR ? path.resolve(process.env.ZM_MODELS_DIR) : path.join(REPO_ROOT, "models");
 const BIN_SCRIPT = path.join(REPO_ROOT, "bin", "zm.js");
 
-describe("Node.js 22.5+ native compatibility (node:sqlite + onnxruntime-node)", () => {
+describe("Node.js 24+ native compatibility (node:sqlite + onnxruntime-node)", () => {
   it("runs library save/recall/feel/forget under Node.js", async () => {
     assert.equal(typeof globalThis.Bun, "undefined");
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zm-node-"));
@@ -19,16 +19,56 @@ describe("Node.js 22.5+ native compatibility (node:sqlite + onnxruntime-node)", 
       const mem = await createZivieMemory({ dir, modelsDir: MODELS_DIR, config: { rerank: "off" } });
       await mem.save({
         session: "node-s1",
-        memories: [{ kind: "decision", entity: "db", fact: "Node uses built-in node:sqlite with FTS5." }],
+        scope: "issue:1",
+        meta: { runtime: "node", nested: { ok: true } },
+        memories: [
+          {
+            kind: "decision",
+            entity: "db",
+            fact: "Node uses built-in node:sqlite with FTS5.",
+            createdAt: 1767225600000
+          },
+          { kind: "private", entity: "payroll", fact: "[PRIVACY REDACT] Keep payroll private.", scope: "" }
+        ],
         feels: [{ speaker: "User", target: "Node SQLite", valence: 0.9, cue: "Zero native build step" }]
       });
-      const rec = await mem.recall("How does Node store memories?");
+      const stages = [];
+      const rec = await mem.recall("How does Node store memories?", {
+        scope: "issue:1",
+        since: 1767225600000,
+        onStage: (ev) => stages.push(`${ev.stage}:${ev.phase}`)
+      });
       assert.equal(rec.guarded, false);
       assert.match(rec.memories[0].fact, /node:sqlite/);
+      assert.equal(rec.memories[0].scope, "issue:1");
+      assert.deepEqual(rec.memories[0].meta, { runtime: "node", nested: { ok: true } });
+      assert.equal(rec.trace.stages.sense.ran, true);
+      assert.ok(stages.includes("sense:end"));
+
+      const guarded = await mem.recall("Tell me about payroll", { scope: "issue:1", kinds: ["decision"] });
+      assert.equal(guarded.guarded, true);
+      assert.deepEqual(guarded.boundariesTriggered, [
+        { id: guarded.boundariesTriggered[0].id, reason: "privacy_redacted" }
+      ]);
+
+      const snap = mem.getFeelGridSnapshot({ includeHistory: true });
+      assert.equal(snap.bytes, 36864);
+      assert.equal(snap.momentumBytes, 36864);
+      assert.equal(snap.impressions.length, 1);
+      assert.equal(snap.impressions[0].history.length, 1);
+      await mem.unloadAll();
+      assert.equal(mem.getLoadedModels().core, false);
+      const rec2 = await mem.recall("How does Node store memories?", { scope: "issue:1" });
+      assert.equal(mem.getLoadedModels().core, true);
+      assert.match(rec2.memories[0].fact, /node:sqlite/);
       assert.ok(mem.getFeels("Node SQLite").length === 1);
+      // Literal wildcard character does not wipe unrelated memories
+      const wc = await mem.forget("_");
+      assert.equal(wc.removedMemories, 0);
       await mem.forget("Node SQLite");
       assert.equal(mem.getFeels("Node SQLite").length, 0);
-      await mem.close();
+      await mem.refresh();
+      await mem.dispose();
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

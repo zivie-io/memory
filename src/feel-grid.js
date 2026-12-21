@@ -77,6 +77,18 @@ export class FeelGrid {
     this.holoS.fill(0);
   }
 
+  /**
+   * Create a lightweight shadow FeelGrid sharing immutable projection weights
+   * with fresh zeroed holoM/holoS buffers for atomic state rebuilds.
+   */
+  cloneEmpty() {
+    const copy = Object.create(FeelGrid.prototype);
+    Object.assign(copy, this);
+    copy.holoM = new Float32Array(this.nSlots * 9);
+    copy.holoS = new Float32Array(this.nSlots * 9);
+    return copy;
+  }
+
   _assembly(eSp, eTg) {
     const D = this.dEmb;
     const B = this.dBind;
@@ -225,6 +237,63 @@ export class FeelGrid {
     }
     for (let d = 0; d < 9; d++) out[d] = Math.tanh(out[d]);
     return { valence: out[8], axes: Array.from(out.subarray(0, 8)), activeSlots: topI };
+  }
+
+  /**
+   * Return a JSON-serializable snapshot of the 36 KiB holographic feel grid
+   * for visualization and diagnostics. Pass `includeWeights: true` for defensive
+   * Float32Array copies of `holoM` and `holoS`.
+   */
+  snapshot({ includeWeights = false, threshold = 1e-4 } = {}) {
+    const slotMagnitudes = new Array(this.nSlots);
+    const slotValences = new Array(this.nSlots);
+    const activeSlots = [];
+    let maxMagnitude = 0;
+
+    for (let s = 0; s < this.nSlots; s++) {
+      const off = s * 9;
+      let sq = 0;
+      for (let d = 0; d < 9; d++) {
+        const v = this.holoM[off + d];
+        sq += v * v;
+      }
+      const mag = Math.sqrt(sq);
+      const val = Math.tanh(this.holoM[off + 8]);
+      const roundedMag = Number(mag.toFixed(4));
+      const roundedVal = Number(val.toFixed(4));
+      slotMagnitudes[s] = roundedMag;
+      slotValences[s] = roundedVal;
+      if (mag > maxMagnitude) maxMagnitude = mag;
+      if (mag > threshold) {
+        activeSlots.push({
+          slot: s,
+          magnitude: roundedMag,
+          valence: roundedVal
+        });
+      }
+    }
+
+    const out = {
+      nSlots: this.nSlots,
+      kActive: this.kActive,
+      dimsPerSlot: 9,
+      bytes: this.holoM.byteLength,
+      momentumBytes: this.holoS.byteLength,
+      totalBytes: this.holoM.byteLength + this.holoS.byteLength,
+      scopeMode: "instance",
+      activeSlotCount: activeSlots.length,
+      occupancyRatio: Number((activeSlots.length / Math.max(1, this.nSlots)).toFixed(4)),
+      maxMagnitude: Number(maxMagnitude.toFixed(4)),
+      slotMagnitudes,
+      slotValences,
+      activeSlots
+    };
+
+    if (includeWeights) {
+      out.holoM = Float32Array.from(this.holoM);
+      out.holoS = Float32Array.from(this.holoS);
+    }
+    return out;
   }
 }
 

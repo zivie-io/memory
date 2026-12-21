@@ -284,7 +284,9 @@ export class UnigramTokenizer {
   }
 
   _normalize(text) {
-    const collapsed = String(text || "").replace(/\s+/g, " ").trim();
+    const collapsed = String(text || "")
+      .replace(/\s+/g, " ")
+      .trim();
     if (!collapsed) return "";
     return "\u2581" + collapsed.replace(/ /g, "\u2581");
   }

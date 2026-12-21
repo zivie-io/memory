@@ -65,9 +65,16 @@ export function loadModelManifest(manifestPath = getDefaultManifestPath()) {
 }
 
 export function resolveModelsDir(explicitDir, repoRoot) {
+  if (explicitDir !== undefined && explicitDir !== null && String(explicitDir).trim() !== "") {
+    const resolved = path.resolve(String(explicitDir));
+    if (resolveModelFile(resolved, "senseModel")) {
+      return resolved;
+    }
+    throw new Error(`Configured modelsDir does not contain zivie-sense-1.onnx: ${resolved}`);
+  }
+
   const execDir = realExecDir();
   const candidates = [
-    explicitDir ? path.resolve(explicitDir) : null,
     process.env.ZM_MODELS_DIR ? path.resolve(process.env.ZM_MODELS_DIR) : null,
     repoRoot ? path.join(repoRoot, ".zm", "models") : null,
     path.join(os.homedir(), ".zm", "models"),
@@ -129,7 +136,8 @@ export function verifyModels(modelsDir, manifestPath = getDefaultManifestPath())
     }
     return { ...item, status: "ok", actualSha256 };
   });
-  const ok = results.filter((r) => r.tier === "core").every((r) => r.status === "ok");
+  const core = results.filter((r) => r.tier === "core");
+  const ok = Boolean(info.manifestFound) && core.length > 0 && core.every((r) => r.status === "ok");
   return { ...info, ok, files: results };
 }
 

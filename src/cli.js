@@ -70,11 +70,8 @@ function formatMiB(bytes) {
 export function formatRecallText(res) {
   const lines = [];
   if (res.guarded) {
-    lines.push("Blocked by privacy redaction:");
-    for (const b of res.boundariesTriggered) {
-      lines.push(`- (${b.id}) [${b.entity}] ${b.fact}`);
-    }
-    return lines.join("\n");
+    const n = res.boundariesTriggered?.length ?? 0;
+    return `Blocked by privacy redaction (${n} ${n === 1 ? "boundary" : "boundaries"} triggered).`;
   }
 
   if (res.memories.length > 0) {
@@ -105,9 +102,7 @@ export function formatRecallText(res) {
   if (res.sessionPointer) {
     lines.push("");
     const sp = res.sessionPointer;
-    const hint = res.needsTranscriptLookup
-      ? "Missing exact detail likely; check session:"
-      : "Related session:";
+    const hint = res.needsTranscriptLookup ? "Missing exact detail likely; check session:" : "Related session:";
     const loc = sp.transcriptPath ? ` (${sp.transcriptPath})` : "";
     lines.push(`${hint} ${sp.id}${loc}`);
     if (res.temporalWiden && res.neighborSessions?.length > 1) {
@@ -212,7 +207,9 @@ async function handleModelsCommand(rest, flags, repoDir) {
       console.log(`Models dir: ${res.modelsDir}`);
       for (const f of res.files) {
         const tag = f.status === "ok" ? "OK     " : f.status === "missing" ? "MISSING" : "MISMATCH";
-        console.log(`  ${tag}  [${f.tier.padEnd(6)}] ${f.file.padEnd(32)} ${formatMiB(f.actualBytes || f.expectedBytes)}`);
+        console.log(
+          `  ${tag}  [${f.tier.padEnd(6)}] ${f.file.padEnd(32)} ${formatMiB(f.actualBytes || f.expectedBytes)}`
+        );
       }
       console.log(res.ok ? "Core models verified." : "Core models incomplete or invalid.");
     }
@@ -228,7 +225,9 @@ async function handleModelsCommand(rest, flags, repoDir) {
       console.log(`Models dir: ${info.modelsDir}`);
       for (const f of info.files) {
         const tag = f.present ? "READY  " : "ABSENT ";
-        console.log(`  ${tag}  [${f.tier.padEnd(6)}] ${f.file.padEnd(32)} ${formatMiB(f.actualBytes || f.expectedBytes)}`);
+        console.log(
+          `  ${tag}  [${f.tier.padEnd(6)}] ${f.file.padEnd(32)} ${formatMiB(f.actualBytes || f.expectedBytes)}`
+        );
       }
     }
     return;
@@ -321,7 +320,9 @@ export async function runCli(argv = process.argv.slice(2)) {
   if (command === "init") {
     fs.mkdirSync(zmDir, { recursive: true });
     const cfg = {
-      localToneGuard: Boolean(flags["tone-guard"] === true || flags["tone-guard"] === "true" || flags["tone-guard"] === "on"),
+      localToneGuard: Boolean(
+        flags["tone-guard"] === true || flags["tone-guard"] === "true" || flags["tone-guard"] === "on"
+      ),
       rerank: ["off", "auto", "always"].includes(flags.rerank) ? flags.rerank : "auto",
       verify: ["off", "auto", "always"].includes(flags.verify) ? flags.verify : "off",
       loading: flags.loading === "eager" ? "eager" : "lazy",
@@ -330,7 +331,7 @@ export async function runCli(argv = process.argv.slice(2)) {
     fs.writeFileSync(configPath, JSON.stringify(cfg, null, 2) + "\n");
     fs.writeFileSync(path.join(zmDir, ".gitignore"), "*\n");
     const mem = await createZivieMemory({ dir: repoDir, modelsDir: flags["models-dir"], config: cfg });
-    const counts = mem.store.counts();
+    const counts = await mem.store.counts();
     const modelsDir = mem.modelsDir;
     await mem.close();
     if (flags.json) {
@@ -369,7 +370,7 @@ export async function runCli(argv = process.argv.slice(2)) {
         dbPath: mem.dbPath,
         modelsDir: mem.modelsDir,
         config: mem.config,
-        counts: mem.store.counts(),
+        counts: await mem.store.counts(),
         trackedFeels: mem.getFeels().length,
         coldStartMs: Number(mem.coldStartMs.toFixed(1))
       };
@@ -440,7 +441,9 @@ export async function runCli(argv = process.argv.slice(2)) {
         session: input.session || input.session_id || "",
         summary: input.summary || input.session_summary || "",
         transcriptPath: input.transcriptPath || input.transcript_path || "",
-        userTurns: input.userTurns || input.user_turns || []
+        userTurns: input.userTurns || input.user_turns || [],
+        scope: input.scope ?? "",
+        meta: input.meta ?? {}
       });
 
       if (flags.json) {
@@ -484,7 +487,9 @@ export async function runCli(argv = process.argv.slice(2)) {
       } else {
         for (const f of list) {
           const sign = f.valence >= 0 ? "+" : "";
-          console.log(`${f.speaker} -> ${f.target}: ${sign}${f.valence.toFixed(2)} (${f.updates}x)${f.cue ? ` · "${f.cue}"` : ""}`);
+          console.log(
+            `${f.speaker} -> ${f.target}: ${sign}${f.valence.toFixed(2)} (${f.updates}x)${f.cue ? ` · "${f.cue}"` : ""}`
+          );
         }
       }
       return;
@@ -495,7 +500,10 @@ export async function runCli(argv = process.argv.slice(2)) {
       if (!target) throw new Error("Usage: zm forget <id|topic>");
       const res = await mem.forget(target);
       if (flags.json) console.log(JSON.stringify(res, null, 2));
-      else console.log(`Removed ${res.removedMemories} memory(s) and ${res.removedFeels} feel signal(s). Rebuilt 36 KiB state.`);
+      else
+        console.log(
+          `Removed ${res.removedMemories} memory(s) and ${res.removedFeels} feel signal(s). Rebuilt 36 KiB state.`
+        );
       return;
     }
 
@@ -506,7 +514,9 @@ export async function runCli(argv = process.argv.slice(2)) {
         if (raw) {
           try {
             hookPayload = JSON.parse(raw);
-          } catch {}
+          } catch {
+            // Ignore non-JSON stdin on pointer hook.
+          }
         }
       }
       const res = await mem.recordPointer({
@@ -523,9 +533,7 @@ export async function runCli(argv = process.argv.slice(2)) {
       const q = rest.join(" ").trim();
       if (!q) throw new Error('Usage: zm rerank "<query>" [--file <path|->]');
       const raw =
-        flags.file && flags.file !== "-"
-          ? fs.readFileSync(path.resolve(flags.file), "utf8")
-          : await readStdinText();
+        flags.file && flags.file !== "-" ? fs.readFileSync(path.resolve(flags.file), "utf8") : await readStdinText();
       const passages = raw
         .split(/\r?\n/)
         .map((s) => s.trim())
@@ -548,9 +556,7 @@ export async function runCli(argv = process.argv.slice(2)) {
       const q = rest.join(" ").trim();
       if (!q) throw new Error('Usage: zm verify "<query>" [--file <path|->]');
       const raw =
-        flags.file && flags.file !== "-"
-          ? fs.readFileSync(path.resolve(flags.file), "utf8")
-          : await readStdinText();
+        flags.file && flags.file !== "-" ? fs.readFileSync(path.resolve(flags.file), "utf8") : await readStdinText();
       const passages = raw
         .split(/\r?\n/)
         .map((s) => s.trim())
@@ -573,9 +579,7 @@ export async function runCli(argv = process.argv.slice(2)) {
       const q = rest.join(" ").trim();
       if (!q) throw new Error('Usage: zm taste "<query>" [--file <path|->]');
       const raw =
-        flags.file && flags.file !== "-"
-          ? fs.readFileSync(path.resolve(flags.file), "utf8")
-          : await readStdinText();
+        flags.file && flags.file !== "-" ? fs.readFileSync(path.resolve(flags.file), "utf8") : await readStdinText();
       const candidates = raw
         .split(/\r?\n/)
         .map((s) => s.trim())

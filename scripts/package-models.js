@@ -39,4 +39,4 @@ fs.copyFileSync(MANIFEST_PATH, path.join(OUT_DIR, "manifest.json"));
 fs.writeFileSync(path.join(OUT_DIR, "SHA256SUMS.txt"), checksumLines.join("\n") + "\n");
 
 console.log(`Packaged ${copied} model files into ${OUT_DIR}`);
-console.log("Upload with: gh release create models-v1 release-artifacts/* --title \"zivie-mem-1 models v1\"");
+console.log('Upload with: gh release create models-v1 release-artifacts/* --title "zivie-mem-1 models v1"');

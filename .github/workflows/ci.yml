@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  checks:
+    name: Typecheck, Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun check
+
+      - name: Lint
+        run: bun lint --max-warnings=0
+
+      - name: Format check
+        run: bun fmt --check
+
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Cache ONNX models
+        id: models-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            models/*.onnx
+            models/*.bin
+            models/*.tokenizer.json
+            models/zivie-feel-1.json
+          key: models-v1-${{ hashFiles('models/manifest.json') }}
+
+      - name: Pull ONNX models
+        if: steps.models-cache.outputs.cache-hit != 'true'
+        run: bun ./bin/zm.js models pull --all --target ./models
+
+      - name: Verify core models
+        run: bun ./bin/zm.js models verify --models-dir ./models
+
+      - name: Build standalone zm binary
+        run: bun run build
+
+      - name: Run Bun test suite
+        run: bun test
+
+      - name: Run Node 24 compatibility suite
+        run: bun run test:node
